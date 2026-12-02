@@ -3,6 +3,7 @@ const B = "https://sezsaracoglu-lab.github.io/dashshboard-/";
 const T1 = B + "edpsy-theme1/";
 const T2 = B + "edpsy-theme2/";
 const T3 = B + "edpsy-theme3/";
+const T4 = B + "edpsy-theme4/";
 const TOPICS = {
   icap:    { name: "ICAP: the four modes and the I > C > A > P hypothesis (Chi & Wylie, 2014)", where: "Theme 1 · Article 1", links: [["ICAP key concepts", T1 + "#icap-3"], ["ICAP findings", T1 + "#icap-7"]] },
   icapuse: { name: "Using ICAP to design activities and choose control conditions", where: "Theme 1 · Article 1", links: [["ICAP as a tool", T1 + "#icap-9"], ["Assumptions", T1 + "#icap-5"]] },
@@ -51,7 +52,21 @@ const TOPICS = {
   dev3:   { name: "Development of self-regulation: social-self progression", where: "Theme 3 · Reading 3", links: [["How it develops", T3 + "#r-sct-5"]] },
   comp6:  { name: "The six components of self-regulation and their research", where: "Theme 3 · Reading 3", links: [["Six components", T3 + "#r-sct-6"]] },
   impl:   { name: "Supporting self-regulation: implications for practice", where: "Theme 3 · Reading 3", links: [["Next and now", T3 + "#r-sct-7"]] },
-  cmp3:   { name: "Comparing the readings and applying them to a case", where: "Theme 3 · Compare and apply", links: [["Compare and apply", T3 + "#apply"]] }
+  cmp3:   { name: "Comparing the readings and applying them to a case", where: "Theme 3 · Compare and apply", links: [["Compare and apply", T3 + "#apply"]] },
+  mmhyp:  { name: "Hypotheses about media multitasking: bottleneck, scattered and trained attention", where: "Theme 4 · Reading 1", links: [["The bottleneck", T4 + "#r-mm-2"], ["Scattered or trained?", T4 + "#r-mm-3"], ["Compare and apply", T4 + "#apply"]] },
+  mmatt:  { name: "Attention, information processing and cognitive control", where: "Theme 4 · Reading 1", links: [["The bottleneck", T4 + "#r-mm-2"], ["Scattered or trained?", T4 + "#r-mm-3"]] },
+  mmwm:   { name: "Working memory and multitasking ability", where: "Theme 4 · Reading 1", links: [["Working memory", T4 + "#r-mm-4"]] },
+  mmcls:  { name: "Multitasking in class: texting, laptops, neighbours", where: "Theme 4 · Reading 1", links: [["Texting in class", T4 + "#r-mm-5"], ["Laptops and peers", T4 + "#r-mm-6"]] },
+  mmout:  { name: "Multitasking while studying; efficiency, comprehension and perceptions", where: "Theme 4 · Reading 1", links: [["Outside class", T4 + "#r-mm-7"], ["Misjudging it", T4 + "#r-mm-8"], ["Time or understanding?", T4 + "#r-mm-9"]] },
+  mmsrl:  { name: "Self-regulation and media multitasking (Wei et al., 2012)", where: "Theme 4 · Reading 1", links: [["Misjudging it", T4 + "#r-mm-8"]] },
+  cpu:    { name: "Phone multitasking versus phone use for SRL; switch-load and Zimmerman", where: "Theme 4 · Reading 2", links: [["The question", T4 + "#r-cpu-1"], ["Switch-load theory", T4 + "#r-cpu-3"], ["Phone as SRL tool", T4 + "#r-cpu-4"]] },
+  cpumeth:{ name: "The cell phone survey: sample, scales, reliability, analyses", where: "Theme 4 · Reading 2", links: [["How they tested it", T4 + "#r-cpu-5"]] },
+  cpures: { name: "Results of the cell phone survey (Tables 1 to 3)", where: "Theme 4 · Reading 2", links: [["What they found", T4 + "#r-cpu-6"]] },
+  cpudisc:{ name: "Habits, not learning processes; limitations and recommendations", where: "Theme 4 · Reading 2", links: [["What it means", T4 + "#r-cpu-7"], ["What it concludes", T4 + "#r-cpu-8"]] },
+  tsc:    { name: "Trait self-control, procrastination, habits and amount of phone use", where: "Theme 4 · Reading 3", links: [["The question", T4 + "#r-sc-1"], ["Three aspects of use", T4 + "#r-sc-2"]] },
+  sc13:   { name: "Studies 1 and 2: distractions and problematic phone use (Tables 1 and 2)", where: "Theme 4 · Reading 3", links: [["Study 1", T4 + "#r-sc-3"], ["Study 2", T4 + "#r-sc-4"]] },
+  sc3:    { name: "Study 3: what predicted grades, and mediation (Table 3, Figure 2)", where: "Theme 4 · Reading 3", links: [["Study 3 design", T4 + "#r-sc-5"], ["Table 3", T4 + "#r-sc-6"], ["Mediation", T4 + "#r-sc-7"]] },
+  integ4: { name: "Comparing the readings, strategies and classroom guidelines", where: "Theme 4 · Compare and apply", links: [["Compare and apply", T4 + "#apply"], ["What it concludes", T4 + "#r-sc-8"]] }
 };
 const SKILLS = { def: "Key concepts and definitions", find: "Main findings", fig: "Reading figures and tables", comp: "Comparing theories", app: "Applying to new situations" };
 window.EXAMS = window.EXAMS || [];
@@ -59,5 +74,6 @@ const GROUPS = [
   { id: "hy", name: "★ High-yield", sub: "Most likely exam questions" },
   { id: "t1", name: "Theme 1", sub: "Learning strategies" },
   { id: "t2", name: "Theme 2", sub: "Motivation" },
-  { id: "t3", name: "Theme 3", sub: "Self-regulation" }
+  { id: "t3", name: "Theme 3", sub: "Self-regulation" },
+  { id: "t4", name: "Theme 4", sub: "Digital learning" }
 ];

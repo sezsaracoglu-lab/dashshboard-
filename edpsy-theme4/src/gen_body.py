@@ -1,12 +1,15 @@
 import re
 exec(open('r1_cards.py',encoding='utf-8').read())
-TERMS=[('<b>Media multitasking</b>','mmt'),('<b>Attention</b>','attn'),('<b>Information processing theory</b>','ipt'),('<b>bottleneck theory</b>','bott'),('<b>cognitive control</b>','cogc'),('<b>scattered attention hypothesis</b>','scat'),('<b>trained attention hypothesis</b>','trai'),('<b>visual working memory</b>','wmem'),('<b>on-task</b>','onoff'),('<b>mediator</b>','medi'),('<b>time-contingent</b>','tcon')]
+import os
+for _f in ['r2_cards.py','r2_end.py','r3_cards.py','r3_end.py']:
+    if os.path.exists(_f): exec(open(_f,encoding='utf-8').read())
+TERMS=[('<b>Media multitasking</b>','mmt'),('<b>Attention</b>','attn'),('<b>Information processing theory</b>','ipt'),('<b>bottleneck theory</b>','bott'),('<b>cognitive control</b>','cogc'),('<b>scattered attention hypothesis</b>','scat'),('<b>trained attention hypothesis</b>','trai'),('<b>visual working memory</b>','wmem'),('<b>on-task</b>','onoff'),('<b>mediator</b>','medi'),('<b>time-contingent</b>','tcon'),('<b>CPU_Multitasking</b>','cpum'),('<b>CPU_SRLBehavior</b>','cpus'),('<b>switch-load theory</b>','swit'),('<b>Cronbach\'s alpha</b>','alph'),('<b>Spearman\'s rho</b>','spear'),('<b>Hierarchical regression</b>','hreg'),('<b>trait self-control</b>','tsc'),('<b>procrastination</b>','proc'),('<b>mediation</b>','medi2'),('<b>habit</b>','habit'),('<b>Mediation</b>','medi2'),('<b>Procrastination</b>','proc')]
 def tm(html):
     for a,g in TERMS:
         if a in html: html=html.replace(a,a.replace('<b>','<b class="tm" data-g="%s">'%g),1)
     return html
 def step(n,d):
-    labels='|'.join(l for l,_ in d['cards'][1:])
+    labels='|'.join(l for l,_ in d['cards'][1:]).replace('"','&quot;')
     cards=d['cards'][0]+''.join(c for _,c in d['cards'][1:])
     sid=d['scene'];out=sid.replace('Scene','Out')
     guide='<div class="qguide"><b>🎮 How to play</b><ol>'+''.join('<li>'+g+'</li>' for g in d['guide'])+'</ol></div>'
@@ -36,10 +39,15 @@ SIDE='''<body>
 <button class="nb" data-nb="1" type="button">📒 <span>My notebook<small>Words and simple explanations · private</small></span></button>
 <div class="nsep">The three readings</div>
 <button class="nb" data-p="r-mm">📘 <span>1 · Media multitasking and academic performance<small>May &amp; Elder (2018) · literature review</small></span></button>
-<button class="nb" data-p="r-cpu">📗 <span>2 · Cell phone use and self-regulation<small>Joshi et al. (2023) · being built next</small></span></button>
-<button class="nb" data-p="r-sc">📙 <span>3 · Self-control and smartphone use<small>Troll et al. (2021) · being built next</small></span></button>
+<button class="nb" data-p="r-cpu">📗 <span>2 · Cell phone use and self-regulation<small>Joshi et al. (2023) · survey study</small></span></button>
+<button class="nb" data-p="r-sc">📙 <span>3 · Self-control and smartphone use<small>Troll et al. (2021) · three studies</small></span></button>
+<div class="nsep">Put it together</div>
+<button class="nb" data-p="apply">🧩 <span>Compare and apply<small>Readings side by side · guidelines · case clinic</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="Theme4_Reading1_Media_Multitasking_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme4_Reading2_Cell_Phone_SRL_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme4_Reading3_Self_Control_Smartphone_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="../edpsy-exams/#t4s1">📝 <span>Practice exams ↗<small>Two Theme 4 sets of 25</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
 <div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>
@@ -77,15 +85,22 @@ SIDE='''<body>
 <div class="rail" data-walk="r-mm"></div>
 <div class="walk" id="w-r-mm">
 '''
-body=SIDE
-for i,d in enumerate(STEPS):
-    h=step(i+1,d)
-    if i==len(STEPS)-1: h+=VERDICT+END+'\n'
-    body+='\n<!-- '+str(i+1)+' '+d['t'].upper()+' -->\n'+h+'</section>\n'
-body+='\n</div></section>\n\n<div id="readingPanels"></div>\n</main></div>\n'
+def panel(rid,eye,h1,cite,steps,ver,end):
+    b='\n<!-- ================= '+h1.upper()+' ================= -->\n<section class="panel" id="p-'+rid+'">\n<div class="eyebrow">'+eye+'</div>\n<h1>'+h1+'</h1>\n<p class="cite">'+cite+'</p>\n<div class="rail" data-walk="'+rid+'"></div>\n<div class="walk" id="w-'+rid+'">\n'
+    for i,d in enumerate(steps):
+        h=step(i+1,d)
+        if i==len(steps)-1: h+=ver+end+'\n'
+        b+='\n<!-- '+str(i+1)+' '+d['t'].upper()+' -->\n'+h+'</section>\n'
+    return b+'\n</div></section>\n'
+k=SIDE.index('\n<!-- ================= READING 1')
+body=SIDE[:k]
+body+=panel('r-mm','Reading 1 of 3 · Article (literature review) · The map of the theme','Media multitasking and academic performance','May, K. E., &amp; Elder, A. D. (2018). Efficient, helpful, or distracting? A literature review of media multitasking in relation to academic performance. <i>International Journal of Educational Technology in Higher Education, 15</i>, 13.',STEPS,VERDICT,END)
+if 'STEPS2' in dir(): body+=panel('r-cpu','Reading 2 of 3 · Article (survey study) · The phone as distraction and as tool','Cell phone use and self-regulation','Joshi, S. C., Woodward, J., &amp; Woltering, S. (2023). Cell phone use distracts young adults from academic work with limited benefit to self-regulatory behavior. <i>Current Psychology, 42</i>, 27071–27087.',STEPS2,VERDICT2,END2)
+if 'STEPS3' in dir(): body+=panel('r-sc','Reading 3 of 3 · Article (three studies) · Self-control and the phone','Self-control and smartphone use','Troll, E. S., Friese, M., &amp; Loschelder, D. D. (2021). How students’ self-control and smartphone-use explain their academic performance. <i>Computers in Human Behavior, 117</i>, 106624.',STEPS3,VERDICT3,END3)
+body+='\n<div id="readingPanels"></div>\n</main></div>\n'
 open('body.html','w',encoding='utf-8').write(body)
-# checks
-for i,d in enumerate(STEPS):
+ALL=STEPS+(STEPS2 if 'STEPS2' in dir() else [])+(STEPS3 if 'STEPS3' in dir() else [])
+for d in ALL:
+    assert '—' not in str(d), ('em dash',d['t'])
     n=len(d['cards'])-1
-    assert '—' not in str(d), ('em dash',i+1)
-print('steps',len(STEPS),'words',len(re.sub(r'<[^>]+>',' ',''.join(c if isinstance(c,str) else c[1] for d in STEPS for c in d['cards'])).split()))
+print('steps',len(ALL),'words',len(re.sub(r'<[^>]+>',' ',''.join(c if isinstance(c,str) else c[1] for d in ALL for c in d['cards'])).split()))
