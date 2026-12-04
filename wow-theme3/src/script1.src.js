@@ -1,0 +1,41 @@
+/* ---------- readings ---------- */
+const READ=[
+{k:'r-steed',ready:1,m:5,by:'Steed, Swider, Keem &amp; Liu (2021)',type:'Meta-analysis',col:K.N,ico:'🔋',cite:'Steed, L. B., Swider, B. W., Keem, S., & Liu, J. T. (2021). Leaving work at work: A meta-analysis on employee recovery from work. Journal of Management, 47(4), 867–897.',short:'Leaving work at work: a meta-analysis on employee recovery',n:1,role:'THE MAP · WHAT RECOVERY IS AND WHAT IT DOES',what:'A meta-analysis that pools 198 samples: what recovery is (activities, experiences or a state), the three theories behind it, what helps or hinders it, and how it relates to well-being and performance.'},
+{k:'r-sonn',ready:0,m:5,by:'Sonnentag, Cheng &amp; Parker (2022)',type:'Review',col:K.C,ico:'🌙',cite:'Sonnentag, S., Cheng, B. H., & Parker, S. L. (2022). Recovery from work: Advancing the field toward the future. Annual Review of Organizational Psychology and Organizational Behavior, 9, 33–60.',short:'Recovery from work: advancing the field toward the future',n:2,role:'WHERE AND WHEN RECOVERY HAPPENS',what:'A review of recovery during work breaks, evenings, weekends and vacations: what predicts it, what it brings, whether it can be trained, and what the future of work means for it.'}
+];
+
+/* ---------- reading map ---------- */
+$('#rmap').innerHTML=[5,6].map(m=>`<div class="eyebrow" style="grid-column:1/-1;margin-top:6px">Meeting ${m} · ${m===5?'All I want is recovery':'The work–home interface in the digital age'}</div>`+(READ.filter(r=>r.m===m).map(r=>`<button class="rcard" data-go="${r.k}" style="--c:${r.col}"><span class="rt">${r.type.toUpperCase()} · ${r.role}</span><b>${r.ico} ${r.n} · ${r.short}</b><span class="rc">${r.by}</span><span class="rw">${r.what}</span><span class="rl">${r.ready?'Walk-through ready →':'Walk-through is being built next'}</span></button>`).join('')||`<div class="rcard" style="--c:${K.P};cursor:default"><span class="rt">COMING NEXT</span><b>📱 Meeting 6 readings</b><span class="rw">Boundary theory, micro role transitions, technology-assisted supplemental work (TASW) and evening smartphone use. The walk-throughs are added here as soon as you share the readings.</span></div>`)).join('');
+
+/* ---------- reading placeholder panels ---------- */
+$('#readingPanels').outerHTML=READ.filter(r=>!document.getElementById('p-'+r.k)).map(r=>`<section class="panel" id="p-${r.k}"><div class="hero" style="padding:22px 26px;border-left:6px solid ${r.col}"><div class="eyebrow">Meeting ${r.m} · ${r.type} · ${r.role}</div><h1 style="font-size:2rem">${r.ico} ${r.n} · ${r.short}</h1><p class="mini" style="margin:.3em 0 .8em">${r.cite}</p><p>${r.what}</p></div>
+<div class="lede" style="max-width:none"><p>The full walk-through for this reading is being built next, in the same layout as reading 1: a Learn tab with teaching cards, a Play tab with a game, and four tiles below every step.</p></div>
+<p><button class="lgtag" data-go="start">← Back to Start here</button> <button class="lgtag" data-go="r-steed">🔋 Reading 1 · Leaving work at work</button></p></section>`).join('');
+
+/* ---------- story ---------- */
+const tile=(x,y,w,h,ic,a,b,c)=>R(x,y,w,h,'#fff',c,16,'stroke-width="2"')+T(x+w/2,y+44,ic,`${mid} font-size="30"`)+T(x+w/2,y+76,a,`${mid} font-weight="700" font-size="12.5" fill="${c}"`)+(b||[]).map((l,i)=>T(x+w/2,y+98+i*17,l,`${mid} class="t-t"`)).join('');
+const STORY=[
+{t:'Chapter 1 · The puzzle: why is a free evening not always rest?',svg:HD('Two colleagues, the same evening off')+
+ tile(60,60,210,150,'😌','Anna',['phone in a drawer,','a walk, a novel'],K.C)+tile(330,60,210,150,'😩','Tom',['checks email,','replays the meeting'],K.R)+
+ R(60,232,210,40,'#e2f1e6',K.C,20)+T(165,257,'next morning: refreshed',`${mid} class="t-ok" font-size="12.5"`)+
+ R(330,232,210,40,'#fbecea',K.R,20)+T(435,257,'next morning: still tired',`${mid} font-weight="700" font-size="12.5" fill="${K.R}"`)+
+ T(300,320,'Time off is not the same as recovery',`${mid} class="t-g"`)+T(300,342,'(Anna and Tom are our examples)',`${mid} class="t-s"`),
+ txt:'Start with a puzzle. Anna and Tom both stop working at six. Anna puts her phone away and goes for a walk; Tom checks his email on the sofa and keeps replaying a difficult meeting. The next morning Anna feels refreshed and Tom feels as tired as the night before. Both had the same free hours. So what makes the difference? This theme is about <b>recovery from work</b>: what happens in your free time that undoes the strain of work, or fails to.'},
+{t:'Chapter 2 · The core idea: recovery undoes the strain of work',svg:HD('Effort at work, unwinding after work')+
+ [['💼','Work','demands take effort',K.N,'#e3ecf7'],['🔋','Recovery','strain goes down,',K.C,'#e2f1e6'],['☀️','Next day','ready to work again',K.D,'#f6eedd']].map((p,i)=>{const x=30+i*190;return R(x,90,160,140,p[4],p[3],16,'stroke-width="2"')+T(x+80,140,p[0],`${mid} font-size="32"`)+T(x+80,174,p[1],`${mid} font-weight="700" font-size="14" fill="${p[3]}"`)+T(x+80,196,p[2],`${mid} class="t-t"`)+(i===1?T(x+80,213,'energy comes back',`${mid} class="t-t"`):'')+(i<2?AR(x+162,160,x+186,160,K.G):'')}).join('')+
+ R(90,258,420,40,'#f6eedd',K.G,20)+T(300,283,'after work · in the weekend · on vacation · in short breaks',`${mid} class="t-g" font-size="12.5"`)+
+ T(300,335,'Recovery is a process in your free time, and the state it leaves you in',`${mid} class="t-s"`),
+ txt:'Researchers define recovery as the <b>unwinding process</b> that reduces or removes the strain that work stressors have caused. It happens in time away from work: in the evening, at the weekend, on vacation, and even in short breaks during the working day. Two big theories explain why it matters. One says the <b>effort</b> that demands require has to stop so the body can return to its baseline. The other says recovery <b>refills the resources</b> that work used up. You will meet both, and a third that combines them, in reading 1.'},
+{t:'Chapter 3 · Meeting 5: all I want is recovery',svg:HD('Two readings: the map and the field')+
+ tile(70,70,210,160,'🔋','1 · Leaving work at work',['198 samples pooled:','what recovery is and does'],K.N)+tile(320,70,210,160,'🌙','2 · Recovery from work',['breaks, evenings, weekends,','vacations, the future'],K.C)+
+ R(60,256,480,40,'#f6eedd',K.G,20)+T(300,281,'What is recovery? Which theories explain it? Why study it day by day?',`${mid} class="t-g" font-size="12.5"`)+
+ T(300,335,'Start with reading 1: it gives you the words for everything after it',`${mid} class="t-s"`),
+ txt:'Meeting 5 has two readings. Reading 1 (Steed et al., 2021) is a <b>meta-analysis</b>: a study that pools the results of many studies. It defines recovery in three ways (what you do, what you experience, how recovered you feel), sets out the three theories and tests what helps, what hinders and what recovery brings. Reading 2 (Sonnentag et al., 2022) reviews the field by setting: breaks, evenings, weekends and vacations, and asks what the future of work means for recovery. In the meeting, your group presents one recovery theory.'},
+{t:'Chapter 4 · Meeting 6: the phone in your pocket',svg:HD('When work follows you home')+
+ R(70,70,200,150,'#e3ecf7',K.N,16,'stroke-width="2"')+T(170,118,'🏢',`${mid} font-size="32"`)+T(170,152,'Work',`${mid} font-weight="700" font-size="14" fill="${K.N}"`)+
+ R(330,70,200,150,'#e2f1e6',K.C,16,'stroke-width="2"')+T(430,118,'🏡',`${mid} font-size="32"`)+T(430,152,'Home',`${mid} font-weight="700" font-size="14" fill="${K.C}"`)+
+ T(300,140,'📱',`${mid} font-size="34"`)+`<path d="M272 160 Q300 200 328 160" fill="none" stroke="${K.G}" stroke-width="3" stroke-dasharray="6 5"/>`+
+ R(60,256,480,40,'#f6eedd',K.G,20)+T(300,281,'Boundaries, micro role transitions, after-hours email',`${mid} class="t-g" font-size="12.5"`)+
+ T(300,335,'Meeting 6 builds on recovery: what if you can never fully switch off?',`${mid} class="t-s"`),
+ txt:'Meeting 6 moves to the <b>work–home interface</b> in the digital age. A smartphone makes the boundary between work and home blurry: work can reach you at the dinner table. The meeting asks what boundaries and micro role transitions are, why employees do supplemental work through technology after hours, and how evening smartphone use relates to burnout and to the recovery you learn about in Meeting 5. Its readings are added when you share them.'}
+];
