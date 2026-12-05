@@ -44,6 +44,72 @@ script = rep(script,
 b = "pg.querySelector('.pl span').textContent=L[i];"
 script = rep(script, b, b + "pg.querySelector('.pl').classList.toggle('q',/\\?$/.test(L[i]));")
 
+# --- sections 1 to 5 in the approved card format -------------------------------------------
+# body.html keeps the approved paragraphs. v2_s1.py ... v2_s5.py add, per step, the opening
+# question with roadmap, a question header and gold answer per paragraph, "So this means",
+# the bridge and the closing card. The "In the picture" lines move under the picture as a guide.
+import re
+V2 = {}
+for f in sorted(glob.glob(os.path.join(here, 'v2_s[0-9]*.py'))):
+    ns = {}; exec(open(f, encoding='utf-8').read(), ns); V2.update(ns['S'])
+zi = script.index('const ZERO={'); zj = script.index('\n};', zi)
+ZPIC = {m.group(1): m.group(2).replace("\\'", "'") for m in re.finditer(r"'(r-[a-z]+-\d+)':'((?:[^'\\]|\\.)*)'", script[zi:zj])}
+NUM = {2: 'two', 3: 'three', 4: 'four', 5: 'five'}
+def top_ps(inner):
+    """(start, end) of every paragraph that is a direct child of the teach block"""
+    out = []; depth = 0
+    for m in re.finditer(r'<(/?)(div|details|dl|table|figure|p)\b[^>]*>', inner):
+        close, tag = m.group(1), m.group(2)
+        if tag == 'p':
+            if not close and depth == 0: out.append([m.start(), m.end(), None])
+            elif close and depth == 0 and out and out[-1][2] is None: out[-1][2] = m.start()
+        else: depth += -1 if close else 1
+    return out
+def v2_step(st, key, d):
+    ti = st.index('<div class="teach"'); te = st.index('>', ti) + 1
+    depth = 1; k = te
+    for m in re.finditer(r'<(/?)div\b[^>]*>', st[te:]):
+        depth += -1 if m.group(1) else 1
+        if depth == 0: k = te + m.start(); break
+    inner = st[te:k]; ps = top_ps(inner)
+    own_open = 'why' in d
+    cards = ps if own_open else ps[1:]
+    assert len(cards) == len(d['cards']), (key, len(cards), len(d['cards']))
+    road = '<span class="rm"><b>In this step you learn %s things:</b>%s</span>' % (NUM[len(d['road'])], ''.join('<span><i>%d</i>%s</span>' % (i + 1, r) for i, r in enumerate(d['road'])))
+    why = d['why'] if own_open else inner[ps[0][1]:ps[0][2]]
+    opener = '<p class="zero qstart"><span class="qq">%s</span><b>Why this matters.</b> %s%s</p>' % (d['q'], why, road)
+    g, items, exam = d['recap']
+    recap = '<p class="recap"><span class="ans">⭐ %s</span><span class="rm">%s</span><b>Likely exam shapes (our estimate):</b> %s</p>' % (g, ''.join('<span><i>✓</i><b>%s</b> %s</span>' % qa for qa in items), exam)
+    out = []; pos = 0
+    if own_open: out.append(inner[:ps[0][0]] + opener); pos = ps[0][0]
+    else: out.append(inner[:ps[0][0]] + opener); pos = ps[0][2] + 4
+    for n, ((a, b, c), (q, gold, so, br)) in enumerate(zip(cards, d['cards'])):
+        nxt = br.strip() if n < len(cards) - 1 else 'the last card collects what you can now answer.'
+        out.append(inner[pos:b] + '<span class="ans">⭐ %s</span>' % gold + inner[b:c] + '<span class="soth"><b>So this means:</b> %s</span><span class="bridge">→ Next: %s</span></p>' % (so, nxt)); pos = c + 4
+    out.append(recap + inner[pos:])
+    lbl = '|'.join(c[0].replace('"', '&quot;') for c in d['cards']) + '|What can you now answer?'
+    tag = re.sub(r'\sdata-lbl="[^"]*"', '', st[ti:te])[:-1] + ' data-lbl="%s">' % lbl
+    st = st[:ti] + tag + ''.join(out) + st[k:]
+    z = ZPIC.get(key, '')
+    if '<b>In the picture:</b>' in z and '</figure>' in st and 'class="qguide"' not in st:
+        pic = z.split('<b>In the picture:</b>')[1].strip()
+        sents = [x for x in re.split(r'(?<=[.!?])\s+(?=[A-Z"])', pic) if x]
+        play = re.search(r'\b(tap|click|choose|press|switch|drag|run|deal|flip|try|plan|pick|move|slide)\b', pic, re.I)
+        guide = '<div class="qguide"><b>%s</b><ol>%s</ol></div>' % ('🎮 How to play' if play else '👀 How to read the picture', ''.join('<li>%s</li>' % (x[0].upper() + x[1:]) for x in sents))
+        f = st.index('<figcaption') if '<figcaption' in st[:st.index('</figure>')] else st.index('</figure>')
+        st = st[:f] + guide + st[f:]
+    return st.replace('<section class="step"', '<section class="step" data-v2="1"', 1)
+def v2_walk(body, wid):
+    a = body.index('id="w-%s"' % wid); e = body.find('<section class="panel"', a); e = len(body) if e < 0 else e
+    parts = re.split(r'(?=<section class="step")', body[a:e])
+    for i in range(1, len(parts)):
+        key = '%s-%d' % (wid, i)
+        if key in V2: parts[i] = v2_step(parts[i], key, V2[key])
+    return body[:a] + ''.join(parts) + body[e:]
+body = body.replace('In the lab on the left, plan', 'In the lab (Play tab), plan')
+for wid in sorted({k.rsplit('-', 1)[0] for k in V2}):
+    body = v2_walk(body, wid)
+
 # later sections: body6.html, body7.html ... and scenes6.js ...
 extra = ''.join(R(os.path.basename(f)) for f in sorted(glob.glob(os.path.join(here, 'body[0-9]*.html'))))
 if extra:
