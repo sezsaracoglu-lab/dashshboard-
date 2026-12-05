@@ -1,0 +1,5 @@
+# Independent check of section 6 (5 Dec 2026)
+Checked by an agent that did not write the content, against the reader pp. 1 to 16.
+Verified: per-cell counts, versions, n! values, Bradley rows and the generated squares for 4, 6 and 8, Alimena's condition, the eight tutorial verdicts, page and back-references, no em dashes.
+Fixed after the check: glossary entry for sequential effects; "for example" added to Alimena's 2, 4, 6, 10; the doubling rule limited to two-level variables; feedback of the item game; block randomization shown as a form of independent groups; game check labels by name; own additions labelled as ours; close paraphrases reworded; "hardly tested" for therapeutic touch; Goals 1 to 3 and the 2½ example added; other within subtypes added to the naming step; all five summary lines added to step 7; switches locked until the questions are answered; item-game message hidden until question 1.
+Not done (suggestions kept for later): make her tap the shifted row for version 2; ask for an expected count before showing a pair count; case-specific hints for every tutorial case; a check on IV, DV and number of levels inside the case game.

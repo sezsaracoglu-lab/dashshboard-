@@ -1,0 +1,2152 @@
+{
+ "steps": [
+  {
+   "title": "A nine-year-old tests a practice that 43,000 professionals were using",
+   "answers": "Why does a psychologist need research methods, and which steps does scientific research follow?",
+   "cards": [
+    {
+     "type": "open",
+     "q": "Why would a psychologist need research methods at all, and how does science move from a hunch to a tested claim?",
+     "why": [
+      [
+       " Sections 1 to 5 showed you how an experiment is built. This step shows why that skill is worth having: a practice can be used by thousands of professionals and still hardly have been tested. It also gives you the loop that every study in this course sits in.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What can one small experiment do?",
+     "ans": "One small, carefully designed experiment is enough to put a practice that thousands rely on in doubt.",
+     "before": [
+      [
+       "Therapeutic touch",
+       true,
+       false
+      ],
+      [
+       " (our note, not in the reader) is a treatment in which practitioners claim to sense a person's \"energy\" with their hands. More than 43,000 healthcare professionals used it, although hardly any experiments had been done on it. Then nine-year-old Emily Rosa designed one. ",
+       false,
+       false
+      ],
+      [
+       "What she did:",
+       true,
+       false
+      ],
+      [
+       " a screen stood between Emily and the practitioner. Emily held her own hand above one of the practitioner's two hands, and the practitioner had to sense which one. ",
+       false,
+       false
+      ],
+      [
+       "What it means in plain words:",
+       true,
+       false
+      ],
+      [
+       " if practitioners really sense energy, they should be able to tell where her hand is. If they cannot, the claim is in trouble (our reading). The reader gives the design and not the numbers, so we stop at the design here.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " \"many people use it\" and \"it has been tested\" are two different things. An experiment is how you find out.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What made her design good?",
+     "ans": "Her design was good because it ruled out other explanations for a correct answer.",
+     "before": [
+      [
+       "Section 1 called this the third test for cause: no plausible alternative explanation. Emily decided which hand to use with a ",
+       false,
+       false
+      ],
+      [
+       "coin flip",
+       true,
+       false
+      ],
+      [
+       ". That is a form of ",
+       false,
+       false
+      ],
+      [
+       "randomization",
+       true,
+       false
+      ],
+      [
+       ": chance decides, so no one can predict the pattern. ",
+       false,
+       false
+      ],
+      [
+       "Our example of why that matters:",
+       false,
+       true
+      ],
+      [
+       " had she simply alternated left, right, left, right, a practitioner could have scored perfectly by noticing the pattern, without sensing anything. The reader names four more rival explanations that her design took care of: practitioners remembering earlier trials, practitioners working with their left hand only, the effect of being shown an example first, and doubt about who is the one passing on the \"energy\". It does not say how each was handled, so you only need to recognise them as alternative explanations she controlled.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " a good design is one that closes the side doors. You may credit the thing you are studying only once the rival explanations are off the table.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "How does research get from a hunch to a tested claim?",
+     "ans": "Research follows the empirical cycle: you observe, build a general idea, derive a prediction from it, test the prediction, evaluate, and start again.",
+     "before": [
+      [
+       "The ",
+       false,
+       false
+      ],
+      [
+       "empirical cycle",
+       true,
+       false
+      ],
+      [
+       " has five stages, and it is a loop, not a line:",
+       false,
+       false
+      ]
+     ],
+     "items": [
+      [
+       [
+        "Observation.",
+        true,
+        false
+       ],
+       [
+        " You notice something.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Induction.",
+        true,
+        false
+       ],
+       [
+        " You generalise what you noticed into a theory.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Deduction.",
+        true,
+        false
+       ],
+       [
+        " From the theory you derive a prediction that can be checked.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Testing.",
+        true,
+        false
+       ],
+       [
+        " You test the prediction, for example with an experiment.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Evaluating.",
+        true,
+        false
+       ],
+       [
+        " You judge what the result means for the theory. Then the cycle starts again.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Our example:",
+       false,
+       true
+      ],
+      [
+       " you notice that three friends sleep badly after a late coffee (observation). You think: caffeine in the evening disturbs sleep (induction). So people who get coffee at nine in the evening should sleep worse than people who get decaf (deduction). You run that experiment (testing) and decide whether your idea survives (evaluating).",
+       false,
+       false
+      ]
+     ],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " an experiment is one stage of a loop. The design work of sections 1 to 5 lives in stage 4, but it only makes sense because of the prediction made in stage 3.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Induction or deduction: which way does the thinking go?",
+     "ans": "Induction goes from the specific to the general: from observations to a theory. Deduction goes from the general to the specific: from a theory to a prediction.",
+     "before": [
+      [
+       "A simple way to hold on to it: ask which way the thinking travels. If someone starts with cases and ends with a rule, they are going ",
+       false,
+       false
+      ],
+      [
+       "up",
+       true,
+       false
+      ],
+      [
+       ": induction. If someone starts with a rule and ends with what should happen in one particular situation, they are coming ",
+       false,
+       false
+      ],
+      [
+       "down",
+       true,
+       false
+      ],
+      [
+       ": deduction. ",
+       false,
+       false
+      ],
+      [
+       "From this theme:",
+       false,
+       true
+      ],
+      [
+       " Elliot's team reasoned that red is tied to danger and failure, so it may impair performance. That is the general idea. \"Students with a red code will solve fewer anagrams than students with a green or black code\" is the specific prediction that follows from it: deduction.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " a prediction you can test is derived from a theory, and that step is deduction. If a question describes someone turning observations into a general claim, the answer is induction.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Why does a psychologist need to understand methods?",
+     "ans": "A psychologist both does research and uses it in practice, and research differs in quality: you can only judge it if you understand how it was made.",
+     "before": [
+      [
+       "That is how the reader describes the aim of the course. A ",
+       false,
+       false
+      ],
+      [
+       "scientist",
+       true,
+       false
+      ],
+      [
+       " produces research; a ",
+       false,
+       false
+      ],
+      [
+       "practitioner",
+       true,
+       false
+      ],
+      [
+       " applies it, for example in treatment or advice (our gloss). You learn by doing, mainly with experimental designs, plus some correlational and quasi-experimental research. Those are kinds of research without full experimental control (our short description); the reader gives them their own meeting, Meeting 7. In the practical you design an experiment of your own, work the data up in Excel and SPSS, pick a fitting test, and write the Method and Results sections.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " the course walks you through a study of your own, from design to report.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What can you now answer?",
+     "ans": "You can now explain why methods matter and place any study inside the empirical cycle.",
+     "before": [],
+     "items": [
+      [
+       [
+        "What can one experiment do?",
+        true,
+        false
+       ],
+       [
+        " Put a widely used but hardly tested practice to the test, as Emily Rosa did with therapeutic touch.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "What made it good?",
+        true,
+        false
+       ],
+       [
+        " Randomization by coin flip, and control for alternative explanations.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "What is the empirical cycle?",
+        true,
+        false
+       ],
+       [
+        " Observation, induction, deduction, testing, evaluating, and again.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Induction or deduction?",
+        true,
+        false
+       ],
+       [
+        " Specific to general is induction. General to specific is deduction.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Likely exam shapes (our estimate):",
+       true,
+       false
+      ],
+      [
+       " a short description of a researcher's reasoning, and you name the stage of the cycle. Or a description of a test like Emily's, and you say what the coin flip is for.",
+       false,
+       false
+      ]
+     ],
+     "so": []
+    }
+   ],
+   "trap": [
+    "✗ Deduction means drawing a conclusion from your data.",
+    "✓ Deduction comes before the data: you derive a prediction from the theory. Going from observations to a general idea is induction."
+   ]
+  },
+  {
+   "title": "The same 64 people, four ways to use them",
+   "answers": "How can one research question be turned into four different designs, and what does each choice gain and cost?",
+   "cards": [
+    {
+     "type": "open",
+     "q": "If you have one question and 64 participants, how many ways are there to set up the experiment, and how do you choose?",
+     "why": [
+      [
+       " Chapter 8 treated between-subjects and within-subjects designs as two separate families. In real research you choose between them for each variable, and you can combine them. The lecture worked one question out in four ways so that the trade-off becomes visible.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What is the question, and why does it have four cells?",
+     "ans": "The question has two independent variables with two levels each, so there are 2 × 2 = 4 combinations, called cells.",
+     "before": [
+      [
+       "The lecture's question: does ",
+       false,
+       false
+      ],
+      [
+       "oxytocin",
+       true,
+       false
+      ],
+      [
+       " (a hormone; our note) increase trust when much is at stake, and when little is at stake? ",
+       false,
+       false
+      ],
+      [
+       "High stakes",
+       true,
+       false
+      ],
+      [
+       " means letting someone babysit your children. ",
+       false,
+       false
+      ],
+      [
+       "Low stakes",
+       true,
+       false
+      ],
+      [
+       " means letting someone recommend a sandwich shop. The task is to rate photos of strangers for trustworthiness; that rating is the dependent variable. So the researcher changes two things: oxytocin (two levels) and stakes (two levels). A ",
+       false,
+       false
+      ],
+      [
+       "cell",
+       true,
+       false
+      ],
+      [
+       " is one combination of levels, for example \"oxytocin, high stakes\". Until now this theme had one independent variable; here there are two. In every version of the design the lecture used the same number of people: N = 64.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " before you can choose a design, list the variables and their levels and count the cells. Here: four.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What changes when a variable moves from between to within?",
+     "ans": "Here, where each variable has two levels, every variable you move from between to within doubles the number of measurements in each cell, with the same 64 people.",
+     "before": [
+      [
+       "Recall section 3 and 4. ",
+       false,
+       false
+      ],
+      [
+       "Between",
+       true,
+       false
+      ],
+      [
+       " means each person is in one level only, so the people are divided over the levels. ",
+       false,
+       false
+      ],
+      [
+       "Within",
+       true,
+       false
+      ],
+      [
+       " means each person does all levels, so the same person counts in more than one cell. Work it out. Both variables between: 64 people are divided over 4 cells, so ",
+       false,
+       false
+      ],
+      [
+       "16 per cell",
+       true,
+       false
+      ],
+      [
+       ". One variable within: each person now fills two cells, so ",
+       false,
+       false
+      ],
+      [
+       "32 per cell",
+       true,
+       false
+      ],
+      [
+       ". Both within: every person does all four cells, so ",
+       false,
+       false
+      ],
+      [
+       "64 per cell",
+       true,
+       false
+      ],
+      [
+       ". A design with one variable between and one within is called a ",
+       false,
+       false
+      ],
+      [
+       "mixed design",
+       true,
+       false
+      ],
+      [
+       ". (The reader's table heads this column \"participants per cell\"; we say measurements, because within a person counts in more than one cell.)",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " more within variables give more measurements per cell and therefore more ",
+       false,
+       false
+      ],
+      [
+       "power",
+       true,
+       false
+      ],
+      [
+       ": a better chance of finding an effect that is really there (our wording; sections 3 and 4 called this the sensitivity of a design).",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What does each of the four designs gain and cost?",
+     "ans": "Going from fully between to fully within, each design gains power (16, 32, 64 per cell) and pays for it in counterbalancing (photo order only, then 4 versions, then 16 versions).",
+     "before": [
+      [
+       "So within is not always the best choice: every within variable brings counterbalancing with it. The four designs from the lecture, side by side (reader p. 13):",
+       false,
+       false
+      ]
+     ],
+     "items": [
+      [
+       [
+        "Fully between.",
+        true,
+        false
+       ],
+       [
+        " 16 per cell. Simple, but low power. Counterbalancing: only randomise the order of the photos.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Mixed: oxytocin between, stakes within.",
+        true,
+        false
+       ],
+       [
+        " 32 per cell. More power, but more complex. Two orders (high then low, or low then high) × two photo sets, so 4 versions, in each of the two oxytocin groups.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Mixed: oxytocin within, stakes between.",
+        true,
+        false
+       ],
+       [
+        " 32 per cell. More power than fully between. Two orders × two sets = 4 versions.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Fully within.",
+        true,
+        false
+       ],
+       [
+        " 64 per cell. Most power, most complex: 4 orders × 4 sets = 16 versions, and more photo material is needed.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "A ",
+       false,
+       false
+      ],
+      [
+       "version",
+       true,
+       false
+      ],
+      [
+       " (our wording) is one fixed combination of order and photo set that a participant can receive. ",
+       false,
+       false
+      ],
+      [
+       "Our reading, the reader does not explain it:",
+       false,
+       true
+      ],
+      [
+       " in design 2 the 4 versions are needed inside each of the two oxytocin groups. In design 4 one person does four cells; 4 orders is what a Latin square gives for four conditions (step 4), and 4 photo sets give each cell its own set, rotated over the cells (step 5): 4 × 4 = 16. The reader also notes \"4 × 2 photos\" for this design without explaining it.",
+       false,
+       false
+      ]
+     ],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " more within variables bring more measurements per cell and more power, at the price of harder counterbalancing. More than one of these designs is defensible; they are just not all equally good.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Which variable should go within?",
+     "ans": "The variable your question cares about most goes within, because the within variable gets the most power.",
+     "before": [
+      [
+       "This is the reader's exam tip for this example. The logic follows from the previous cards: the within variable is compared inside the same people, so differences between people cannot blur it, and it is the comparison your design is most sensitive to. ",
+       false,
+       false
+      ],
+      [
+       "Our example:",
+       false,
+       true
+      ],
+      [
+       " if your main question is whether oxytocin changes trust at all, and stakes is the side question, you would rather have every participant in both oxytocin levels than in both stakes levels.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " \"which variable within?\" is answered by asking \"which comparison matters most to the research question?\"",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What must you do for every within variable?",
+     "ans": "For every within variable you counterbalance two things: the order of the conditions, and the items across the conditions.",
+     "before": [
+      [
+       "The reader gives this as a rule of thumb:",
+       false,
+       false
+      ]
+     ],
+     "items": [
+      [
+       [
+        "Counterbalance the order",
+        true,
+        false
+       ],
+       [
+        " of the conditions. You know why from section 4: otherwise practice, fatigue or carryover line up with one condition.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Counterbalance the items",
+        true,
+        false
+       ],
+       [
+        " across the conditions. Otherwise the materials and the condition change together (a confound). It also keeps anyone from seeing the same photo twice, which would bring in a familiarity or memory effect.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "That is why the designs above count \"orders × sets\": the orders take care of point 1 and the rotating photo sets take care of point 2. Steps 4 and 5 teach each of them.",
+       false,
+       false
+      ]
+     ],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " the number of versions is not arbitrary. In this example it is the number of orders multiplied by the number of photo sets.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "How do you know your manipulation and materials work?",
+     "ans": "A manipulation check tells you whether your manipulation had the psychological effect you intended. A pilot study is a small trial run beforehand.",
+     "before": [
+      [
+       "The reader notes that neither is listed as a key term in Passer's chapters 8 and 9, but both are tools for checking your own study. A ",
+       false,
+       false
+      ],
+      [
+       "manipulation check",
+       true,
+       false
+      ],
+      [
+       " checks whether the manipulation had the intended psychological effect. ",
+       false,
+       false
+      ],
+      [
+       "Our example:",
+       false,
+       true
+      ],
+      [
+       " after the babysitting scenario, you ask participants how much they felt was at stake. A ",
+       false,
+       false
+      ],
+      [
+       "pilot study",
+       true,
+       false
+      ],
+      [
+       " is a small trial version of the study, run before the real one. Chapter 8 describes the same approach when it says that equivalent materials are first tested and adjusted on separate samples (section 4, step \"Order effects\").",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " before you trust a result, ask whether the manipulation did what it was meant to do, and whether the materials were tried out first.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What can you now answer?",
+     "ans": "You can now turn one question into four designs and defend a choice between them.",
+     "before": [],
+     "items": [
+      [
+       [
+        "How many cells?",
+        true,
+        false
+       ],
+       [
+        " Levels multiplied: 2 × 2 = 4.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Between to within?",
+        true,
+        false
+       ],
+       [
+        " With N = 64: 16, 32 or 64 per cell. More within means more power.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "The cost?",
+        true,
+        false
+       ],
+       [
+        " More complicated counterbalancing: up to 16 versions when both variables are within.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Which variable within?",
+        true,
+        false
+       ],
+       [
+        " The most important one.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "For each within variable?",
+        true,
+        false
+       ],
+       [
+        " Counterbalance the order and the items.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Likely exam shapes (our estimate):",
+       true,
+       false
+      ],
+      [
+       " a design is described and you say how many participants or measurements each cell has. Or you are asked which design has the most power, or how many versions are needed. Or you must say which variable should be the within one.",
+       false,
+       false
+      ]
+     ],
+     "so": []
+    }
+   ],
+   "trap": [
+    "✗ In the fully within design you need 4 × 64 = 256 participants to get 64 per cell.",
+    "✓ It is the same 64 people. Each of them does all four cells, so each cell has 64 measurements. Within gives more data per cell without more people."
+   ]
+  },
+  {
+   "title": "A square in which no condition always walks behind the same one",
+   "answers": "What is wrong with an ordinary Latin square, how do you build a balanced one, and what does Alimena's method add?",
+   "cards": [
+    {
+     "type": "open",
+     "q": "If you cannot use every possible order, how do you choose a few orders that are still fair to every condition?",
+     "why": [
+      [
+       " Section 4 showed you the Williams square as a finished table. The lecture goes one step further: it shows why a careless square is risky and gives you a method to build a safe one for any even number of conditions. Writing the first row yourself is the kind of thing you can be asked to do (our estimate).",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Why not simply use every possible order?",
+     "ans": "Complete counterbalancing uses every possible order, and that number explodes: it is impractical above four conditions.",
+     "before": [
+      [
+       "Complete counterbalancing",
+       true,
+       false
+      ],
+      [
+       " (section 4 called it the all-possible-orders design) uses all ",
+       false,
+       false
+      ],
+      [
+       "n!",
+       true,
+       false
+      ],
+      [
+       " orders. \"n!\" is n factorial: n × (n − 1) × ... × 1. With 3 conditions that is 6 orders, with 4 it is 24, with 5 it is 120. Each order needs at least one participant, so the design quickly asks for more people than you have. (Section 4 put the limit slightly wider: practical with 2 to 4 conditions, at most 5.) A ",
+       false,
+       false
+      ],
+      [
+       "Latin square",
+       true,
+       false
+      ],
+      [
+       " is the economy version. It is ",
+       false,
+       false
+      ],
+      [
+       "partial counterbalancing",
+       true,
+       false
+      ],
+      [
+       ": you use only n orders, chosen so that each condition appears once in each position. You then need n versions and a multiple of n participants.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " with 8 conditions you would use 8 orders, not 40,320. The question is which 8.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What is wrong with an ordinary Latin square?",
+     "ans": "In an ordinary Latin square each condition is always followed by the same condition, so a carryover from one into the other never averages out.",
+     "before": [
+      [
+       "The simplest way to make a square (our illustration; the reader gives no recipe for the ordinary square) is to shift the row along by one: A B C D, then B C D A, and so on. Every condition is now once in each position, which is good. But look at who walks behind whom: A is always followed by B. The reader calls the result ",
+       false,
+       false
+      ],
+      [
+       "sequential effects",
+       true,
+       false
+      ],
+      [
+       ": the influence of an earlier condition on a later one (close to what section 4 called carryover; that link is ours). If condition A carries over into whatever comes next, it is always B that receives it. ",
+       false,
+       false
+      ],
+      [
+       "Our example:",
+       false,
+       true
+      ],
+      [
+       " if A is a very sweet drink, B is always tasted right after something very sweet, in every version. That is a confound hiding inside a square that looks fair.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " \"once in each position\" is not enough. You also have to look at the neighbours.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What does a balanced Latin square guarantee?",
+     "ans": "A balanced Latin square adds neighbour balance: every condition comes directly before each other condition once, and directly after each once.",
+     "before": [
+      [
+       "This is the square Passer calls the ",
+       false,
+       false
+      ],
+      [
+       "Williams square",
+       true,
+       false
+      ],
+      [
+       " (section 4, Table 8.5): there you checked it for the four colas. Because every condition is preceded once by each of the others, no condition is helped or hurt by one particular neighbour. In the words of section 4: it meets Goal 1 (each condition equally often in each position) and Goal 2 (each condition equally often directly before and after every other one), but not Goal 3 (that same balance within every pair of positions). The reader is precise about the limit: a balanced Latin square controls for ",
+       false,
+       false
+      ],
+      [
+       "immediate",
+       true,
+       false
+      ],
+      [
+       " sequential effects, the influence of the condition directly before. Influences from further back in the sequence are a different matter (see the card on Alimena).",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " balanced Latin square and Williams square are two names for the same design. It gives you position balance and neighbour balance with only n orders.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "How do you build one yourself?",
+     "ans": "Bradley's method: write the first row as A, last, B, second-to-last, C, and so on. Then get each next row by moving every letter one place along the alphabet.",
+     "before": [
+      [
+       "Two steps (reader p. 14):",
+       false,
+       false
+      ]
+     ],
+     "items": [
+      [
+       [
+        "The first row",
+        true,
+        false
+       ],
+       [
+        " zigzags between the start and the end of the alphabet: A, X, B, X − 1, C, X − 2, and so on, where X is the last letter. With 8 conditions (A to H) this gives ",
+        false,
+        false
+       ],
+       [
+        "A H B G C F D E",
+        true,
+        false
+       ],
+       [
+        ".",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Every following row",
+        true,
+        false
+       ],
+       [
+        " shifts each letter one place along the alphabet: A becomes B, B becomes C, and the last letter becomes A again.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Our worked example (the reader only gives the row for 8):",
+       false,
+       true
+      ],
+      [
+       " with 4 conditions the first row is A D B C. Shift every letter and you get B A C D, then C B D A, then D C A B. Check it in the game: every letter is once in every position, and every letter comes right before every other letter exactly once.",
+       false,
+       false
+      ]
+     ],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " you only have to remember the zigzag for row 1. Everything else is \"add one letter\".",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What if the number of conditions is odd?",
+     "ans": "Bradley's method only works with an even number of conditions. With an odd number you need a pair of squares, the second being the mirror image of the first.",
+     "before": [
+      [
+       "The reason was given in section 4: with an odd number, each condition would have to come before another one a half number of times (the reader's example: 2½ times), which is impossible in one square. So you use ",
+       false,
+       false
+      ],
+      [
+       "two",
+       true,
+       false
+      ],
+      [
+       " squares, and the second is the mirror image of the first (we read that as: each order reversed). That doubles the number of orders, and with it the number of participants you need (two squares and twice as many participants, as section 4 put it).",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means",
+       true,
+       false
+      ],
+      [
+       " (our sum): 5 conditions need two squares of 5, so 10 orders, not 5.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What does Alimena's method add?",
+     "ans": "Alimena's method also controls for remote sequential effects, but it is only possible when n + 1 is a prime number.",
+     "before": [
+      [
+       "Remote",
+       true,
+       false
+      ],
+      [
+       " sequential effects are influences of conditions further back in the sequence, not only the one directly before. Alimena's method balances those as well. The condition: the number of conditions plus one must be a ",
+       false,
+       false
+      ],
+      [
+       "prime number",
+       true,
+       false
+      ],
+      [
+       ", a number that can only be divided by 1 and itself. So it works, for example, with 2, 4, 6 or 10 conditions, because 3, 5, 7 and 11 are prime. The reader gives the condition and not the construction, so you need to know what the method is for and when it can be used.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " Bradley handles the direct neighbour; Alimena also handles the neighbours further back. With 8 conditions Alimena is not available, because 9 is not prime (our sum).",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What can you now answer?",
+     "ans": "You can now build a balanced Latin square and say what it does and does not protect against.",
+     "before": [],
+     "items": [
+      [
+       [
+        "Why not all orders?",
+        true,
+        false
+       ],
+       [
+        " n! explodes: 6, 24, 120. Impractical above 4 conditions.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Ordinary Latin square?",
+        true,
+        false
+       ],
+       [
+        " Once per position, but always the same follower: sequential effects.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Balanced (Williams)?",
+        true,
+        false
+       ],
+       [
+        " Each condition followed and preceded once by every other. Controls immediate sequential effects.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Bradley?",
+        true,
+        false
+       ],
+       [
+        " Row 1: A, last, B, second-to-last... Next rows: every letter one place on. Even numbers only; odd needs a mirrored pair.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Alimena?",
+        true,
+        false
+       ],
+       [
+        " Also remote sequential effects; only if n + 1 is prime (for example 2, 4, 6 or 10 conditions).",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Likely exam shapes (our estimate):",
+       true,
+       false
+      ],
+      [
+       " you get a number of conditions and must give the first row, or the number of orders needed. Or you get a square and must say whether it is balanced. Or you are asked which method is possible for a given number of conditions.",
+       false,
+       false
+      ]
+     ],
+     "so": []
+    }
+   ],
+   "trap": [
+    "✗ Every Latin square is balanced, because each condition appears once in each position.",
+    "✓ Once per position is what makes it a Latin square. It is balanced only if each condition is also followed and preceded exactly once by every other condition."
+   ]
+  },
+  {
+   "title": "When the photos, and not the condition, make the difference",
+   "answers": "Why do the stimuli need counterbalancing too, and what is the best way to do it?",
+   "cards": [
+    {
+     "type": "open",
+     "q": "You balanced the order. Could the materials themselves still explain your result?",
+     "why": [
+      [
+       " A within-subjects design needs more than one set of materials: nobody can rate the same photo in two conditions without remembering it. As soon as there are different sets, a new alternative explanation appears. This step closes that door.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Why can the stimuli be a confound?",
+     "ans": "If each condition has its own stimuli, the manipulation is confounded with the characteristics of those stimuli.",
+     "before": [
+      [
+       "Stimuli are never identical. Words differ in length and in how often they occur in the language; pictures differ in contrast; and, we add, faces differ in how trustworthy they look. Now recall the confound from section 1: something that changes together with the independent variable. If the high-stakes condition always uses photo set 1 and the low-stakes condition always uses photo set 2, then \"stakes\" and \"which photos\" change together. ",
+       false,
+       false
+      ],
+      [
+       "Our example:",
+       false,
+       true
+      ],
+      [
+       " if set 2 happens to contain friendlier faces, low stakes will seem to produce more trust even if stakes do nothing. Preventing this is called ",
+       false,
+       false
+      ],
+      [
+       "item counterbalancing",
+       true,
+       false
+      ],
+      [
+       ".",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " the stimuli are part of the design. A difference between conditions may be a difference between materials.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Why not simply match the stimuli?",
+     "ans": "Matching the stimuli often works poorly, because you never know all the characteristics that matter.",
+     "before": [
+      [
+       "Matching",
+       true,
+       false
+      ],
+      [
+       " here means choosing the stimuli for the conditions so that they are alike on the things you can think of. ",
+       false,
+       false
+      ],
+      [
+       "Our example:",
+       false,
+       true
+      ],
+      [
+       " you can make two word lists equal in length and frequency. But there may be a further characteristic that influences the outcome and that you did not think of or cannot measure. On that one, the sets can still differ, and you would not know.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " matching only protects you against the differences you already know about.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What works better than matching?",
+     "ans": "Better: use the same stimuli in all conditions, distributed across participants, by rotating the sets from version to version.",
+     "before": [
+      [
+       "You make versions of the experiment. In version 1, set 1 goes with condition A and set 2 with condition B. In version 2 the sets are swapped. Each participant still sees every photo only once. But across all participants, every stimulus appears in every condition. Whatever is special about a set, known or unknown, now counts equally for both conditions. It is the same idea as balancing in section 1 and counterbalancing in section 4: you do not remove the difference, you spread it evenly.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " rotating sets is why the designs in step 3 multiply \"orders × sets\". Two orders and two sets give four versions.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "How far should you go?",
+     "ans": "Balance as much as you can: ideally the order of the conditions and the assignment of the items in one go.",
+     "before": [
+      [
+       "That is the reader's recommendation. The reader gives an example that returns in Meeting 3: Van Zeijts and colleagues used a Latin square both for the order of the conditions and for the assignment of stories to conditions. That yielded 8 versions of their experiment. The reader gives no more detail here, so we keep it to that.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " when a Method section reports \"8 versions\" or \"16 versions\", it is telling you how the order and the items were balanced.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What can you now answer?",
+     "ans": "You can now explain why and how stimuli are counterbalanced.",
+     "before": [],
+     "items": [
+      [
+       [
+        "Why a confound?",
+        true,
+        false
+       ],
+       [
+        " Different stimuli per condition means the manipulation changes together with stimulus characteristics.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Why not matching?",
+        true,
+        false
+       ],
+       [
+        " You never know all relevant characteristics.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "What is better?",
+        true,
+        false
+       ],
+       [
+        " The same stimuli in all conditions, distributed across participants: rotate the sets per version.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "How far?",
+        true,
+        false
+       ],
+       [
+        " Counterbalance as many factors as possible, preferably order and items together.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Likely exam shapes (our estimate):",
+       true,
+       false
+      ],
+      [
+       " a study is described in which each condition has its own words or pictures, and you name the problem and the remedy. Or you count versions: orders × sets.",
+       false,
+       false
+      ]
+     ],
+     "so": []
+    }
+   ],
+   "trap": [
+    "✗ Item counterbalancing means every participant sees every stimulus in every condition.",
+    "✓ Each participant sees each stimulus once. It is across all participants together that every stimulus appears in every condition."
+   ]
+  },
+  {
+   "title": "Four checks that turn a short story into a design name",
+   "answers": "How do you recognise which design a described study uses?",
+   "cards": [
+    {
+     "type": "open",
+     "q": "A question describes a study in three sentences. How do you get from that story to the name of the design?",
+     "why": [
+      [
+       " The reader says the tutorial assignments resemble the scenario questions on the exam. Such a question hands you the symptoms and expects the diagnosis. For the exercise on identifying designs the reader gives a fixed plan of four checks; this step turns it into a habit. (The game asks the fourth check first, because it can end a case at once.)",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What do you look for first?",
+     "ans": "First find what the researcher manipulated (the independent variable) and what was measured (the dependent variable).",
+     "before": [
+      [
+       "This is check 1 of the plan. Everything else hangs on it. ",
+       false,
+       false
+      ],
+      [
+       "Symptom:",
+       true,
+       false
+      ],
+      [
+       " look for what differs between the conditions because the researcher made it differ, and for the number that is written down at the end. In the tutorial's Stroop task, each participant gets a congruent list and an incongruent list. (Our note, not in the reader: in the classic Stroop task you name the ink colour of colour words; congruent means word and ink match, incongruent means they clash.) The list type is what differs; the ",
+       false,
+       false
+      ],
+      [
+       "total naming time",
+       true,
+       false
+      ],
+      [
+       " is what is measured.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " if you cannot say what was manipulated and what was measured, you are not ready to name the design.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "How do you tell between from within?",
+     "ans": "Ask whether each person does one condition (between) or all conditions (within). If one variable is between and another is within, it is a mixed design.",
+     "before": [
+      [
+       "This is check 2. ",
+       false,
+       false
+      ],
+      [
+       "Symptom for within:",
+       true,
+       false
+      ],
+      [
+       " the same people appear in every condition. In ",
+       false,
+       false
+      ],
+      [
+       "Bowl Me Over: The Original",
+       false,
+       true
+      ],
+      [
+       " everyone bowls alone and with an audience. In the Stroop task the same participant gets both lists. ",
+       false,
+       false
+      ],
+      [
+       "Symptom for between:",
+       true,
+       false
+      ],
+      [
+       " people are divided over the conditions. In ",
+       false,
+       false
+      ],
+      [
+       "Bowl Me Over: The Sequel",
+       false,
+       true
+      ],
+      [
+       " each participant bowls in front of 0, 4 or 8 spectators, one of the three. ",
+       false,
+       false
+      ],
+      [
+       "Symptom for mixed:",
+       true,
+       false
+      ],
+      [
+       " two variables, one of each kind. In the tutorial's pointing study, everyone points to three locations (within), and does so either with or without a compass (between).",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " count the variables first. With two variables, answer the between-or-within question once for each.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "Which subtype is it?",
+     "ans": "The subtype is decided by how people were put into conditions (at random, at random in complete rounds, or matched first) or by how the orders were chosen (all of them, a square, a random few).",
+     "before": [
+      [
+       "This is check 3. The reader's examples are all possible orders and independent groups with block randomization. The clues, from sections 3 and 4:",
+       false,
+       false
+      ]
+     ],
+     "items": [
+      [
+       [
+        "Between, random assignment:",
+        true,
+        false
+       ],
+       [
+        " independent-groups design. If people are assigned in complete rounds of all conditions, it is done with ",
+        false,
+        false
+       ],
+       [
+        "block randomization",
+        true,
+        false
+       ],
+       [
+        ". In the Sequel, in each set of three participants one goes randomly to each condition: that is a block.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Between, matched first:",
+        true,
+        false
+       ],
+       [
+        " matched-groups design. In the assignment ",
+        false,
+        false
+       ],
+       [
+        "Identify designs",
+        false,
+        true
+       ],
+       [
+        ", a study on room size matches participants beforehand on verbal IQ.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Within, every order used:",
+        true,
+        false
+       ],
+       [
+        " all-possible-orders design. In the Original, half bowl in the reverse order. With two conditions there are 2! = 2 orders, so both are used.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Other within subtypes",
+        true,
+        false
+       ],
+       [
+        " (none of the tutorial cases, but they can be described the same way; see section 4): only n orders in a square is a Latin square (step 6); a random few of all orders is random-selected orders (step 7); several freshly shuffled rounds per person is block randomization (step 8); an order followed by its reverse is ABBA (step 9).",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "The Sequel also has three levels (0, 4 or 8 spectators), so its independent variable is ",
+       false,
+       false
+      ],
+      [
+       "multilevel",
+       true,
+       false
+      ],
+      [
+       ".",
+       false,
+       false
+      ]
+     ],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " a full answer has up to three parts: between or within, the subtype, and how many levels.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "When is it not an experiment at all?",
+     "ans": "If the groups were measured and not created by random assignment, it is a natural-groups design, and that is not an experiment.",
+     "before": [
+      [
+       "This is check 4, and the reader's exam tip says to ask it for every design: did the researcher ",
+       false,
+       false
+      ],
+      [
+       "create",
+       true,
+       false
+      ],
+      [
+       " the groups by manipulating and randomly assigning, or ",
+       false,
+       false
+      ],
+      [
+       "find",
+       true,
+       false
+      ],
+      [
+       " them by measuring? If the \"independent variable\" is a measured personal characteristic, it is natural groups. Section 3 explained why: nothing is manipulated, so the study is correlational. In ",
+       false,
+       false
+      ],
+      [
+       "Place Your Bets",
+       false,
+       true
+      ],
+      [
+       " the groups are extraverts and introverts. In ",
+       false,
+       false
+      ],
+      [
+       "I Want to Eat",
+       false,
+       true
+      ],
+      [
+       " the groups are based on self-reported hunger. Both are natural groups. In ",
+       false,
+       false
+      ],
+      [
+       "Seriously, I Want to Eat",
+       false,
+       true
+      ],
+      [
+       " participants are randomly assigned to 3, 6 or 9 hours without food. Now hunger is created by the researcher, so this one is indeed an experiment.",
+       false,
+       false
+      ]
+     ],
+     "items": [],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " the same topic (hunger) can be an experiment or not. What decides is how people got into their groups.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "How do the tutorial cases come out?",
+     "ans": "Eight cases, four checks, and each case lands on one name.",
+     "before": [
+      [
+       "The tutorial cases as the reader resolves them (p. 15):",
+       false,
+       false
+      ]
+     ],
+     "items": [
+      [
+       [
+        "Bowl Me Over: The Original.",
+        true,
+        false
+       ],
+       [
+        " Within-subjects, all possible orders (2! = 2).",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Bowl Me Over: The Sequel.",
+        true,
+        false
+       ],
+       [
+        " Between-subjects, independent groups with block randomization, multilevel (three levels).",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Place Your Bets.",
+        true,
+        false
+       ],
+       [
+        " Natural groups (extravert or introvert): not an experiment.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "I Want to Eat.",
+        true,
+        false
+       ],
+       [
+        " Natural groups (self-reported hunger): not an experiment.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Seriously, I Want to Eat.",
+        true,
+        false
+       ],
+       [
+        " Random assignment to 3, 6 or 9 hours without food: an experiment.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Room size, matched on verbal IQ.",
+        true,
+        false
+       ],
+       [
+        " Matched-groups design.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Pointing to three locations, with or without a compass.",
+        true,
+        false
+       ],
+       [
+        " Mixed design.",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Stroop task.",
+        true,
+        false
+       ],
+       [
+        " Within: the same participant gets both lists. Measured: total naming time.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [],
+     "so": [
+      [
+       "So this means:",
+       true,
+       false
+      ],
+      [
+       " play them in the game without looking at this list. The aim is that the four checks start to run by themselves.",
+       false,
+       false
+      ]
+     ]
+    },
+    {
+     "type": "card",
+     "q": "What can you now answer?",
+     "ans": "You can now diagnose a design from a description in four checks.",
+     "before": [],
+     "items": [
+      [
+       [
+        "Check 1.",
+        true,
+        false
+       ],
+       [
+        " What is manipulated, what is measured?",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Check 2.",
+        true,
+        false
+       ],
+       [
+        " One condition per person (between), all (within), or one variable of each kind (mixed)?",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Check 3.",
+        true,
+        false
+       ],
+       [
+        " Which subtype: independent groups (with or without block randomization), matched groups, all possible orders, or another within subtype?",
+        false,
+        false
+       ]
+      ],
+      [
+       [
+        "Check 4.",
+        true,
+        false
+       ],
+       [
+        " Were the groups measured and not randomly assigned? Then natural groups: not an experiment.",
+        false,
+        false
+       ]
+      ]
+     ],
+     "after": [
+      [
+       "Likely exam shapes (our estimate):",
+       true,
+       false
+      ],
+      [
+       " a new scenario and the question \"which design is this?\" The wrong options are usually the neighbours: matched groups against natural groups, block randomization against a within-subjects design, or a natural-groups study presented as an experiment.",
+       false,
+       false
+      ]
+     ],
+     "so": []
+    }
+   ],
+   "trap": [
+    "✗ The study compares two groups and reports a difference, so it is a between-subjects experiment.",
+    "✓ Two groups can also be found and not made. If the groups come from a measured characteristic, such as extraversion or self-reported hunger, it is a natural-groups design and not an experiment."
+   ]
+  }
+ ],
+ "tables": [
+  [
+   [
+    "Design",
+    "Per cell",
+    "Gains and costs",
+    "Counterbalancing"
+   ],
+   [
+    "Fully between",
+    "16",
+    "Simple, but low power",
+    "Only randomise the photo order"
+   ],
+   [
+    "Mixed (1): oxytocin between, stakes within",
+    "32",
+    "More power, but more complex",
+    "2 orders (high-low, low-high) × 2 photo sets = 4 versions, × 2 oxytocin groups"
+   ],
+   [
+    "Mixed (2): oxytocin within, stakes between",
+    "32",
+    "More power than fully between",
+    "2 orders × 2 sets = 4 versions"
+   ],
+   [
+    "Fully within",
+    "64",
+    "Most power, most complex; needs 4 × 2 photos",
+    "4 orders × 4 sets = 16 versions"
+   ]
+  ],
+  [
+   [
+    "The question",
+    "Answer",
+    "The example behind it",
+    "Still open"
+   ],
+   [
+    "1 · Why learn methods?",
+    "Psychologists are scientists and practitioners, and not all research is good. A good design rules out alternative explanations.",
+    "Emily Rosa's test of therapeutic touch, with a coin flip to choose the hand. (Step 2)",
+    "The reader does not report her results."
+   ],
+   [
+    "2 · How do you choose between designs?",
+    "More within variables mean more measurements per cell and more power, but more complicated counterbalancing. Put the most important variable within.",
+    "Oxytocin × stakes with N = 64: 16, 32 or 64 per cell; up to 16 versions. (Step 3)",
+    "The reader does not explain why the fully within design uses 4 orders and 4 sets; our reading is in step 3."
+   ],
+   [
+    "3 · How do you balance the order with few orders?",
+    "A balanced Latin square (Williams square): each condition once in each position and once before and after every other condition. Build it with Bradley's method.",
+    "8 conditions: first row A H B G C F D E. (Step 4)",
+    "How Alimena's square is constructed is not in the reader, only when it is possible."
+   ],
+   [
+    "4 · Why and how do you balance the stimuli?",
+    "Different stimuli per condition confound the manipulation with stimulus characteristics. Use the same stimuli in all conditions, distributed across participants.",
+    "Van Zeijts et al.: a Latin square for order and for stories, 8 versions. (Step 5)",
+    "That study returns in Meeting 3."
+   ],
+   [
+    "5 · How do you name a design?",
+    "Four checks: manipulated and measured, between or within, subtype, and whether the groups were measured (natural groups, not an experiment).",
+    "The eight tutorial cases. (Step 6)",
+    "We have the cases only as the reader summarises them."
+   ]
+  ]
+ ]
+}
