@@ -6,10 +6,15 @@ SIDE='''<body>
 <button class="nb" data-nb="1" type="button">📒 <span>My notebook<small>Words and simple explanations · private</small></span></button>
 <div class="nsep">The three readings</div>
 <button class="nb" data-p="r-inf">📘 <span>1 · Inference-making when reading and listening<small>van Zeijts et al. (2024) · three experiments</small></span></button>
-<button class="nb" data-p="r-ilc">📗 <span>2 · The iLC framework and visual narratives<small>Kendeou et al. (2020) · being built next</small></span></button>
-<button class="nb" data-p="r-aud">📙 <span>3 · Audio-support and dyslexia<small>Knoop-van Campen et al. (2022) · being built next</small></span></button>
+<button class="nb" data-p="r-ilc">📗 <span>2 · The iLC framework and visual narratives<small>Kendeou et al. (2020) · theoretical framework</small></span></button>
+<button class="nb" data-p="r-aud">📙 <span>3 · Audio-support and dyslexia<small>Knoop-van Campen et al. (2022) · eye-tracking study</small></span></button>
+<div class="nsep">Put it together</div>
+<button class="nb" data-p="apply">🧩 <span>Compare and apply<small>Readings side by side · iLC verdict · support plans · case clinic</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="Theme5_Reading1_Inference_Making_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme5_Reading2_iLC_Framework_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme5_Reading3_Audio_Support_Dyslexia_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="../edpsy-exams/#t5s1">📝 <span>Practice exams ↗<small>Two Meeting 5 sets of 25</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
 <div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>

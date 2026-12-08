@@ -1,0 +1,9 @@
+{"json": "r3.json", "out": "Theme5_Reading3_Audio_Support_Dyslexia_Summary.docx", "title": "Reading 3 · Audio-support, reading strategies and dyslexia", "short": "Reading 3", "nsteps": "eight",
+"cite": "Knoop-van Campen, C. A. N., Ter Doest, D., Verhoeven, L., & Segers, E. (2022). The effect of audio-support on strategy, time, and performance on reading comprehension in secondary school students with dyslexia. Annals of Dyslexia, 72, 341–360.",
+"verdict": [
+["Does audio-support change reading strategy?", "Yes, in open-ended assignments: with audio, students spread their attention more evenly (disparity 22.59 to 14.70, p = .006), moving towards intensive reading where selective reading fits; no change in summary and statement tasks.", "Whether students chose this or were dragged along by the voice (think-aloud needed)."],
+["Does it change reading time?", "Yes: students took longer with audio (p < .001), with and without dyslexia alike.", "How this changes with age and reading speed (tipping point about 11 to 13, inferred across studies)."],
+["Does it change comprehension?", "No significant effect of condition (p = .353) or group (p = .193).", "Harder tasks without ceiling effects; larger samples."],
+["Do students with dyslexia react differently?", "No significant difference in strategy or in the effect of audio; they only read more slowly (p = .003).", "Small groups (18 and 17); individual differences such as motivation and strategy knowledge."]],
+"concT": "The authors' conclusion (p. 357), in our words",
+"conc": "Audio-support pushed students towards more intensive reading in open-ended assignments, where selective reading fits better, and increased reading time, while performance stayed similar: it impacts reading strategy and reading time in all students, with and without dyslexia. In plain words: the voice changes how and how long students read, not how well they understand; keep it, but teach students to steer it."}

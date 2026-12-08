@@ -4,6 +4,7 @@ const T1 = B + "edpsy-theme1/";
 const T2 = B + "edpsy-theme2/";
 const T3 = B + "edpsy-theme3/";
 const T4 = B + "edpsy-theme4/";
+const T5 = B + "edpsy-theme5/";
 const TOPICS = {
   icap:    { name: "ICAP: the four modes and the I > C > A > P hypothesis (Chi & Wylie, 2014)", where: "Theme 1 · Article 1", links: [["ICAP key concepts", T1 + "#icap-3"], ["ICAP findings", T1 + "#icap-7"]] },
   icapuse: { name: "Using ICAP to design activities and choose control conditions", where: "Theme 1 · Article 1", links: [["ICAP as a tool", T1 + "#icap-9"], ["Assumptions", T1 + "#icap-5"]] },
@@ -66,7 +67,18 @@ const TOPICS = {
   tsc:    { name: "Trait self-control, procrastination, habits and amount of phone use", where: "Theme 4 · Reading 3", links: [["The question", T4 + "#r-sc-1"], ["Three aspects of use", T4 + "#r-sc-2"]] },
   sc13:   { name: "Studies 1 and 2: distractions and problematic phone use (Tables 1 and 2)", where: "Theme 4 · Reading 3", links: [["Study 1", T4 + "#r-sc-3"], ["Study 2", T4 + "#r-sc-4"]] },
   sc3:    { name: "Study 3: what predicted grades, and mediation (Table 3, Figure 2)", where: "Theme 4 · Reading 3", links: [["Study 3 design", T4 + "#r-sc-5"], ["Table 3", T4 + "#r-sc-6"], ["Mediation", T4 + "#r-sc-7"]] },
-  integ4: { name: "Comparing the readings, strategies and classroom guidelines", where: "Theme 4 · Compare and apply", links: [["Compare and apply", T4 + "#apply"], ["What it concludes", T4 + "#r-sc-8"]] }
+  integ4: { name: "Comparing the readings, strategies and classroom guidelines", where: "Theme 4 · Compare and apply", links: [["Compare and apply", T4 + "#apply"], ["What it concludes", T4 + "#r-sc-8"]] },
+  inf5:   { name: "Inference-making: definition, types and why it matters for comprehension", where: "Meeting 5 · Reading 1", links: [["The question", T5 + "#r-inf-1"], ["Reading versus listening", T5 + "#r-inf-2"]] },
+  r1exp:  { name: "The three experiments on questioning while reading and listening (Tables 1, 2 and 4)", where: "Meeting 5 · Reading 1", links: [["Experiment 1", T5 + "#r-inf-4"], ["Experiment 2", T5 + "#r-inf-6"], ["Experiment 3", T5 + "#r-inf-7"]] },
+  r1disc: { name: "Why questioning did not help, and why reading and listening hardly differed", where: "Meeting 5 · Reading 1", links: [["What was known", T5 + "#r-inf-3"], ["What it concludes", T5 + "#r-inf-8"]] },
+  ilc:    { name: "The iLC framework: principles, activation and integration, front and back end", where: "Meeting 5 · Reading 2", links: [["The framework", T5 + "#r-ilc-2"], ["Activation and integration", T5 + "#r-ilc-3"], ["One general skill", T5 + "#r-ilc-4"]] },
+  ilcq:   { name: "Questioning, scaffolding and feedback", where: "Meeting 5 · Reading 2", links: [["Questions that teach", T5 + "#r-ilc-5"]] },
+  ilcmed: { name: "Media affordances and Table 1: inference types across text, pictures and film", where: "Meeting 5 · Reading 2", links: [["Media affordances", T5 + "#r-ilc-6"]] },
+  ilctools:{ name: "Tools built on iLC (MIA, ELCII, TeLCI) and open questions", where: "Meeting 5 · Reading 2", links: [["The tools", T5 + "#r-ilc-7"], ["Open questions", T5 + "#r-ilc-8"]] },
+  aud5:   { name: "Dyslexia, audio-support, reading strategies and the hypotheses", where: "Meeting 5 · Reading 3", links: [["The question", T5 + "#r-aud-1"], ["Reading strategies", T5 + "#r-aud-2"], ["What was known", T5 + "#r-aud-3"]] },
+  audm:   { name: "Design, Table 1 and the disparity score", where: "Meeting 5 · Reading 3", links: [["How they tested it", T5 + "#r-aud-4"], ["Measuring strategy", T5 + "#r-aud-5"]] },
+  audr:   { name: "Results for strategy, time and comprehension (Table 3), explanations and implications", where: "Meeting 5 · Reading 3", links: [["Strategy and time", T5 + "#r-aud-6"], ["Comprehension", T5 + "#r-aud-7"], ["What it concludes", T5 + "#r-aud-8"]] },
+  syn5:   { name: "Comparing the studies through iLC; modalities and dyslexia; support plans", where: "Meeting 5 · Compare and apply", links: [["Compare and apply", T5 + "#apply"]] }
 };
 const SKILLS = { def: "Key concepts and definitions", find: "Main findings", fig: "Reading figures and tables", comp: "Comparing theories", app: "Applying to new situations" };
 window.EXAMS = window.EXAMS || [];
@@ -75,5 +87,6 @@ const GROUPS = [
   { id: "t1", name: "Theme 1", sub: "Learning strategies" },
   { id: "t2", name: "Theme 2", sub: "Motivation" },
   { id: "t3", name: "Theme 3", sub: "Self-regulation" },
-  { id: "t4", name: "Theme 4", sub: "Digital learning" }
+  { id: "t4", name: "Theme 4", sub: "Digital learning" },
+  { id: "t5", name: "Meeting 5", sub: "Reading comprehension" }
 ];
