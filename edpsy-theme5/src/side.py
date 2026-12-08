@@ -1,0 +1,42 @@
+SIDE='''<body>
+<div class="app"><aside class="side">
+<div><div class="crumb">Educational Psychology · Year 2 · Block 2</div><div class="brand" style="margin-top:6px">Theme 5<span>Reading comprehension</span></div></div>
+<nav class="nav" aria-label="Theme 5 sections">
+<button class="nb on" data-p="start">🧭 <span>Start here<small>The theme as one story</small></span></button>
+<button class="nb" data-nb="1" type="button">📒 <span>My notebook<small>Words and simple explanations · private</small></span></button>
+<div class="nsep">The three readings</div>
+<button class="nb" data-p="r-inf">📘 <span>1 · Inference-making when reading and listening<small>van Zeijts et al. (2024) · three experiments</small></span></button>
+<button class="nb" data-p="r-ilc">📗 <span>2 · The iLC framework and visual narratives<small>Kendeou et al. (2020) · being built next</small></span></button>
+<button class="nb" data-p="r-aud">📙 <span>3 · Audio-support and dyslexia<small>Knoop-van Campen et al. (2022) · being built next</small></span></button>
+<div class="nsep">Practise</div>
+<a class="nb" href="Theme5_Reading1_Inference_Making_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
+</nav>
+<div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>
+</aside>
+<main>
+
+<!-- ================= START HERE ================= -->
+<section class="panel on" id="p-start">
+<div class="hero"><div class="emo">🧭📖</div>
+<div class="eyebrow">Theme 5 · Reading comprehension · Prepared for Sezen</div>
+<h1 style="max-width:calc(100% - 120px)">A child can read every word and still miss the story. What does understanding a text really take, and can listening, pictures or audio help?</h1>
+<p class="sub">Reading comprehension is the skill school depends on. This theme asks why young and struggling readers find it hard, what role inference-making plays, and whether other media than written text can support it.</p>
+</div>
+
+<div class="eyebrow" style="margin-top:6px">The story of this theme · 5 short chapters</div>
+<h2 style="margin-top:.1em">What is this theme really for, and how do the readings fit?</h2>
+<div class="lede" style="max-width:none;margin:10px 0 14px">
+<p><b>🔭 Zoomed out.</b> Themes 1 to 4 were about how students learn, what drives them, how they regulate themselves, and what phones do to their attention. Theme 5 turns to the skill under all of it: understanding what you read, and especially <b>inference-making</b>, filling in what a text leaves unsaid.</p>
+<p><b>Three readings, one line.</b> (1) <b>Inference-making when reading and listening</b> tests, in three experiments with second graders, whether listening is an easier place to practise inferences, with questions during the story. (2) <b>The iLC framework</b> gives the theory: inference is one skill across media, which can be taught with pictures and videos through questioning with scaffolding and feedback. (3) <b>Audio-support and dyslexia</b> asks what having a text read aloud does to how secondary school students with dyslexia read.</p>
+</div>
+<p class="mini">Then follow the story chapter by chapter. Use ◀ ▶, the bars or your arrow keys.</p>
+<div id="storyDeck" style="margin:10px 0 26px"></div>
+
+<h3>The readings, and what each one is for</h3>
+<p class="mini">Each reading has its own walk-through: at every step, Learn (the teaching cards) and Play (a game you act on), with the four tiles below.</p>
+<div class="rmap" id="rmap"></div>
+</section>
+
+<!-- ================= READING 1 · placeholder marker ================= -->
+'''
