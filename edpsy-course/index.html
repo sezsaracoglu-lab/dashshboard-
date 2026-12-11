@@ -18,7 +18,7 @@ a{color:inherit}
 header.top{border-bottom:1px solid var(--line);background:rgba(247,245,240,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
 .mark{font-family:var(--serif);font-weight:600;text-decoration:none;font-size:1.1rem}
-.menu{display:flex;gap:16px;font-size:.9rem}.menu a{text-decoration:none;color:var(--muted)}.menu a:hover{color:var(--ink)}
+.menu{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap;justify-content:flex-end}.menu a{text-decoration:none;color:var(--muted)}.menu a:hover{color:var(--ink)}
 /* journey bar */
 .jbar{position:sticky;top:56px;z-index:9;background:rgba(247,245,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);transform:translateY(-110%);opacity:0;visibility:hidden;transition:transform .35s ease,opacity .35s,visibility .35s}
 .jbar.on{transform:none;opacity:1;visibility:visible}
@@ -115,8 +115,8 @@ footer{padding:50px 0 60px;color:var(--muted);font-size:.85rem;text-align:center
   .mlist{display:grid}
   .map{padding:16px}
   .mark{white-space:nowrap;font-size:1rem}
-  .menu{gap:12px;font-size:.82rem}
-  .menu a:last-child{display:none}
+  .menu{gap:4px 12px;font-size:.82rem}header.top .wrap{height:auto;min-height:56px;padding-top:8px;padding-bottom:8px;gap:12px}
+  
   .menu a{white-space:nowrap}
   .link{display:block}
   .link b{white-space:normal;margin-right:4px}
@@ -138,7 +138,7 @@ footer{padding:50px 0 60px;color:var(--muted);font-size:.85rem;text-align:center
 <body>
 <script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 <header class="top"><div class="wrap"><a class="mark" href="../">Sezen Saracoglu</a>
-<nav class="menu"><a href="https://sezsaracoglu-lab.github.io/dashshboard-/">Home</a><a href="../study/#edpsy">Study hub</a><a href="../edpsy-exams/">Practice exams</a><a href="../edpsy-theme1/">Theme 1</a><a href="../edpsy-theme2/">Theme 2</a><a href="../edpsy-theme3/">Theme 3</a><a href="../edpsy-theme4/">Theme 4</a></nav></div></header>
+<nav class="menu"><a href="https://sezsaracoglu-lab.github.io/dashshboard-/">Home</a><a href="../study/#edpsy">Study hub</a><a href="../edpsy-exams/">Practice exams</a><a href="../edpsy-theme1/">Theme 1</a><a href="../edpsy-theme2/">Theme 2</a><a href="../edpsy-theme3/">Theme 3</a><a href="../edpsy-theme4/">Theme 4</a><a href="../edpsy-theme5/">Theme 5</a></nav></div></header>
 
 <nav class="jbar" id="jbar" aria-label="The journey"><div class="wrap">
 <a href="#how">How it works</a><a href="#t1">1 · Strategies</a><a href="#t2">2 · Motivation</a><a href="#t3">3 · Self-regulation</a><a href="#t4">4 · Digital learning</a><a href="#t5">5 · Reading comprehension</a><a href="#soon">Themes 6 to 8</a><a href="#roles">Roles</a><a href="#goals">Course goals</a><a href="#next">Start studying</a>
