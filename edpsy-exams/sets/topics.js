@@ -6,14 +6,14 @@ const T3 = B + "edpsy-theme3/";
 const T4 = B + "edpsy-theme4/";
 const T5 = B + "edpsy-theme5/";
 const TOPICS = {
-  icap:    { name: "ICAP: the four modes and the I > C > A > P hypothesis (Chi & Wylie, 2014)", where: "Theme 1 · Article 1", links: [["ICAP key concepts", T1 + "#icap-3"], ["ICAP findings", T1 + "#icap-7"]] },
-  icapuse: { name: "Using ICAP to design activities and choose control conditions", where: "Theme 1 · Article 1", links: [["ICAP as a tool", T1 + "#icap-9"], ["Assumptions", T1 + "#icap-5"]] },
-  icaplim: { name: "Limitations and caveats of ICAP", where: "Theme 1 · Article 1", links: [["ICAP limits", T1 + "#icap-8"]] },
-  gls:     { name: "Generative learning strategies: definition and evidence (Brod, 2021)", where: "Theme 1 · Article 2", links: [["GLS key concepts", T1 + "#gls-3"], ["Table 1 and strategy cards", T1 + "#gls-7"]] },
-  glsage:  { name: "Age, development and adapting generative strategies", where: "Theme 1 · Article 2", links: [["The developing learner", T1 + "#gls-5"], ["Why the differences", T1 + "#gls-8"], ["Support dial", T1 + "#gls-9"]] },
-  dp:      { name: "Distributed practice, lag and retention interval (Gerbier & Toppino, 2015)", where: "Theme 1 · Article 3", links: [["Spacing key concepts", T1 + "#dp-3"], ["Interactive Figure 2", T1 + "#dp-7"]] },
-  dpmech:  { name: "Why spacing works: deficient processing, retrieval, consolidation", where: "Theme 1 · Article 3", links: [["The brain", T1 + "#dp-6"], ["Retrieval accounts", T1 + "#dp-8"]] },
-  dpedu:   { name: "Applying distributed practice and testing in education", where: "Theme 1 · Article 3", links: [["Classroom and learners", T1 + "#dp-9"], ["Design the app", T1 + "#case"]] },
+  icap:    { name: "ICAP: the four modes and the I > C > A > P hypothesis (Chi & Wylie, 2014)", where: "Theme 1 · Article 1", links: [["The four modes", T1 + "#icap-2"], ["The evidence", T1 + "#icap-5"]] },
+  icapuse: { name: "Using ICAP to design activities and choose control conditions", where: "Theme 1 · Article 1", links: [["ICAP as a tool", T1 + "#icap-8"], ["Assumptions", T1 + "#icap-3"]] },
+  icaplim: { name: "Limitations and caveats of ICAP", where: "Theme 1 · Article 1", links: [["ICAP limits", T1 + "#icap-7"]] },
+  gls:     { name: "Generative learning strategies: definition and evidence (Brod, 2021)", where: "Theme 1 · Article 2", links: [["GLS key concepts", T1 + "v1.html#gls-3"], ["Table 1 and strategy cards", T1 + "v1.html#gls-7"]] },
+  glsage:  { name: "Age, development and adapting generative strategies", where: "Theme 1 · Article 2", links: [["The developing learner", T1 + "v1.html#gls-5"], ["Why the differences", T1 + "v1.html#gls-8"], ["Support dial", T1 + "v1.html#gls-9"]] },
+  dp:      { name: "Distributed practice, lag and retention interval (Gerbier & Toppino, 2015)", where: "Theme 1 · Article 3", links: [["Spacing key concepts", T1 + "v1.html#dp-3"], ["Interactive Figure 2", T1 + "v1.html#dp-7"]] },
+  dpmech:  { name: "Why spacing works: deficient processing, retrieval, consolidation", where: "Theme 1 · Article 3", links: [["The brain", T1 + "v1.html#dp-6"], ["Retrieval accounts", T1 + "v1.html#dp-8"]] },
+  dpedu:   { name: "Applying distributed practice and testing in education", where: "Theme 1 · Article 3", links: [["Classroom and learners", T1 + "v1.html#dp-9"], ["Design the app", T1 + "v1.html#case"]] },
   mdef:  { name: "What motivation is, and the six theories at a glance", where: "Theme 2 · Reading 1", links: [["What it is", T2 + "#r-mot-1"], ["The map", T2 + "#r-mot-2"]] },
   se:    { name: "Self-efficacy: sources, outcome expectations, calibration", where: "Theme 2 · Reading 1", links: [["Can I do it?", T2 + "#r-mot-3"]] },
   evt:   { name: "Expectancy-value theory: expectancy, task values, cost", where: "Theme 2 · Reading 1", links: [["Can I do it?", T2 + "#r-mot-3"]] },

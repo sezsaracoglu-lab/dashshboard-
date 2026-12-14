@@ -1,0 +1,6 @@
+const DONE=(S,k)=>S.got[k]||S.end;
+const PIL=(x,y,w,t,c,f)=>BX(x,y,w,26,f,c,1.4,13)+`<text x="${x+w/2}" y="${y+17}" ${mid} font-weight="700" font-size="11" fill="${c}">${t}</text>`;
+const ROWS=(S,rows,y0,h,gap)=>rows.map((p,i)=>{const on=DONE(S,p[0]),y=y0+i*(h+gap);return BX(14,y,612,h,on?p[4]:'#fff',on?p[3]:'#c9cfd9',1.5,10)+(on?`<text x="28" y="${y+h/2+4}" font-weight="700" font-size="11.5" fill="${p[3]}">${p[1]}</text><text x="${p[5]||200}" y="${y+h/2+4}" font-size="11" fill="#2f3542">${p[2]}</text>`:`<text x="320" y="${y+h/2+4}" ${mid} font-size="11" fill="#9aa3ad">${p[6]||'?'}</text>`)}).join('');
+const BIN2=(S,R,keys,labs,subs,cols,fills,y0,hh)=>{let s='';const pick=S.r&&S.r.pick&&!S.ans&&!S.end,w=keys.length===2?300:196,gap=keys.length===2?312:208;
+ keys.forEach((k,i)=>{const x=14+i*gap,items=R.filter(r=>r.pick===k&&(S.got[r.k]||S.end));
+  s+=`<g ${S.z(k)}>`+BX(x,y0,w,hh,fills[i],pick?'#34466b':cols[i],pick?2:1.6,14,pick?'stroke-dasharray="6 4"':'')+`<text x="${x+w/2}" y="${y0+22}" ${mid} font-weight="700" font-size="12.5" fill="${cols[i]}">${labs[i]}</text>`+(subs?`<text x="${x+w/2}" y="${y0+38}" ${mid} class="t-s">${subs[i]}</text>`:'')+items.map((r,j)=>`<text x="${x+w/2}" y="${y0+(subs?58:48)+j*18}" ${mid} font-size="10.8" fill="#2f3542">${r.ic} ${r.lab}</text>`).join('')+`</g>`});return s};

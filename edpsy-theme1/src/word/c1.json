@@ -1,0 +1,9 @@
+{"json": "r1.json", "out": "Theme1_Reading1_ICAP_Summary.docx", "title": "Reading 1 · The ICAP framework", "short": "Reading 1", "nsteps": "eight",
+"cite": "Chi, M. T. H., & Wylie, R. (2014). The ICAP framework: Linking cognitive engagement to active learning outcomes. Educational Psychologist, 49(4), 219–243.",
+"verdict": [
+["What are the modes of engagement?", "Passive (receiving), active (manipulating), constructive (generating) and interactive (dialoguing), defined by overt behaviour (Table 1, p. 221).", "Covert thinking can differ from overt behaviour; borders between modes are soft."],
+["How do the modes affect learning?", "Learning increases from passive to interactive (I > C > A > P), from recall to co-creation; supported by a four-mode study, three-mode studies, pairwise comparisons and classroom studies.", "The knowledge-change processes are hypothetical; most studies are reinterpreted."],
+["When may it not hold?", "With shallow assessments, domains without a deeper rationale or schema, and tasks that differ within one mode (pp. 235–237).", "How to predict differences within a mode."],
+["How can it be used?", "To explain discrepant findings, choose same-mode control conditions, code outputs and design lessons (pp. 237–238).", "Larger tests of ICAP-based teacher training."]],
+"concT": "The authors' conclusion (p. 240), in our words",
+"conc": "ICAP is a hypothesis about the relative level of learning linked to the four modes, which finds regularity across a large body of studies and can inform classroom and laboratory research. In plain words: the more students produce, and produce together, the deeper they learn; judge an activity by what students actually do with it."}
