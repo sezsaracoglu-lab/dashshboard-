@@ -1,6 +1,6 @@
 import re,json,html
 import sys
-for _f in ['r1_cards']:
+for _f in ['r1_cards','r2_cards','r3_cards']:
     exec(open('/home/claude/dashshboard-/edpsy-theme1/src/'+_f+'.py',encoding='utf-8').read())
 pass
 STEPS=globals()[sys.argv[2]]

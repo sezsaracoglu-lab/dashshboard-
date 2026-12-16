@@ -12,7 +12,9 @@ SIDE='''<body>
 <button class="nb" data-p="apply">🧩 <span>Compare and apply<small>Learning goals · the app case · case clinic</small></span></button>
 <button class="nb" data-p="vd">🎬 <span>Videos<small>One per reading · T1 M1-1 to M1-3</small></span></button>
 <div class="nsep">Practise</div>
-<a class="nb" href="Theme1_Reading1_ICAP_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme1_Reading1_ICAP_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>ICAP framework</small></span></a>
+<a class="nb" href="Theme1_Reading2_Generative_Learning_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Generative learning by age</small></span></a>
+<a class="nb" href="Theme1_Reading3_Distributed_Practice_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Distributed practice</small></span></a>
 <a class="nb" href="../edpsy-exams/#t1">📝 <span>Practice exams ↗<small>Theme 1 sets of 25</small></span></a>
 <a class="nb" href="v1.html">🗂️ <span>Earlier version ↗<small>The previous Theme 1 page</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>

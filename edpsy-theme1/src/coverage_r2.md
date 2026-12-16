@@ -1,0 +1,5 @@
+# Coverage · Reading 2 · Brod (2021)
+Covered (step): definition and scope, exclusions (1); production/mediation/utilization deficiencies, knowledge, executive functions, metacognition, hopeful side (2); concept mapping mechanism, Schroeder 2018 effect sizes, Gurlitt & Renkl, Karpicke 2014 (3); explaining forms, Bisra 2018, Rittle-Johnson 2017, age studies, McEldoon 2013 (4); predicting and testing mechanisms and age studies, Rowland 2014, Adesope & Trevisan 2017, Lipowski 2014, Aslan & Bäuml 2016 (5); questioning and drawing mechanisms and age studies (6); Table 1 redrawn, tentativeness, file-drawer, explanation, Breitwieser & Brod 2020, research agenda (7); support, its limit, age as proxy, conclusion (8).
+Our own work: all characters and app examples; game layouts; "kitchen tools" metaphor; ICAP link remarks labelled as ours.
+Not covered in depth: individual drawing studies' procedures beyond those named (Lesgold, Rasco detail), Ruggeri 2019 self-reflection detail.
+Uncertain: none flagged after fact check.
