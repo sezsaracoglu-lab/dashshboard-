@@ -1,5 +1,6 @@
 const fs=require('fs');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,Footer,PageNumber,LevelFormat}=require('docx');
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,Footer,PageNumber,LevelFormat,ImageRun}=require('docx');const path=require('path');
+function FIG(k){const f=path.join(__dirname,'figs',k+'.png');const b=fs.readFileSync(f);const w=b.readUInt32BE(16),h=b.readUInt32BE(20);const W2=600;return new Paragraph({children:[new ImageRun({type:'png',data:b,transformation:{width:W2,height:Math.round(h*W2/w)}})],spacing:{before:120,after:200},alignment:AlignmentType.CENTER})}
 const NAVY='2B3A5C',GOLD='B8923A',GREY='5D6472',SAGE='4F7A5A',CLAY='A8553D',F='Garamond';
 const W=9026;
 function runs(t,o={}){const out=[];t.split(/(\*\*[^*]+\*\*)/).forEach(s=>{if(!s)return;const b=s.startsWith('**');out.push(new TextRun({text:b?s.slice(2,-2):s,bold:b||o.bold,italics:o.italics,color:o.color,font:F,size:o.size||24}))});return out}
@@ -26,7 +27,7 @@ add(new Paragraph({children:[new TextRun({text:'EDUCATIONAL PSYCHOLOGY · THEME 
 R1.forEach(s=>{
  add(H1('Step '+s.n+' · '+s.h2),Q(s.q),P('**Why this matters.** '+s.why));
  s.cards.forEach(c=>{add(H2(c.h));
-  c.lines.forEach(l=>{if(l.startsWith('§ANS '))add(ANS(l.slice(5)));else if(l.startsWith('§SO '))add(SO(l.slice(4).trim()));else if(l.startsWith('§LI '))add(BUL(l.slice(4)));else add(P(l))})});
+  c.lines.forEach(l=>{if(l.startsWith('§FIG '))add(FIG(l.slice(5).trim()));else if(l.startsWith('§ANS '))add(ANS(l.slice(5)));else if(l.startsWith('§SO '))add(SO(l.slice(4).trim()));else if(l.startsWith('§LI '))add(BUL(l.slice(4)));else add(P(l))})});
  add(TRAP(s.trap[0],s.trap[1]),SP());
  add(table(['What you can now answer','In short'],s.recap.map(r=>[r[0],r[1]]),[2900,W-2900]),SP());
 });

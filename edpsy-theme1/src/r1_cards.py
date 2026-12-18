@@ -163,7 +163,7 @@ cards=[QS('If you test all four modes on the same material, does the ICAP order 
  'In the authors\' lab study in materials science (Menekse, Stump, Krause &amp; Chi, 2013), after a short background text, students either <b>read</b> a passage (passive), <b>read and highlighted</b> important sentences (active), <b>interpreted a graph</b> carrying the same information without reading the passage (constructive), or <b>interpreted the graph with a peer</b> (interactive). Pretest to posttest gains followed the ICAP order (Figure 2, p. 229–230).'+
  SO('this is the strongest single test, because all four modes were compared on the same content.')+BR('Next: a study with three roles.')+'</p>'),
 ('What did the three-role study find?',
- '<p>'+A('Listening < summarizing < explaining, on near and far transfer tests.')+
+ '<p>'+A('Listening &lt; summarizing &lt; explaining, on near and far transfer tests.')+
  'In Coleman, Brown and Rivkin (1997), on evolutionary biology, groups of three students rotated roles: <b>listening</b> to another student (passive), <b>summarizing</b> (active, because many summaries did not go beyond the given text) and <b>explaining</b> (constructive). The authors reinterpreted the conditions in ICAP terms and averaged over whether students prepared to teach. Scores rose from listening to summarizing to explaining (Figure 3, p. 230). It was not interactive, because the "partners" were told only to listen.'+
  SO('the ICAP label depends on what students actually did: summaries that copy the text count as active.')+BR('Next: a study with three study methods.')+'</p>'),
 ('What did the plate tectonics study find?',
