@@ -46,7 +46,7 @@ SEC(('r1',3,0),'What is self-efficacy, where does it come from, and what does it
  [('What is self-efficacy, and where does it come from?',CARD('Self-efficacy is your belief that you can carry out a task at a certain level; it grows from four sources.',
    'It comes from '+T('recdet','social cognitive theory')+', Albert Bandura\'s theory (1986) that people learn and act through the interplay of what they think, what they do and what surrounds them. '+T('selfeff','Self-efficacy')+' asks "can I do this?" about a specific task. Its four sources:'+
    TL([('1','Mastery experience: your own earlier success'),('2','Vicarious experience: seeing someone like you succeed'),('3','Social persuasion: someone telling you that you can'),('4','Affective or physiological states: calm or nerves in your body')])+
-   EX('Maya passed last week\'s quiz (mastery), saw her friend solve the same problem (vicarious), heard her tutor say "you\'re ready" (persuasion), and feels calm (state).'),
+   EX('Zoe passed last week\'s quiz (mastery), saw her friend solve the same problem (vicarious), heard her tutor say "you\'re ready" (persuasion), and feels calm (state).'),
    'self-efficacy is task-specific and has identifiable sources a teacher can work on.','Next: what does it predict?')),
   ('What does self-efficacy predict?',CARD('Higher self-efficacy goes with better choices, more effort and persistence, more strategy use, better emotions and higher achievement.',
    'The chapter lists links with course and career choices, effort and persistence (also after failure), the use of self-regulatory strategies (the ways students steer their own learning, such as planning and checking), more positive and fewer negative emotions, and achievement. The authors present these as relations found in research: students who believe they can, tend to act in ways that help them learn.',
@@ -63,7 +63,7 @@ SEC(('r1',3,0),'What is self-efficacy, where does it come from, and what does it
   ('What can you now answer?',RECAP('Self-efficacy is a task-specific "I can", fed by four sources and linked to choices, effort, strategies, emotions and achievement.',
    [('Definition?','Belief in your capacity to carry out a behaviour at a particular level.'),('Sources?','Mastery, vicarious, persuasion, physiological and affective states.'),('Look-alikes?','Outcome expectation (action leads to outcome) and self-concept (general ability).'),('Extras?','Calibration (Chen, 2003; Klassen, 2007), collective efficacy, combined sources (Chen &amp; Usher, 2013).')],
    'name the source in a vignette; separate self-efficacy from its look-alikes; interpret a calibration finding.','Next tab: ② expectancy-value theory.'))],
- ['Pick which of three thoughts is self-efficacy.','Four small events happen to Maya: for each, <b>tap the source</b> of her confidence; the card gets its official name.','Predict the result of the two studies that close the scene.'])
+ ['Pick which of three thoughts is self-efficacy.','Four small events happen to Zoe: for each, <b>tap the source</b> of her confidence; the card gets its official name.','Predict the result of the two studies that close the scene.'])
 
 # ---------- step 3 · expectancy-value ----------
 SEC(('r1',3,1),'Which two beliefs best predict what students choose and how well they do, and how do they work together?',
@@ -88,7 +88,7 @@ SEC(('r1',3,1),'Which two beliefs best predict what students choose and how well
   ('What can you now answer?',RECAP('Expectancy predicts performance, value predicts choice, and they interact; value comes in four kinds, including cost.',
    [('The two beliefs?','Expectancy (how well will I do) and task value (is it worth it).'),('What they predict?','Expectancy: performance; value: choices; interaction (Nagengast et al., 2011; Trautwein et al., 2012).'),('Kinds of value?','Utility, attainment, intrinsic, cost.'),('Development?','Predictive from first grade, beliefs decline; gender differences; Frome et al. (2006).'),('Cost?','Battle &amp; Wigfield (2003); Perez et al. (2014): effort and opportunity cost.')],
    'predict choice versus performance; classify a value statement; read an interaction (neither compensates).','Next step: ④ do I want to?'))],
- ['Sort four of Leo\'s thoughts: <b>tap the value chip</b> each thought belongs to.','Predict what each dial (expectancy, value) best predicts.','Meet the twist: decide whether the two dials add up or multiply.'])
+ ['Sort four of Adam\'s thoughts: <b>tap the value chip</b> each thought belongs to.','Predict what each dial (expectancy, value) best predicts.','Meet the twist: decide whether the two dials add up or multiply.'])
 
 # ---------- step 4 · interest ----------
 SEC(('r1',4,0),'What kinds of interest are there, how does interest grow, and what does it do for learning?',

@@ -1,8 +1,8 @@
 # How-to-play guides, matched to each game's own instructions
 G={
 ('r1',2,0):['Read the student\'s sentence on the card.','<b>Tap the tile</b> with the question that sentence answers.','The tile shows the theory and its key ideas. Do all six students.'],
-('r1',3,0):['Seven moments with Maya come one at a time.','<b>Decide first</b>: which thought is self-efficacy, and which source each event feeds; tap your answer.','The tank and the source cards fill in; two studies close the scene.'],
-('r1',3,1):['Eight thoughts and studies about Leo come one at a time.','<b>Decide first</b>: which kind of value a thought shows, or what a dial predicts.','Watch the two dials and the result bar react, and meet the twist: do they add up or multiply?'],
+('r1',3,0):['Seven moments with Zoe come one at a time.','<b>Decide first</b>: which thought is self-efficacy, and which source each event feeds; tap your answer.','The tank and the source cards fill in; two studies close the scene.'],
+('r1',3,1):['Eight thoughts and studies about Adam come one at a time.','<b>Decide first</b>: which kind of value a thought shows, or what a dial predicts.','Watch the two dials and the result bar react, and meet the twist: do they add up or multiply?'],
 ('r1',4,0):['Noah has four moments in his chemistry years.','For each, <b>tap the stone</b> on the path he stands on; the stone shows its name.','Then predict the results of two studies.'],
 ('r1',4,1):['Five students do the same homework for different reasons.','<b>Tap the place on the line</b>, from controlled to autonomous, where each reason belongs; it shows its name.','Then predict three findings.'],
 ('r1',5,0):['Four students each state an aim: <b>tap the cell</b> of the grid where it belongs.','The grid turns into the meta-analysis chart: <b>predict each bar</b> (above or below the line) before it appears.'],

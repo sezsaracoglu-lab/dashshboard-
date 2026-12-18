@@ -149,7 +149,7 @@ SEC(('r3',8,0),'How should teachers use the five supports together, and how stro
    'One kind of motivation can be fed by several practices: many routes to the same goal. But one practice is seldom enough: structure works best with autonomy support and a warm climate, collaboration with structure, technology carrying other practices.',
    'think in combinations, not single tricks.','Next: universality versus precision.')),
   ('Do the practices work the same for every student?',CARD('Partly: most practices help broadly, but the same practice can mean different things to different students, so tailoring matters.',
-   'Confident students may relish choice and rationales; less confident students may find them demoralizing. Belonging and growth messages can be vital for students whose belonging and competence are constantly questioned, and feel patronizing to others. '+EX('Maya, confident in maths, thrives on choice; Leo, unsure of himself, needs structure first.'),
+   'Confident students may relish choice and rationales; less confident students may find them demoralizing. Belonging and growth messages can be vital for students whose belonging and competence are constantly questioned, and feel patronizing to others. '+EX('Zoe, confident in maths, thrives on choice; Adam, unsure of himself, needs structure first.'),
    'diagnose the student\'s motivational challenge first, then choose.','Next: partnership.')),
   ('What do the authors ask of researchers and educators?',CARD('Close partnership, so motivating teaching becomes routine.',
    'Researchers should address the challenges educators report, offer workshops, interventions or consulting, and co-design approaches with teachers.',

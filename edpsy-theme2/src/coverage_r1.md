@@ -11,5 +11,5 @@
 - Integrating across perspectives: variable-centred (Ciani 2011; Hulleman 2008), person-centred (Conley 2012; Shell & Husman 2008), context (Turner 2011; Guthrie & Wigfield; Nolen 2007) (pp. 97–98): step 6 tab 2.
 - Future directions, six points, Zhou & Winne 2012 (pp. 98–99): step 6 tab 3.
 - Conclusion (p. 99): verdict, step 7, Word summary.
-- Our own work: all student characters (Maya, Leo, Noah, Emma, Lina, Ana, Ben, Sam), the six plain questions, the pairing of theories, all game layouts, car and doctor metaphors.
+- Our own work: all student characters (Zoe, Adam, Noah, Emma, Lina, Ana, Ben, Sam), the six plain questions, the pairing of theories, all game layouts, car and doctor metaphors.
 - Not covered in detail: individual references in the chapter's notes beyond notes 2–3; detailed lists of every study cited only by name.

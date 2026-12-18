@@ -7,5 +7,5 @@
 - Growth mindset, attributions, mastery goals and Table 4 (Sisk 2018, Mueller & Dweck 1998, mastery goal structure, Koenka 2021, Church 2001): step 6; Table 4 redrawn.
 - Relatedness and belonging and Table 5 (Larose 2005, Anderman 2003, Gray 2018, Cohen & Garcia 2008, Walton & Cohen 2011): step 7; Table 5 redrawn.
 - Conclusions (evidence strength, overlap, universality versus precision, partnership): step 8, verdict in step 9, Word summary.
-- Our own work: Ms Rossi, Maya, Leo, Teachers A and B, the climbing wall, thermostat and gardener images, all game cases.
+- Our own work: Ms Rossi, Zoe, Adam, Teachers A and B, the climbing wall, thermostat and gardener images, all game cases.
 - Not covered in detail: every individual study listed inside Tables 1–5; the chapter has no page numbers (online edition), so references point to sections.
