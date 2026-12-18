@@ -8,7 +8,7 @@ add(new Paragraph({children:[new TextRun({text:'EDUCATIONAL PSYCHOLOGY · THEME 
 R1.forEach(s=>{
  add(H1('Step '+s.n+' · '+s.h2),Q(s.q),P('**Why this matters.** '+s.why));
  s.cards.forEach(c=>{add(H2(c.h));
-  c.lines.forEach(l=>{if(l.startsWith('§ANS '))add(ANS(l.slice(5)));else if(l.startsWith('§SO '))add(SO(l.slice(4).trim()));else if(l.startsWith('§LI '))add(BUL(l.slice(4)));else add(P(l))})});
+  c.lines.forEach(l=>{if(l.startsWith('§FIG '))add(FIG(l.slice(5).trim()));else if(l.startsWith('§ANS '))add(ANS(l.slice(5)));else if(l.startsWith('§SO '))add(SO(l.slice(4).trim()));else if(l.startsWith('§LI '))add(BUL(l.slice(4)));else add(P(l))})});
  add(TRAP(s.trap[0],s.trap[1]),SP());
  add(table(['What you can now answer','In short'],s.recap.map(r=>[r[0],r[1]]),[2900,W-2900]),SP());
 });

@@ -1,6 +1,9 @@
 import re,json,html
-exec(open('/home/claude/dashshboard-/edpsy-theme4/src/r1_cards.py',encoding='utf-8').read())
+import os
+for _f in ['r1_cards','r2_cards','r3_cards','figs']:
+    exec(open('/home/claude/dashshboard-/edpsy-theme4/src/'+_f+'.py',encoding='utf-8').read())
 def md(h):
+    h=re.sub(r'<span class="cfig" data-fig="(\w+)".*?<!--/fig-->',r'\n§FIG \1\n',h,flags=re.S)
     h=re.sub(r'<span class="bridge">.*?</span>','',h)
     h=h.replace('<span class="soth"><b>So this means:</b>','\n§SO ')
     h=re.sub(r'<span class="ans">⭐ (.*?)</span>',r'§ANS \1\n',h)

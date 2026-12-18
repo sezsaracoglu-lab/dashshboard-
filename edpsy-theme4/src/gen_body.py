@@ -3,6 +3,7 @@ exec(open('r1_cards.py',encoding='utf-8').read())
 import os
 for _f in ['r2_cards.py','r2_end.py','r3_cards.py','r3_end.py']:
     if os.path.exists(_f): exec(open(_f,encoding='utf-8').read())
+exec(open('figs.py',encoding='utf-8').read())
 TERMS=[('<b>Media multitasking</b>','mmt'),('<b>Attention</b>','attn'),('<b>Information processing theory</b>','ipt'),('<b>bottleneck theory</b>','bott'),('<b>cognitive control</b>','cogc'),('<b>scattered attention hypothesis</b>','scat'),('<b>trained attention hypothesis</b>','trai'),('<b>visual working memory</b>','wmem'),('<b>on-task</b>','onoff'),('<b>mediator</b>','medi'),('<b>time-contingent</b>','tcon'),('<b>CPU_Multitasking</b>','cpum'),('<b>CPU_SRLBehavior</b>','cpus'),('<b>switch-load theory</b>','swit'),('<b>Cronbach\'s alpha</b>','alph'),('<b>Spearman\'s rho</b>','spear'),('<b>Hierarchical regression</b>','hreg'),('<b>trait self-control</b>','tsc'),('<b>procrastination</b>','proc'),('<b>mediation</b>','medi2'),('<b>habit</b>','habit'),('<b>Mediation</b>','medi2'),('<b>Procrastination</b>','proc')]
 def tm(html):
     for a,g in TERMS:

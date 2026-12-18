@@ -1,5 +1,7 @@
 const fs=require('fs');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,Footer,PageNumber,LevelFormat}=require('docx');
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,Footer,PageNumber,LevelFormat,ImageRun}=require('docx');
+const path=require('path');function FIG(k){const f=path.join(__dirname,'figs',k+'.png');const b=fs.readFileSync(f);const w=b.readUInt32BE(16),h=b.readUInt32BE(20);const W2=600;return new Paragraph({children:[new ImageRun({type:'png',data:b,transformation:{width:W2,height:Math.round(h*W2/w)}})],spacing:{before:120,after:200},alignment:AlignmentType.CENTER})}
+
 const NAVY='2B3A5C',GOLD='B8923A',GREY='5D6472',SAGE='4F7A5A',CLAY='A8553D',F='Garamond';
 const W=9026;
 function runs(t,o={}){const out=[];t.split(/(\*\*[^*]+\*\*)/).forEach(s=>{if(!s)return;const b=s.startsWith('**');out.push(new TextRun({text:b?s.slice(2,-2):s,bold:b||o.bold,italics:o.italics,color:o.color,font:F,size:o.size||24}))});return out}
