@@ -3,6 +3,12 @@ exec(open('r1_cards.py',encoding='utf-8').read())
 for _f in ['r2_cards.py','r2_end.py','r3_cards.py','r3_end.py']:
     if os.path.exists(_f): exec(open(_f,encoding='utf-8').read())
 exec(open('r1_end.py',encoding='utf-8').read())
+exec(open('figs.py',encoding='utf-8').read())
+PLACE([(STEPS,3,4,'zF1'),(STEPS,4,3,'zT1'),(STEPS,4,None,'zT1'),(STEPS,5,3,'zT2'),(STEPS,5,None,'zT2'),
+       (STEPS,6,2,'zF2'),(STEPS,6,3,'zT3'),(STEPS,6,4,'zT4'),(STEPS,6,None,'zT4'),
+       (STEPS2,1,4,'iF1'),(STEPS2,1,None,'iF1'),(STEPS2,5,2,'iF2'),(STEPS2,5,4,'iT1'),(STEPS2,5,None,'iT1'),(STEPS2,6,3,'iF3'),(STEPS2,6,None,'iF3'),
+       (STEPS3,3,4,'kT1'),(STEPS3,3,None,'kT1'),(STEPS3,4,1,'kF1'),(STEPS3,4,4,'kF2'),(STEPS3,4,None,'kF1'),
+       (STEPS3,5,2,'kF3'),(STEPS3,5,4,'kT3'),(STEPS3,5,None,'kF3'),(STEPS3,6,1,'kT3')])
 TERMS=[('<b>Inference-making</b>','infm'),('<b>text-connecting inference</b>','tcon5'),('<b>gap-filling inference</b>','gapf'),('<b>decoding</b>','deco'),('<b>Simple View of Reading</b>','svr'),('<b>inferential Language Comprehension (iLC) framework</b>','iLC'),('<b>cognitive load</b>','cload'),('<b>Cognitive load</b>','cload'),('<b>Within-subjects</b>','wsub'),('<b>between-subjects</b>','bsub'),('<b>transparent orthography</b>','orth'),('<b>Visual narratives</b>','vnar'),('<b>situation model</b>','situ'),('<b>Activation</b>','actv'),('<b>Integration</b>','intg'),('<b>Scaffolding</b>','scaf'),('<b>Standards of coherence</b>','stdc'),('<b>front-end processes</b>','fend'),('<b>back-end process</b>','bend'),('<b>affordance</b>','afford'),('<b>Dyslexia</b>','dysl'),('<b>Audio-support</b>','auds'),('<b>selective reading</b>','selr'),('<b>intensive reading</b>','intr'),('<b>disparity score</b>','disp'),('<b>areas of interest (AOIs)</b>','aoi'),('<b>ceiling effects</b>','ceil')]
 def tm(html):
     for a,g in TERMS:

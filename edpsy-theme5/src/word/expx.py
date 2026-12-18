@@ -1,10 +1,12 @@
 import re,json,html
 import sys
-for _f in ['r1_cards','r2_cards','r3_cards']:
-    exec(open('/home/claude/dashshboard-/edpsy-theme5/src/'+_f+'.py',encoding='utf-8').read())
+import os
+os.chdir('/home/claude/dashshboard-/edpsy-theme5/src')
+exec(open('gen_body.py',encoding='utf-8').read().split('TERMS=')[0])
 pass
 STEPS=globals()[sys.argv[2]]
 def md(h):
+    h=re.sub(r'<span class="cfig" data-fig="(\w+)".*?<!--/fig-->',r'\n§FIG \1\n',h,flags=re.S)
     h=re.sub(r'<span class="bridge">.*?</span>','',h)
     h=h.replace('<span class="soth"><b>So this means:</b>','\n§SO ')
     h=re.sub(r'<span class="ans">⭐ (.*?)</span>',r'§ANS \1\n',h)
