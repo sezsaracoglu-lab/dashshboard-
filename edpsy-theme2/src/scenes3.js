@@ -162,10 +162,7 @@ Object.assign(TT,{
  hook:'<b>Combine · tailor · build bridges.</b>',
  tip:'For a case question: first diagnose which of the five supports the student is missing, then choose practices from that table, then add one from another table that reinforces it.'}
 });
-Object.assign(ZERO,{
-'r-prac-1':'Start here. This is a <b>handbook chapter</b>, like reading 1, and two of its authors wrote reading 1. <b>Adaptive motivation</b> means motivation that helps learning. <b>Engagement</b> is behavioural, emotional and cognitive involvement in a task. An <b>instructional practice</b> is something a teacher does in teaching. <b>Evidence-based</b> means supported by research. <b>Minoritized</b> or <b>marginalized</b> students belong to groups that society has pushed to the edge or treated as lesser. <b>In the picture:</b> on the left, the problem the chapter starts from. In the middle, its good news: unlike intelligence, motivation responds to the classroom. On the right, the plan: five kinds of motivation to support, each with a table of practices, then three closing themes.',
-'r-prac-2':'This step gives you the map of the chapter. It has five main sections, each built the same way: the theories behind one kind of motivation, then a table of teaching practices that primarily support it, then the evidence. <b>In the picture:</b> five tiles, each with a feeling in the student\'s own words. Five teacher practices come by: tap the tile that each practice mainly supports. The tile then shows the chapter\'s name for that kind of motivation and the number of its table.'
-});
+Object.assign(ZERO,{});
 Object.assign(GLOSS,{
 compbel:['Competence beliefs','Positive self-assessments of one\'s ability and likelihood of succeeding at a task. Includes self-efficacy, achievement expectancies and academic self-concept.'],
 scaffold:['Scaffolding','Temporary support that helps a student meet a challenge: hints, tips, cues, examples, guidance, or breaking a task into manageable pieces.'],

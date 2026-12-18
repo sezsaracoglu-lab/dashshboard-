@@ -313,10 +313,7 @@ Object.assign(TT,{
 });
 
 /* ---------- from zero ---------- */
-Object.assign(ZERO,{
-'r-mot-1':'Start here, no earlier knowledge needed. A <b>handbook chapter</b> is not a report of one study. It is an overview: experts summarize what a whole research field knows. <b>Educational psychology</b> studies how people learn and what helps or hinders them. A <b>theory</b> is an organized explanation that research can test; a <b>construct</b> is a named idea inside a theory that researchers try to measure, such as "self-efficacy". <b>Engagement</b> means how actively a student takes part: in behaviour, in feeling and in thinking. <b>In the picture:</b> at the top, the definition of motivation as two things (starting and keeping going). In the middle, the view the chapter moves away from (students as motivated or unmotivated) and the view it takes (beliefs, cognitions, goals and experiences shape engagement and learning). At the bottom, the three parts of the chapter in order.',
-'r-mot-2':'This step gives you the map before the journey. The chapter describes <b>six major theoretical frameworks</b>. A framework is a way of looking: it decides what a researcher pays attention to. You do not need to know any of them yet. <b>In the picture:</b> six tiles, each with a plain question that a student might silently ask. Six students each say one sentence (the sentences are our examples). For every sentence, tap the tile with the question that sentence answers. Only then does the tile show the name of the theory and its key ideas.'
-});
+Object.assign(ZERO,{});
 
 /* ---------- glossary ---------- */
 Object.assign(GLOSS,{

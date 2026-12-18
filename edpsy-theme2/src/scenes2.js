@@ -191,10 +191,7 @@ Object.assign(TT,{
  hook:'<b>Above and below.</b> Pressure trickles down; so does support.',
  tip:'Intervention studies matter here because they show causation: when teachers are trained and a control group is not, differences in student engagement can be attributed to the training.'}
 });
-Object.assign(ZERO,{
-'r-sdt-1':'Start here. <b>Self-determination theory (SDT)</b> is a broad theory of human development and wellness. <b>Behaviourism</b> is an older approach in psychology that explains behaviour by rewards and punishments from outside. A <b>review article</b> does not report one new study: it sums up what many studies have found. An <b>organismic theory</b> starts from the idea that living beings are active and tend to grow by themselves. <b>In the picture:</b> on the left the old view, where motivation is pushed into the student from outside. On the right the view of this article: the student already tends toward learning and growing, and needs supportive conditions. The timeline at the bottom shows why the article was written: twenty years after the authors\' earlier review.',
-'r-sdt-2':'This step gives the claim of the article. A <b>basic psychological need</b> is something every person requires for healthy development, the way a plant needs water. To <b>thwart</b> a need is to block it. <b>Internalization</b> means taking in a value or rule from outside until it feels like your own. A <b>sanction</b> is a punishment. <b>In the picture:</b> three needs, each with what supports it according to the article. Under them, two roads: the green road (support the needs) leads to better motivation, achievement and wellness; the red road (control outcomes directly) generally backfires.'
-});
+Object.assign(ZERO,{});
 Object.assign(GLOSS,{
 sdt:['Self-determination theory (SDT)','A broad theory of human development and wellness (Ryan & Deci). It holds that people are inherently prone toward growth and learning, and need support for autonomy, competence and relatedness.'],
 autonomy:['Autonomy','A sense of initiative and ownership in one\'s actions. Supported by experiences of interest and value; undermined by being externally controlled, whether by rewards or punishments.'],

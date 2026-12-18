@@ -1,0 +1,15 @@
+# Coverage · Reading 1 · Linnenbrink-Garcia & Patall (2015), Motivation
+- Opening, definition, reciprocal determinism, agency (p. 91): step 1.
+- Major theoretical approaches, overview (p. 91): step 2 (map game).
+- Social cognitive theory: self-efficacy, four sources, outcome expectation, self-concept, calibration (Chen 2003; Klassen 2007), collective efficacy, Chen & Usher 2013 (pp. 91–92): step 3 tab 1.
+- Expectancy-value theory: expectancy, four values, interaction (Nagengast 2011; Trautwein 2012), development and gender, Frome 2006, cost (Battle & Wigfield 2003; Perez 2014) (pp. 92–93): step 3 tab 2.
+- Interest: situational and individual, four phases (Hidi & Renninger 2006; notes 2–3), Rotgans & Schmidt 2011, Harackiewicz, Durik & Harackiewicz 2007 (p. 93): step 4 tab 1.
+- Self-determination theory: intrinsic/extrinsic, regulations, needs, Corpus 2009, Burton 2006, classroom support and choice (pp. 93–94): step 4 tab 2 (detail in reading 2).
+- Achievement goal theory: models (Elliot 1999; Elliot & McGregor 2001), Hulleman 2010 meta-analysis, measurement, Luo 2011, goal structure, Ryan & Shim 2006 (pp. 94–95): step 5 tab 1.
+- Attribution theory: three dimensions, retraining, Peterson & Schreiber 2006, Perry 2008, Fulmer & Frijters 2011 (pp. 95–96): step 5 tab 2.
+- Other perspectives: mindsets, Bargh 2001, control-value, self-processes, flow, future time perspective (pp. 96–97): step 6 tab 1.
+- Integrating across perspectives: variable-centred (Ciani 2011; Hulleman 2008), person-centred (Conley 2012; Shell & Husman 2008), context (Turner 2011; Guthrie & Wigfield; Nolen 2007) (pp. 97–98): step 6 tab 2.
+- Future directions, six points, Zhou & Winne 2012 (pp. 98–99): step 6 tab 3.
+- Conclusion (p. 99): verdict, step 7, Word summary.
+- Our own work: all student characters (Maya, Leo, Noah, Emma, Lina, Ana, Ben, Sam), the six plain questions, the pairing of theories, all game layouts, car and doctor metaphors.
+- Not covered in detail: individual references in the chapter's notes beyond notes 2–3; detailed lists of every study cited only by name.

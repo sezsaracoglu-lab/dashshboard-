@@ -1,0 +1,11 @@
+# Coverage · Reading 2 · Ryan & Deci (2020)
+- 1 Introduction, Copernican turn, organismic view, three needs, central claim: steps 1–2.
+- 2 Intrinsic and extrinsic motivation within SDT, Figure 1 (p. 2), amotivation, relative autonomy, profiles: step 3 (Figure 1 redrawn in cards and game).
+- 3 SDT research in education: two hypotheses, Taylor 2014, Froiland & Worrell 2016, Manganelli 2019, Skinner 2017, decline (Gnambs & Hanfstingl 2016), Núñez & León 2019, Sheldon & Krieger 2007, Reeve & Tseng 2011, Reeve & Lee 2018: step 4.
+- 3.1–3.2 Need-supportive teaching, autonomy support, choice (Patall 2008), structure (Jang 2010; Farkas & Grolnick 2010), Reeve & Jang 2006, circumplex (Aelterman 2019): step 5.
+- 4.1–4.2 Wellness, cultures (Markus et al. 1996; Yu et al. 2018; Japan studies), diversity (Legate 2012; Assor 2009): step 6.
+- 5.1–5.3 Grading (Grolnick & Ryan 1987; Krijgsman 2017; Klapp 2015; Pulfrey 2011), performance goals (Vansteenkiste 2010; Gillet 2015), high-stakes tests: step 7.
+- 6 Supporting teachers (Pelletier 2002; Roth 2007; Su & Reeve 2011; Reeve 2004; Cheon 2018): step 8.
+- 7 Future directions (methods, mini-theories), 8 Conclusions: step 8 last card, verdict in step 9, Word summary.
+- Our own work: Ms Rossi, the students, the plant/garden images, the chain picture, the staircase, the feedback examples.
+- Not covered in detail: the full list of countries and every cited cross-cultural study; the individual mini-theories by name.

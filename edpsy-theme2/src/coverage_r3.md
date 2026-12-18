@@ -1,0 +1,11 @@
+# Coverage · Reading 3 · Patall et al. (2022)
+- Introduction (disengagement 30–60%, motivation versus intelligence, five categories, section build): step 1.
+- Map of the five supports and links to readings 1 and 2: step 2 (our grouping).
+- Perceived competence and Table 1 (structure, challenge and scaffolding, feedback incl. wise feedback Yeager 2014, modeling, self-regulation instruction, MacArthur & Philippakos 2013): step 3; Table 1 redrawn on the page and in the Word summary.
+- Autonomy and Table 2 (choice and its three principles, perspective-taking, language, control, agency, stage-environment fit Eccles 1993): step 4; Table 2 redrawn.
+- Value and interest and Table 3 (rationales, Hulleman & Harackiewicz 2009, Harackiewicz 2016, contextualized teaching, culturally relevant education, active learning, digital technology): step 5; Table 3 redrawn.
+- Growth mindset, attributions, mastery goals and Table 4 (Sisk 2018, Mueller & Dweck 1998, mastery goal structure, Koenka 2021, Church 2001): step 6; Table 4 redrawn.
+- Relatedness and belonging and Table 5 (Larose 2005, Anderman 2003, Gray 2018, Cohen & Garcia 2008, Walton & Cohen 2011): step 7; Table 5 redrawn.
+- Conclusions (evidence strength, overlap, universality versus precision, partnership): step 8, verdict in step 9, Word summary.
+- Our own work: Ms Rossi, Maya, Leo, Teachers A and B, the climbing wall, thermostat and gardener images, all game cases.
+- Not covered in detail: every individual study listed inside Tables 1–5; the chapter has no page numbers (online edition), so references point to sections.
