@@ -32,6 +32,15 @@ def panel(rid,eye,h1,cite,steps,ver,end):
     return b+'\n</div></section>\n'
 k=SIDE.index('\n<!-- ================= READING 1')
 body=SIDE[:k]
+
+# one 20-question practice set per reading, linked at the end of each reading
+_TEST={'icap':('t1r1','ICAP'),'gls':('t1r2','generative learning by age'),'dp':('t1r3','distributed practice')}
+_panel0=panel
+def panel(rid,eye,h1,cite,steps,ver,end):
+    if rid in _TEST:
+        sid,nm=_TEST[rid]
+        end=end+'<a class="card" style="border:2px solid var(--gold);border-radius:16px;padding:14px 16px;background:#fff;text-decoration:none;color:inherit;display:block;margin:14px 0" href="../edpsy-exams/#'+sid+'"><div class="eyebrow">Test yourself on this reading · 20 questions</div><h3 style="margin:.2em 0">📝 Practice set: '+nm+'</h3><p class="mini">New exam-style questions on this reading only. Try each question first; the explanation and the page in the article appear after you answer.</p></a>'
+    return _panel0(rid,eye,h1,cite,steps,ver,end)
 body+=panel('icap','Reading 1 of 3 · Article (theoretical framework with a review of evidence) · Modes of engagement','The ICAP framework','Chi, M. T. H., &amp; Wylie, R. (2014). The ICAP framework: Linking cognitive engagement to active learning outcomes. <i>Educational Psychologist, 49</i>(4), 219–243.',STEPS,VERDICT,END)
 if 'STEPS2' in dir(): body+=panel('gls','Reading 2 of 3 · Review · Six generative strategies across ages','Generative learning by age','Brod, G. (2021). Generative learning: Which strategies for what age? <i>Educational Psychology Review, 33</i>, 1295–1318.',STEPS2,VERDICT2,END2)
 if 'STEPS3' in dir(): body+=panel('dp','Reading 3 of 3 · Review · From brain cells to classrooms','Distributed practice','Gerbier, E., &amp; Toppino, T. C. (2015). The effect of distributed practice: Neuroscience, cognition, and education. <i>Trends in Neuroscience and Education, 4</i>, 49–59.',STEPS3,VERDICT3,END3)

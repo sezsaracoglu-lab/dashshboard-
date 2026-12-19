@@ -15,7 +15,7 @@ SIDE='''<body>
 <a class="nb" href="Theme1_Reading1_ICAP_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>ICAP framework</small></span></a>
 <a class="nb" href="Theme1_Reading2_Generative_Learning_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Generative learning by age</small></span></a>
 <a class="nb" href="Theme1_Reading3_Distributed_Practice_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Distributed practice</small></span></a>
-<a class="nb" href="../edpsy-exams/#t1">📝 <span>Practice exams ↗<small>Theme 1 sets of 25</small></span></a>
+<a class="nb" href="../edpsy-exams/#t1">📝 <span>Practice exams ↗<small>Theme 1 sets and one per reading</small></span></a>
 <a class="nb" href="v1.html">🗂️ <span>Earlier version ↗<small>The previous Theme 1 page</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
