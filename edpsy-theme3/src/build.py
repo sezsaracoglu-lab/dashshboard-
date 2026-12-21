@@ -82,5 +82,10 @@ out+='<script>\n'+script2.rstrip()+'\n'
 if not out.rstrip().endswith('</script>'): out+='</script>\n'
 out+='<script src="https://sezsaracoglu-lab.github.io/dashshboard-/assets/sitenav.js" defer></script>\n</body></html>\n'
 os.makedirs('/home/claude/dashshboard-/edpsy-theme3',exist_ok=True)
+_TEST=[('p-r-read','t3r1','self-regulation and learning'),('p-r-sct','t3r2','self-regulated learning in reading'),('p-apply','t3r3','social cognitive perspective')]
+for _nxt,_sid,_nm in _TEST:
+    _i=out.index('<section class="panel" id="'+_nxt+'">');_j=out.rindex('</div></section>',0,_i)+6
+    _c='<a class="card" style="border:2px solid var(--gold);border-radius:16px;padding:14px 16px;background:#fff;text-decoration:none;color:inherit;display:block;margin:14px 0" href="../edpsy-exams/#'+_sid+'"><div class="eyebrow">Test yourself on this reading · 20 questions</div><h3 style="margin:.2em 0">📝 Practice set: '+_nm+'</h3><p class="mini">New exam-style questions on this reading only. Try each question first; the explanation and the page in the reading appear after you answer.</p></a>\n'
+    out=out[:_j]+_c+out[_j:]
 open('/home/claude/dashshboard-/edpsy-theme3/index.html','w',encoding='utf-8').write(out)
 print('built',len(out))
