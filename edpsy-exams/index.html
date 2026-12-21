@@ -105,6 +105,7 @@ footer{color:var(--muted);font-size:.85rem;padding:30px 0 40px}
 
 <script src="sets/topics.js"></script>
 <script src="sets/hy.js"></script>
+<script src="sets/hyt2.js"></script>
 <script src="sets/t1.js"></script>
 <script src="sets/t1r.js"></script>
 <script src="sets/t2.js"></script>
@@ -155,7 +156,7 @@ function tabs(active){
   document.querySelectorAll(".tab[data-id]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
   document.querySelectorAll(".tab[data-g]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.g});
 }
-function exam(id){ return EXAMS.find(e=>e.id===id) || EXAMS.find(e=>e.group===id) || EXAMS[0]; }
+function exam(id){ if(id==="hy1"||id==="hy2")id="hy"; return EXAMS.find(e=>e.id===id) || EXAMS.find(e=>e.group===id) || EXAMS[0]; }
 
 function intro(e){
   const st = load(e.id); const n=e.questions.length; const done=Object.keys(st.ans).length;

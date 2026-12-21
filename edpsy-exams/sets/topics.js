@@ -83,7 +83,7 @@ const TOPICS = {
 const SKILLS = { def: "Key concepts and definitions", find: "Main findings", fig: "Reading figures and tables", comp: "Comparing theories", app: "Applying to new situations" };
 window.EXAMS = window.EXAMS || [];
 const GROUPS = [
-  { id: "hy", name: "★ High-yield", sub: "Most likely exam questions" },
+  { id: "hy", name: "★ High-yield", sub: "Blended, per theme" },
   { id: "t1", name: "Theme 1", sub: "Learning strategies" },
   { id: "t2", name: "Theme 2", sub: "Motivation" },
   { id: "t3", name: "Theme 3", sub: "Self-regulation" },
