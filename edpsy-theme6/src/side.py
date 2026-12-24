@@ -6,12 +6,15 @@ SIDE='''<body>
 <button class="nb" data-nb="1" type="button">📒 <span>My notebook<small>Words and simple explanations · private</small></span></button>
 <div class="nsep">The three readings</div>
 <button class="nb" data-p="r-inc">📘 <span>1 · Inclusion for children with SEN<small>Lambert &amp; Frederickson (2023) · textbook chapter</small></span></button>
-<button class="nb" data-p="r-con">📗 <span>2 · The value of contact<small>McKay · contact theory in practice</small></span></button>
+<button class="nb" data-p="r-con">📗 <span>2 · The value of contact<small>McKay (2018) · contact theory in practice</small></span></button>
 <button class="nb" data-p="r-sys">📙 <span>3 · Contact and information<small>Rademaker et al. (2020) · systematic review</small></span></button>
 <div class="nsep">Put it together</div>
-<button class="nb" data-p="apply">🧩 <span>Compare and apply<small>Built after the three readings</small></span></button>
+<button class="nb" data-p="apply">🧩 <span>Compare and apply<small>Six questions side by side · case clinic</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="Theme6_Reading1_Inclusion_SEN_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme6_Reading2_Value_of_Contact_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme6_Reading3_Contact_Information_Review_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="../edpsy-exams/#t6s1">📝 <span>Practice exams ↗<small>Two Meeting 6 sets of 25</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
 <div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>

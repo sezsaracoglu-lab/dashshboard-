@@ -90,3 +90,34 @@ def _sx():
     for x,y,l,c,f in C: s+=BOX(x,y,170,90,l,c,f,12.5)
     return s+'</svg>'
 FIGS['cF7']=_wrap('cF7','📐 The asymmetry in acceptance (social exchange theory)',_sx(),'Drawn by us from p. 83. Typical children: rejected = high costly, low beneficial (Newcomb et al., 1993); well accepted = the opposite. Rejected children with SEN were low on beneficial behaviour but not high on costly behaviour (Frederickson &amp; Furnham, 1998): for them, acceptance mainly needs low costly behaviour.')
+
+# ================= Reading 2 · McKay (2018)
+FIGS['mF1']=_tab('mF1','📊 The conditions of contact, as each reading names them','1.1fr 1fr 1fr 1fr',['Idea','Reading 1 (Lambert &amp; Frederickson)','Reading 2 (McKay)','Reading 3 (Rademaker et al.)'],
+ [['Same standing','equal status','equal status','equal status'],['Working towards one aim','common goals','cooperative pursuit of common goals','common goals'],['Together, not against each other','no competition between groups','cooperation (rather than competition)','intergroup cooperation'],['The adults back it','authority\'s sanction','support from authority (social norms, laws, customs)','support of authorities'],['Real acquaintance','(implied)','personal, meaningful interactions','true acquaintance (in the introduction)']],
+ 'Our comparison of the wording in reading 1 (p. 79), McKay (pp. 21–23) and Rademaker et al. (pp. 2, 15). McKay\'s first list (p. 21) names equal status, common goals, cooperation and social norms provided by authority; her unpacking (p. 22) merges goals and cooperation and adds personal interactions.',560)
+
+# ================= Reading 3 · Rademaker et al. (2020)
+def _model():
+    s=SV(600,220,600)
+    s+=BOX(10,80,150,66,['Contact','Information'])+BOX(225,10,150,60,["Peers'","attitudes"],'#6d5a9e','#efeaf7')+BOX(440,80,150,66,['Social','participation'],'#2f8a57','#e2f1e6')
+    s+=AR(160,100,223,50)+AR(375,50,438,100,'#6d5a9e')+AR(160,130,438,130,'#2f8a57')
+    s+=TX(180,70,'RQ1',12,'#34466b',700)+TX(418,70,'RQ3: mediation',12,'#6d5a9e',700)+TX(300,150,'RQ2',12,'#2f8a57',700)
+    s+=TX(300,190,'attitudes: cognitive, affective, behavioural',11.5,'#6b7280')+TX(300,208,'participation: acceptance, interactions, friendships, self-perception',11.5,'#6b7280')
+    return s+'</svg>'
+FIGS['rF1']=_wrap('rF1','📐 Figure 1 · The conceptual model the review tests',_model(),'Redrawn from Figure 1 (p. 4), with the research questions (p. 3) added by us. Contact and information are expected to improve peers\' attitudes and social participation, and attitudes are expected to carry (mediate) part of the effect.')
+def _flow():
+    s=SV(600,90,600,480);B=[('12,805','unique articles'),('103','full texts assessed'),('55','articles included')]
+    for i,(a,b) in enumerate(B):
+        x=10+i*200;s+=BOX(x,14,180,60,[a,b],'#34466b','#e3ecf7' if i<2 else '#e2f1e6',13)
+        if i<2: s+=AR(x+180,44,x+198,44)
+    return s+'</svg>'
+FIGS['rF2']=_wrap('rF2','📐 Figure 2 · From search to selection',_flow(),'Numbers from the selection procedure (p. 3) and the flowchart (Figure 2, p. 5): titles and abstracts screened first, then full texts; a second reviewer checked a random sample.')
+FIGS['rT1']=_tab('rT1','📊 Table 2 · How effect sizes were labelled','1fr 1fr 1fr 1fr',['Label','Cohen\'s d','partial η²','NAP'],
+ [['A · adverse','≤ −0.20','',''],['N · no effect','−0.19 to 0.19','&lt; 0.01','&lt; 0.50'],['S · small','0.20 to 0.49','0.01 to 0.05','0.50 to 0.65'],['M · moderate','0.50 to 0.79','0.06 to 0.13','0.66 to 0.92'],['L · large','≥ 0.80','≥ 0.14','0.93 to 1.0']],
+ 'Redrawn from Table 2 (p. 6), based on Cohen (1992) and Parker and Vannest (2009). Statistical evidence was coded separately: significant negative, non-significant, significant positive (p ≤ .05) or very significant (p ≤ .01).',480)
+FIGS['rT2']=_tab('rT2','📊 Table 4 (summary) · Attitude associations per intervention component','1.3fr 1fr 1fr 1fr',['Component','Programmes','Significant positive','Non-significant'],
+ [['Contact only','5','6%','89%'],['Information only','16','43%','53%'],['<b>Contact and information</b>','5','<b>89%</b>','0%']],
+ 'Summarised from the totals in Table 4 (p. 9); remaining associations had no reported p-value (6% for contact only, 3% for information only, 11% for contact and information) or a significant negative result (3%, information only). Effect sizes could not be calculated for many associations.',460)
+FIGS['rT3']=_tab('rT3','📊 Social participation: what was studied and found','1.4fr 1fr',['Result','Value'],
+ [['Programmes (articles)','48 (36): 32 contact, 5 information, 11 both'],['Programmes per theme','acceptance 13, interactions 37, friendships 3, self-perception 3'],['Associations','223: 50 group design, 173 single or multiple case'],['Group designs','48% significant improvement, 2% deterioration, 44% non-significant'],['Single and multiple case','mostly clear effects: 8% small, 27% medium, 57% large'],['Long term (17 associations)','82% non-significant, 18% significant'],['Mediation by attitudes','not tested in any study']],
+ 'Summarised from pp. 8–10 and Tables 7, 8A, 8B and 9 (pp. 11–16).',460)

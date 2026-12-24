@@ -5,6 +5,7 @@ const T2 = B + "edpsy-theme2/";
 const T3 = B + "edpsy-theme3/";
 const T4 = B + "edpsy-theme4/";
 const T5 = B + "edpsy-theme5/";
+const T6 = B + "edpsy-theme6/";
 const TOPICS = {
   icap:    { name: "ICAP: the four modes and the I > C > A > P hypothesis (Chi & Wylie, 2014)", where: "Theme 1 · Article 1", links: [["The four modes", T1 + "#icap-2"], ["The evidence", T1 + "#icap-5"]] },
   icapuse: { name: "Using ICAP to design activities and choose control conditions", where: "Theme 1 · Article 1", links: [["ICAP as a tool", T1 + "#icap-8"], ["Assumptions", T1 + "#icap-3"]] },
@@ -78,7 +79,24 @@ const TOPICS = {
   aud5:   { name: "Dyslexia, audio-support, reading strategies and the hypotheses", where: "Meeting 5 · Reading 3", links: [["The question", T5 + "#r-aud-1"], ["Reading strategies", T5 + "#r-aud-2"], ["What was known", T5 + "#r-aud-3"]] },
   audm:   { name: "Design, Table 1 and the disparity score", where: "Meeting 5 · Reading 3", links: [["How they tested it", T5 + "#r-aud-4"], ["Measuring strategy", T5 + "#r-aud-5"]] },
   audr:   { name: "Results for strategy, time and comprehension (Table 3), explanations and implications", where: "Meeting 5 · Reading 3", links: [["Strategy and time", T5 + "#r-aud-6"], ["Comprehension", T5 + "#r-aud-7"], ["What it concludes", T5 + "#r-aud-8"]] },
-  syn5:   { name: "Comparing the studies through iLC; modalities and dyslexia; support plans", where: "Meeting 5 · Compare and apply", links: [["Compare and apply", T5 + "#apply"]] }
+  syn5:   { name: "Comparing the studies through iLC; modalities and dyslexia; support plans", where: "Meeting 5 · Compare and apply", links: [["Compare and apply", T5 + "#apply"]] },
+  incdef: { name: "What inclusion is: integration versus inclusion, the continuum", where: "Meeting 6 · Reading 1", links: [["What inclusion is", T6 + "#r-inc-1"]] },
+  inchist:{ name: "History, policy and the numbers on special schooling", where: "Meeting 6 · Reading 1", links: [["From special schools to policy", T6 + "#r-inc-2"]] },
+  incdeb: { name: "Rights versus efficacy, and the four method problems", where: "Meeting 6 · Reading 1", links: [["Rights versus evidence", T6 + "#r-inc-3"]] },
+  inceff: { name: "Outcomes for children with SEN: reviews and Table 4.1", where: "Meeting 6 · Reading 1", links: [["Outcomes", T6 + "#r-inc-4"]] },
+  incsoc: { name: "Social and emotional outcomes: acceptance, self-concept, attitudes", where: "Meeting 6 · Reading 1", links: [["Social outcomes", T6 + "#r-inc-5"]] },
+  inccls: { name: "Classmates without SEN and teachers' attitudes", where: "Meeting 6 · Reading 1", links: [["Classmates and teachers", T6 + "#r-inc-6"]] },
+  tpb6:   { name: "Theory of planned behaviour and peers with SEN", where: "Meeting 6 · Reading 1", links: [["Planned behaviour", T6 + "#r-inc-7"]] },
+  cont6:  { name: "Contact theory: conditions, models, extended and imagined contact", where: "Meeting 6 · Reading 1", links: [["Contact theory", T6 + "#r-inc-8"]] },
+  attr6:  { name: "Labelling and attribution theory", where: "Meeting 6 · Reading 1", links: [["Labels and blame", T6 + "#r-inc-9"]] },
+  sext6:  { name: "Social exchange theory and the school environment", where: "Meeting 6 · Reading 1", links: [["Social exchange", T6 + "#r-inc-10"]] },
+  mkcon:  { name: "Allport's conditions unpacked, and the evidence", where: "Meeting 6 · Reading 2", links: [["History and evidence", T6 + "#r-con-2"], ["Equal status and cooperation", T6 + "#r-con-3"], ["Personal contact and authority", T6 + "#r-con-4"]] },
+  mkprac: { name: "Contact theory in practice: equity pedagogy, jigsaw, PE, Paralympic School Day", where: "Meeting 6 · Reading 2", links: [["Theory to practice", T6 + "#r-con-5"], ["A worked example", T6 + "#r-con-6"]] },
+  rdsp:   { name: "Social participation, attitudes and the model", where: "Meeting 6 · Reading 3", links: [["The problem", T6 + "#r-sys-1"], ["The model", T6 + "#r-sys-2"]] },
+  rdmeth: { name: "How the systematic review was done", where: "Meeting 6 · Reading 3", links: [["How they reviewed", T6 + "#r-sys-3"]] },
+  rdres:  { name: "Results for attitudes and social participation", where: "Meeting 6 · Reading 3", links: [["Attitudes", T6 + "#r-sys-4"], ["Participation", T6 + "#r-sys-5"]] },
+  rddisc: { name: "What works, the cooperative learning surprise, and the verdict", where: "Meeting 6 · Reading 3", links: [["What works", T6 + "#r-sys-6"], ["The verdict", T6 + "#r-sys-7"]] },
+  syn6:   { name: "Comparing the readings and applying them to cases", where: "Meeting 6 · Compare and apply", links: [["Compare and apply", T6 + "#apply"]] }
 };
 const SKILLS = { def: "Key concepts and definitions", find: "Main findings", fig: "Reading figures and tables", comp: "Comparing theories", app: "Applying to new situations" };
 window.EXAMS = window.EXAMS || [];
@@ -88,5 +106,6 @@ const GROUPS = [
   { id: "t2", name: "Theme 2", sub: "Motivation" },
   { id: "t3", name: "Theme 3", sub: "Self-regulation" },
   { id: "t4", name: "Theme 4", sub: "Digital learning" },
-  { id: "t5", name: "Meeting 5", sub: "Reading comprehension" }
+  { id: "t5", name: "Meeting 5", sub: "Reading comprehension" },
+  { id: "t6", name: "Meeting 6", sub: "Inclusive education" }
 ];

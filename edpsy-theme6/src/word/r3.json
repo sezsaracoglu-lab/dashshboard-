@@ -1,0 +1,506 @@
+[
+{
+"n": 1,
+"t": "The problem",
+"h2": "Lagging behind: social participation and peers' attitudes",
+"q": "Being in a regular class should give a student with a disability many chances to make friends. Why does it so often not happen?",
+"why": "Readings 1 and 2 argued that contact, under the right conditions, improves attitudes. This reading asks the next question: does it also improve the actual social life of students with disabilities? It is a systematic review from the University of Groningen, and its key terms come up in exam questions.",
+"cards": [
+{
+"h": "Who wrote it, and what kind of article is this?",
+"lines": [
+"§ANS A systematic review by Rademaker, de Boer, Kupers and Minnaert (2020) of 55 studies on contact and information programmes.",
+"Florianne Rademaker, Anke de Boer, Elisa Kupers and Alexander Minnaert, of the Department of Inclusive and Special Needs Education at the University of Groningen, published it in Frontiers in Education (2020, volume 5, article 602414). A **systematic review** collects all studies on a question with a fixed, transparent search and selection method, and then summarises what they found. Here, the question is whether programmes using **contact** with, and **information** about, people with disabilities improve peers' attitudes and the social participation of students with disabilities (abstract, p. 1).",
+"§SO  no new children were tested; the \"participants\" of this study are other studies."
+]
+},
+{
+"h": "What does social participation mean?",
+"lines": [
+"§ANS An umbrella term with four themes: acceptance by classmates, interactions, friendships and the student's own sense of being accepted.",
+"In inclusive education, **social participation** covers four themes (Koster et al., 2009) (p. 1):",
+"§LI **Accept.**: acceptance by classmates, such as being preferred or rejected",
+"§LI **Interact.**: positive social contact and interaction, such as playing together",
+"§LI **Friends**: social relationships and friendships with classmates",
+"§LI **Self**: social self-perception: the student's own perception of being accepted",
+"This shows that social participation is mainly about actual, observable behaviour, here mostly the behaviour of peers: without the facilitation of typically developing peers, students with disabilities are unable to participate (and they also need to seize the chances themselves) (pp. 1–2).",
+"§SO  these are the same four aspects Koster et al. (2010) used in reading 1; peers are the gatekeepers of all four."
+]
+},
+{
+"h": "Why does social participation often lag behind?",
+"lines": [
+"§ANS Because being in the same class does not make it happen by itself, and difficulties can start a downward spiral.",
+"Enrolment in regular classrooms increases the opportunities for contact, but social participation does not always occur spontaneously (Guralnick et al., 2007; Pijl et al., 2008). Many international studies show that students with disabilities experience difficulties on all four themes. This can take away a sense of belonging and hurt self-image, self-confidence, motivation and school performance. A **downward spiral** can follow: limited participation means fewer chances to develop social competence, which means fewer chances for positive contact, and even less participation (p. 2).",
+"§SO  the problem feeds itself, so waiting for it to resolve is not an option; that is why interventions matter."
+]
+},
+{
+"h": "What is an attitude, and how does it link to behaviour?",
+"lines": [
+"§ANS An attitude is an evaluation with three parts: thoughts, feelings and intentions to act; through intentions it shapes behaviour.",
+"Peers' attitudes are often named as an influence on the social participation of students with disabilities, and several studies confirm the link (p. 2). An **attitude** is a psychological tendency, expressed by evaluating something (here, peers with disabilities) with some favour or disfavour (Eagly & Chaiken, 1993). It has three components:",
+"§LI **Cognitive**: thoughts and beliefs",
+"§LI **Affective**: feelings about the attitude object",
+"§LI **Behavioural**: the predisposition to act in a certain way: behavioural intentions",
+"According to the **theory of planned behaviour** (Ajzen, 1991), the affective and cognitive attitude predict the behavioural attitude, which predicts behaviour. So negative attitudes can be a barrier to social participation. Typically developing students' attitudes towards peers with disabilities are mostly neutral to negative, with the youngest students the most negative. Attitudes form early: children become aware of social categories young, and when unchallenged this can lead to bias for their own group, especially towards people who are visibly different. Attitudes are shaped by direct and indirect experiences, by parents, family, peers and teachers, and by knowledge about disabilities (p. 2).",
+"§SO  if attitudes drive behaviour, changing attitudes should change participation; this is the chain the review tests."
+]
+}
+],
+"recap": [
+[
+"Who and what?",
+"Rademaker et al. (2020), University of Groningen, Frontiers in Education: a systematic review."
+],
+[
+"Social participation?",
+"Acceptance, interactions, friendships, social self-perception (Koster et al., 2009)."
+],
+[
+"Why lagging?",
+"It does not happen spontaneously; a downward spiral of fewer chances and less competence."
+],
+[
+"Attitude?",
+"Cognitive, affective and behavioural components (Eagly & Chaiken, 1993); youngest students most negative."
+],
+[
+"Theory of planned behaviour?",
+"Affective and cognitive attitude → behavioural intention → behaviour (Ajzen, 1991)."
+]
+],
+"trap": [
+"Social participation is the same as having a positive attitude towards classmates.",
+"Social participation is mainly about actual behaviour in four themes (acceptance, interactions, friendships, social self-perception); attitudes are the peers' evaluations that may influence it."
+]
+},
+{
+"n": 2,
+"t": "The theory and the model",
+"h2": "Two ingredients from Allport: contact and information",
+"q": "If a programme improves how classmates think about disability, does it also make them play with a classmate with a disability?",
+"why": "The review builds on Allport's contact theory, but it adds a step that earlier reviews skipped: from attitudes to actual social participation. This step explains the two ingredients, the gap in the research, and the model that the three research questions test.",
+"cards": [
+{
+"h": "Why should contact work?",
+"lines": [
+"§ANS Because positive personal contact reduces prejudice between ingroup and outgroup, if it allows real acquaintance.",
+"Allport (1954) hypothesised that positive interpersonal contact reduces prejudice between the **ingroup** (the group someone identifies with) and the **outgroup** (a group they do not identify with). The contact should allow true acquaintance and exchange of knowledge, so both groups learn how similar they really are. Contact that is only casual or superficial may reinforce stereotypes instead: without real acquaintance, people tend to notice only signs that confirm their existing attitudes (**confirmation bias**) (p. 2). Direct contact has proven effective in reducing prejudice towards many outgroups (Pettigrew & Tropp, 2006), and for disability, positive links have been found for natural and arranged contact (MacMillan et al., 2014; Lindsay & Edwards, 2013); a meta-analysis found a moderate effect of direct contact interventions on attitudes (d = 0.55; Armstrong et al., 2017) (p. 2).",
+"§SO  this matches McKay's \"typical versus exceptional\" contact: superficial contact can even backfire."
+]
+},
+{
+"h": "Why should information work?",
+"lines": [
+"§ANS Because new, reliable information can correct stereotypes and adjust beliefs, if it comes from credible sources and is repeated.",
+"Allport also believed that information was a valuable addition to contact: new and reliable information can correct stereotypes and let people adjust thoughts and beliefs, promoting positive attitudes (Allport, 1954; see also the theory of planned behaviour, Fishbein & Ajzen, 1975). To break down negative generalisations, information should come from different, credible sources and be repeated; otherwise it can be distorted or forgotten when it does not match existing knowledge or attitudes (pp. 2–3). A review by Lindsay and Edwards (2013) found that information interventions improve knowledge about disabilities, with mostly positive findings for attitudes, though from studies with low causal inference (p. 3).",
+"§SO  information mainly targets thoughts and beliefs (the cognitive part), while the authors expect contact to work mostly through feelings, the affective part (p. 16); Allport wanted both."
+]
+},
+{
+"h": "What was still unknown?",
+"lines": [
+"§ANS Whether contact and information improve actual social participation, directly or through peers' attitudes.",
+"To the authors' knowledge, no studies had applied contact theory in inclusive education by looking both at contact and information and at both the social participation of students with disabilities and the attitudes of their peers. Reviews confirmed that contact matters for attitudes, but ignored the four themes of social participation. One review of educational interventions (Garrote et al., 2017) found that group activities and support groups could promote social participation, but had no clear theoretical framework, so it was unclear whether contact or information did the work, and it treated typically developing peers as helpers rather than as targets whose attitudes might matter (p. 3).",
+"§SO  the missing link is the step from \"they think better of him\" to \"they include him\"."
+]
+},
+{
+"h": "What model and questions does the review test?",
+"lines": [
+"§ANS A model in which contact and information improve peers' attitudes, and through them, the social participation of students with disabilities.",
+"The authors apply contact theory to primary inclusive education as a **conceptual model** (Figure 1, p. 4) and test it with the existing literature through three research questions (p. 3):",
+"§LI **RQ1**: to what extent are contact and information related to peers' attitudes, and does this differ by background variables?",
+"§LI **RQ2**: to what extent are contact and information related to the social participation of students with disabilities, and does this differ by background variables?",
+"§LI **RQ3**: do peers' attitudes **mediate** (carry the effect) between contact and information and social participation?",
+"§FIG rF1",
+"§SO  three arrows to keep apart: to attitudes, to participation, and the route through attitudes."
+]
+}
+],
+"recap": [
+[
+"Contact?",
+"Positive contact allowing true acquaintance reduces prejudice; superficial contact can reinforce stereotypes (confirmation bias)."
+],
+[
+"Information?",
+"Reliable, credible, repeated information corrects stereotypes (Allport, 1954)."
+],
+[
+"Gap?",
+"No studies linking contact and information to both peers' attitudes and social participation."
+],
+[
+"Three questions?",
+"Contact/information → attitudes; → social participation; mediation through attitudes."
+]
+],
+"trap": [
+"The review asks whether students with disabilities have positive attitudes.",
+"It asks about the attitudes of typically developing peers towards students with disabilities, and about the social participation of the students with disabilities."
+]
+},
+{
+"n": 3,
+"t": "How they reviewed",
+"h2": "How do you review 12,805 articles? The method",
+"q": "A class reads a storybook about a friendship with a disabled child. Is that contact or information?",
+"why": "A review is only as good as its method. This step shows how the authors found the studies, which ones they kept, and how they coded every programme and every outcome. The coding rules decide what the results mean.",
+"cards": [
+{
+"h": "How did they search?",
+"lines": [
+"§ANS Following the PRISMA guidelines, in five databases, for peer-reviewed studies from 1990 onwards.",
+"The review followed the **PRISMA** guidelines, a standard checklist for systematic reviews (Moher et al., 2009). In August 2018 the authors searched ERIC, MEDLINE, PsycINFO, SocINDEX and Web of Science for international peer-reviewed journal articles published from January 1990, a limit linked to the Salamanca Statement (UNESCO, 1994) and the educational changes before it. Articles not in English were removed (p. 3).",
+"§SO  the start date ties the review to the inclusion policy you met in reading 1."
+]
+},
+{
+"h": "Which studies did they include?",
+"lines": [
+"§ANS Quantitative studies of programmes with contact and/or information, in primary regular or inclusive education, with attitude or social participation outcomes; 55 articles in the end.",
+"The criteria are set out in a PICOS model (Table 1, p. 4): primary school students aged 3 to 12 in regular or inclusive education (not special education); a programme with contact with and/or information about people with disabilities (not contact through enrolment alone, and not programmes where contact or information was subordinate to another main component); outcomes on peers' attitudes and/or the four themes of social participation; and quantitative data. The search gave 12,805 unique articles. After screening titles and abstracts, 103 full texts were assessed and 55 articles were included (Figure 2). A second reviewer checked a random sample (10% and 20%): they agreed on 99% (κ = 0.73) and 95% (κ = 0.89) (p. 3). **κ (kappa)** is a measure of agreement between two raters that corrects for agreement by chance.",
+"§FIG rF2",
+"§SO  \"contact through enrolment only\" was excluded: simply being in the same school is not an intervention."
+]
+},
+{
+"h": "How did they code contact and information?",
+"lines": [
+"§ANS Contact meant direct contact with a person with a disability; information meant teaching about disability, including indirect or extended contact such as storybooks.",
+"Something counted as **contact** when typically developing students were in direct contact with a person with a disability as part of the programme, either a classmate or someone they did not know before, such as a co-presenter with a disability. Something counted as **information** when students were given information about disabilities as part of the curriculum or programme, or when the topic was formally discussed at school. **Indirect or extended contact**, such as storybooks about a character with a disability, was also counted as information (p. 4).",
+"§SO  this is a key difference from reading 1, where extended contact was a form of contact; in this review it counts as information."
+]
+},
+{
+"h": "How did they code outcomes and judge quality?",
+"lines": [
+"§ANS Attitudes by component, social participation by theme, effects as small, moderate or large, and each study's level of evidence as low, low to moderate, or moderate to high.",
+"Attitude measures were coded as cognitive, affective, behavioural, or general (when a measure mixed components). Social participation was coded when a measure reflected real behaviour (such as observed interactions), sociometric data on acceptance and friendships, or self-reports of social self-concept; reports by parents and teachers were not included (pp. 4–5). Each association was classified by statistical evidence (negative, non-significant, positive, very significant) and by effect size from adverse to large (Table 2, p. 6), using Cohen's d, partial η² or, for single-case designs, the non-overlap of all pairs (NAP). Long-term follow-ups and differences by background variables were also extracted. The **level of evidence**, how strongly a design allows causal conclusions, was rated with Dunst et al.'s (1989) model: low (such as pre-experimental designs), low to moderate (quasi- and true experiments), and moderate to high (such as mixed and multiple baseline designs) (pp. 5–6). Of the included studies, 40% had low, 22% low to moderate and 38% moderate to high causal inference; samples ranged from 46 to 576 typically developing peers in attitude studies and from 1 to 98 students with a disability in participation studies (p. 6).",
+"§FIG rT1",
+"§SO  \"positive\" and \"large\" are separate verdicts: a result can be significant without a known effect size, and large in a small single-case study."
+]
+}
+],
+"recap": [
+[
+"Search?",
+"PRISMA; ERIC, MEDLINE, PsycINFO, SocINDEX, Web of Science; August 2018; from 1990 (Salamanca)."
+],
+[
+"Inclusion criteria?",
+"Ages 3 to 12, regular or inclusive primary education, contact and/or information programme, attitude or participation outcome, quantitative."
+],
+[
+"Numbers?",
+"12,805 → 103 full texts → 55 articles; agreement 99% (κ = 0.73) and 95% (κ = 0.89)."
+],
+[
+"Coding?",
+"Contact = direct contact; information includes indirect or extended contact (storybooks)."
+],
+[
+"Quality?",
+"Effect sizes adverse to large (Table 2); level of evidence low to moderate-high (Dunst et al., 1989)."
+]
+],
+"trap": [
+"In this review, reading storybooks about a disabled character counts as contact (extended contact).",
+"The review coded indirect or extended contact, such as storybooks, as information; contact meant direct contact with a person with a disability."
+]
+},
+{
+"n": 4,
+"t": "Results: attitudes",
+"h2": "Do contact and information improve peers' attitudes?",
+"q": "Which works better on attitudes: meeting a child with a disability, learning about disability, or both?",
+"why": "Now the results for the first research question. Read them by intervention component, because that is how the authors present them, and watch the difference between short-term and long-term effects.",
+"cards": [
+{
+"h": "What programmes were studied?",
+"lines": [
+"§ANS 26 programmes in 20 articles: 5 with contact only, 16 with information only, and 5 with both.",
+"In total, 26 interventions in 20 articles aimed to promote peers' attitudes: five used only contact, sixteen only information, and five both. Outcomes were general attitudes (12 programmes) or one or more components: cognitive (14), affective (3) and behavioural intentions (14) (p. 6). Programmes included storybook reading with group discussions, videos, experiential activities such as disability simulations, structured play groups, presenters with a disability and Paralympic athletes as co-presenters (Table 3, pp. 7–8).",
+"§SO  most attitude programmes used information only, and the affective part of attitudes was hardly measured, a point the authors return to."
+]
+},
+{
+"h": "What was the overall short-term result?",
+"lines": [
+"§ANS Mixed: 39% of the 67 associations showed a significant improvement, 55% were non-significant.",
+"A total of 67 associations came from studies of immediate effects. Overall, 39% showed a significant improvement in attitude after the programme, 1% a significant deterioration, and 55% were non-significant; for the rest no p-value was reported. In more than half of the cases no effect size could be calculated; the others were mixed: 19% small, 6% medium and 6% large effects, against 9% no effect and 4% small adverse effects (p. 6).",
+"§SO  overall, a little more often no effect than an effect; the component makes the difference."
+]
+},
+{
+"h": "What was the result per component?",
+"lines": [
+"§ANS Contact only: mostly non-significant; information only: mixed; contact and information together: almost only positive results.",
+"§LI **Contact**: mainly non-significant results and no to medium effects (Table 4: 89% non-significant)",
+"§LI **Info**: a mixed picture: 43% positive and 53% non-significant results; effects from small adverse to large",
+"§LI **Both**: \"merely positive results\" (only positive, in the authors' words) with small to large effects (Table 4: 89% significant)",
+"These are on p. 6 and in Table 4 (p. 9).",
+"§FIG rT2",
+"§SO  the combination wins, just as Allport predicted and as Marom et al. (2007) suggested in reading 1; Ginevra et al. (2021) also found a combined programme worked best, but used imagined rather than direct contact, which this review's coding would likely count as information."
+]
+},
+{
+"h": "Did the effects last, and did they differ between children?",
+"lines": [
+"§ANS The few long-term results did not hold up, and some effects differed by age, gender, sociometric status and disability type.",
+"Only six associations came from studies of long-term effects, all on general attitudes. All available p-values were non-significant; effect sizes were mixed: three showed no long-term effect, one a moderate effect and one a small adverse effect (p. 6). Eleven studies tested background variables (Table 6, p. 10). Effects could differ by age (younger students profited in two studies), gender (six studies found no gender difference, two found girls profited more from information only, one found boys profited more from contact only), sociometric status (one study) and disability type (one found the best results towards hearing impairment, two found no difference). Previous contact did not change the effect (one study) (pp. 6, 8).",
+"§SO  short programmes rarely change attitudes for good; the discussion explains why."
+]
+}
+],
+"recap": [
+[
+"Programmes?",
+"26 in 20 articles: 5 contact, 16 information, 5 both."
+],
+[
+"Overall?",
+"67 associations: 39% significant improvement, 55% non-significant."
+],
+[
+"Per component?",
+"Contact: mostly ns; information: 43% positive, 53% ns; both: merely positive, small to large effects."
+],
+[
+"Long term?",
+"6 associations, all ns where reported; mixed effect sizes."
+],
+[
+"Background?",
+"Age, gender, sociometric status, disability type sometimes mattered; previous contact did not."
+]
+],
+"trap": [
+"The review found that contact on its own reliably improves peers' attitudes.",
+"Programmes with only contact mostly gave non-significant attitude results; the best results came from combining contact with information."
+]
+},
+{
+"n": 5,
+"t": "Results: participation",
+"h2": "Do contact and information improve social participation?",
+"q": "If a programme gets children to play with a classmate with a disability, does it also make him a friend?",
+"why": "Now the second and third research questions. The results look more positive than for attitudes, but nearly all of them concern one theme, interactions, and the authors are cautious about what that means.",
+"cards": [
+{
+"h": "What programmes and themes were studied?",
+"lines": [
+"§ANS 48 programmes in 36 articles, mostly contact only, and mostly measuring interactions.",
+"In total, 48 interventions in 36 articles aimed to promote social participation: 32 used only contact, five only information, and eleven both. Outcomes concerned acceptance by classmates (13), contacts and interactions (37), friendships (3) and social self-perception (3) (p. 8). Contact forms included cooperative learning, peer support groups such as Circle of Friends, integrated play groups, peer tutoring and buddy systems (Table 7, pp. 11–13).",
+"§SO  friendships and social self-perception, the deepest themes, were almost never measured."
+]
+},
+{
+"h": "What were the short-term results?",
+"lines": [
+"§ANS About half of the group-design results were positive, and single-case studies mostly showed large effects.",
+"There were 223 associations: 50 from group designs and 173 from single or multiple case designs. In group designs, 48% showed a significant improvement, 2% a deterioration and 44% non-significant results; available effect sizes were mostly clear (10% small, 6% medium, 40% large), against 6% small adverse. In single and multiple case designs, the great majority showed clear effects (8% small, 27% medium, 57% large); only 9% showed no effect (pp. 8–9).",
+"§FIG rT3",
+"§SO  effects on participation look strong, but remember that most were measured on interactions, often during the programme itself."
+]
+},
+{
+"h": "What was the result per component?",
+"lines": [
+"§ANS Contact only and information only gave similar results; contact combined with information again did best.",
+"In group designs, the statistical evidence for each component was mixed: about half positive, half non-significant. Effect sizes differed: programmes with contact only or both components mostly had large effects (though ranging from small adverse to large); information only gave medium to large effects; about half the effect sizes could not be calculated. Single-case studies showed mainly large effects with a contact component, and an even spread with information only (p. 9). The authors conclude that contact only and information only gave similar outcomes, with a larger evidence base for contact, and that combining both achieved the best results (p. 10).",
+"§SO  for participation too, the safest choice is to combine the two ingredients."
+]
+},
+{
+"h": "Did the effects last?",
+"lines": [
+"§ANS Mostly not: 82% of the 17 long-term associations were non-significant.",
+"Seventeen associations came from long-term studies, on acceptance (7) and interactions (10); long-term effects on friendships and social self-perception were never studied. Overall, 82% were non-significant and 18% still showed a significant improvement; of the available effect sizes, 20% were medium and 40% large, against 30% no effect and 10% small adverse effects (p. 9). No study tested whether effects on participation differed by background variables (p. 10).",
+"§SO  in both outcomes, effects fade after the programme ends."
+]
+},
+{
+"h": "Could they test whether attitudes carry the effect?",
+"lines": [
+"§ANS No: surprisingly, no study had tested whether peers' attitudes mediate the effect on social participation.",
+"No studies were found that investigated the mediating role of peers' attitudes (p. 10). The authors draw three conclusions (p. 10):",
+"§LI **1**: for attitudes, contact alone generally does not help; information alone does slightly better; combining both gives the best results",
+"§LI **2**: for social participation, contact only and information only give similar outcomes (with more studies on contact); combining both again gives the best results",
+"§LI **3**: no study examined mediation by attitudes, so that question cannot be answered",
+"§SO  the middle arrow of the model, \"through attitudes\", remains untested; the practical advice is to combine contact and information anyway."
+]
+}
+],
+"recap": [
+[
+"Programmes?",
+"48 in 36 articles: 32 contact, 5 information, 11 both; interactions measured most (37)."
+],
+[
+"Short term?",
+"223 associations; group designs 48% significant; single-case mostly large effects."
+],
+[
+"Per component?",
+"Contact only ≈ information only; both together best."
+],
+[
+"Long term?",
+"17 associations, 82% non-significant; friendships and self-perception never followed up."
+],
+[
+"Mediation?",
+"No studies tested it: research question 3 could not be answered."
+]
+],
+"trap": [
+"The review showed that contact improves social participation by first improving peers' attitudes.",
+"No study tested this mediation, so the review could not say whether attitudes carry the effect."
+]
+},
+{
+"n": 6,
+"t": "What works for attitudes",
+"h2": "Which ingredients work, and why cooperative learning surprised the authors",
+"q": "Cooperative learning should meet all of Allport's conditions. So why was it not linked to better attitudes?",
+"why": "The discussion goes below the headline numbers: which kinds of contact and information were linked to more positive attitudes. It also reports a counterintuitive finding that challenges contact theory and proposes an extra condition.",
+"cards": [
+{
+"h": "Which kinds of contact were linked to better attitudes?",
+"lines": [
+"§ANS Integrated activities and play groups most; a co-presenter with a disability gave small positive effects; cooperative learning and peer assistance did not.",
+"Not all types of contact were equally effective. Most positive associations between contact and attitudes came from programmes with **integrated activities and play groups**. Introducing someone with a disability as **co-presenter** of the programme was associated with small positive effects. Both **cooperative learning or play groups** and **peer assistance** were not associated with improved attitudes (pp. 14–15).",
+"§SO  the authors note that the forms that worked were more social and fun (p. 15); in our reading, the ones that did not were task-like or put one child in a helper role."
+]
+},
+{
+"h": "Which kinds of information worked?",
+"lines": [
+"§ANS Guided group discussions above all, plus storybooks and experiential learning; videos were mixed.",
+"The most important source of information appeared to be **guided group discussions**: programmes with discussions were associated with more positive attitudes than those without. Storybooks about disabilities and **experiential learning** (such as disability simulation) were also positively associated with attitudes. For videos the results were mixed, probably because of differences in content. The authors conclude that integrated activities, storybooks and experiential learning are good ingredients, and recommend guided group discussions so that the information comes across as intended (p. 15).",
+"§SO  information works best when children talk it through together with an adult guiding them."
+]
+},
+{
+"h": "Why was cooperative learning a surprise?",
+"lines": [
+"§ANS Because it should meet Allport's conditions, yet it was not linked to better attitudes, while fun, unstructured integrated activities were; the authors propose fun as an extra condition.",
+"The findings do not fully align with contact theory. Allport's optimal conditions are equal status, common goals, intergroup cooperation and support of authorities, and many studies show contact helps more when they are met. Yet in this review, cooperative learning was not associated with positive peer attitudes, which the authors call counterintuitive because it is ideally suited to meet the four conditions. Regular integrated activities and play groups were associated with positive attitudes, despite no arranged cooperation. Additional criteria may be needed in performance-oriented contexts like schools, where disabilities can become more apparent in certain subjects (such as maths or competitive sports). The contact forms linked to better attitudes were all more social and fun, so the authors add **fun** as an important condition: it can serve as an equaliser that points out similarities regardless of ability (Siperstein et al., 2009) (p. 15).",
+"§SO  in a performance task, differences in ability are visible; in play, similarities are. The authors say their findings do not fully align with contact theory (p. 15); in our reading, this refines McKay's cooperation advice: cooperation on a performance task may not be enough."
+]
+},
+{
+"h": "What did the studies neglect?",
+"lines": [
+"§ANS The affective side: feelings were rarely measured, although they predict behaviour best.",
+"Affective aspects were mostly ignored, which is remarkable because affective processes predict actual intergroup behaviour better than cognitive ones (Brown & Hewstone, 2005). None of the studies addressed the affective mechanisms thought to carry the contact–attitude link, **intergroup anxiety** and **empathy**, confirmed for natural contact with peers with a disability (Armstrong et al., 2016). Since most effect of contact would be expected in the affective component, the authors call for studies of all three attitude components and of the affective processes, linked to social participation (pp. 15–16).",
+"§SO  contact may work mostly through feelings (less anxiety, more empathy), yet that is the part least measured."
+]
+}
+],
+"recap": [
+[
+"Contact that worked?",
+"Integrated activities and play groups; co-presenter with a disability (small positive)."
+],
+[
+"Contact that did not?",
+"Cooperative learning and peer assistance."
+],
+[
+"Information?",
+"Guided group discussions; storybooks; experiential learning; videos mixed."
+],
+[
+"Fun?",
+"Proposed extra condition: an equaliser that shows similarities (Siperstein et al., 2009)."
+],
+[
+"Neglected?",
+"The affective component and the mediators intergroup anxiety and empathy."
+]
+],
+"trap": [
+"Because cooperative learning meets Allport's conditions, the review found it was the best way to improve attitudes.",
+"The review found cooperative learning was NOT associated with better peer attitudes, a counterintuitive result; fun integrated activities and play groups were."
+]
+},
+{
+"n": 7,
+"t": "Lasting change and the verdict",
+"h2": "Can contact theory be applied in inclusive education?",
+"q": "Rewarding classmates with stickers for playing with a classmate with a disability gets them playing. What happens when the stickers stop?",
+"why": "The final step reads the results critically: what interactions do and do not tell us, why effects fade, what the review could not check, and the authors' verdict on whether contact theory works in inclusive education.",
+"cards": [
+{
+"h": "Why are interactions not yet friendships?",
+"lines": [
+"§ANS Interactions are short-term building blocks; acceptance and friendship are voluntary and take longer, and most studies measured only the mechanics.",
+"All contact types were able to promote social participation, except sociodramatic script training. But while contact was positively associated with interactions, links with acceptance, friendship and social self-perception were mixed and sometimes even negative. Information, which in these programmes mainly taught alternative ways of communicating with a specific student, was likewise positively related to interactions but not to acceptance and self-perception (p. 16). **Interactions** are short-term processes that may or may not lead to the more complex themes; they can be seen as building blocks. Given short programmes, it is logical that most positive results were found for interactions. But the authors have real concerns: most studies measured mechanical aspects (frequency, duration, initiations and responses), whereas reciprocity, intimacy and emotional expression say more about acceptance and friendship (p. 16).",
+"§SO  counting how often children talk says little about whether they like each other."
+]
+},
+{
+"h": "Why may rewards and prompts backfire?",
+"lines": [
+"§ANS Because extrinsic rewards can erode children's intrinsic motivation to interact, and prompted interactions overestimate real, voluntary contact.",
+"Acceptance and friendship are voluntary and cannot be enforced; interactions can be involuntary. Many programmes enforced interactions with **extrinsic motivation** such as praise or rewards. These produce immediate effects but are expected to erode **intrinsic motivation** to communicate with peers with disabilities, and probably lead to less interaction once the rewards stop; building on students' intrinsic motivation to interact should give more permanent effects. In several programmes, teachers or assistants prompted typically developing students when no interaction happened for a set time. That may help to start interactions, but because data were often collected during sessions, the positive results probably overestimate real voluntary interaction outside the programme, for example in the playground (pp. 16–17).",
+"§SO  this links to Theme 2 on motivation: rewards can switch on behaviour while switching off the wish to do it."
+]
+},
+{
+"h": "Why do effects fade, and for whom do the results hold?",
+"lines": [
+"§ANS Because life outside the programme also shapes attitudes, negative experiences weigh heavier, and most studies focused on autism.",
+"Long-term effects were studied in only about 20% of programmes, and nearly all showed that the positive impact did not last, for attitudes and for participation (p. 10). One reason is that attitudes and participation are also shaped outside the programme: it cannot avert negative contact, such as quarrels. Negative experiences have a bigger impact than positive ones (Barlow et al., 2012), so many more positive experiences are needed to improve than negative ones to deteriorate. The authors advise programmes that run over a long period or become a permanent part of the curriculum (p. 14). Generalisation is limited too: most studies focused on autism spectrum disorder (24%), then intellectual (18%) and physical disability (14%); sensory impairments were studied much less (pp. 6, 14).",
+"§SO  one-off awareness days are not enough; build contact and information into the curriculum."
+]
+},
+{
+"h": "What are the limits of the review and its model?",
+"lines": [
+"§ANS It looked only at the content of programmes, counted overlapping results separately, had to drop vaguely described studies, and its model is simpler than reality.",
+"Only the content and format of the programmes were studied, not their duration, frequency, intensity, who delivered them, or how faithfully they were carried out. All results were treated as separate associations, which may overrepresent some studies because results overlap. And vague descriptions meant some possibly relevant studies were excluded (p. 17). The model itself is simpler than reality: in the theory of planned behaviour, subjective norms and perceived behavioural control also predict intentions and behaviour; later versions of contact theory (Brown & Hewstone, 2005) add cognitive and affective processes; and background factors such as gender, personality, culture, knowledge and experience shape attitudes (p. 17). The authors defend the simple model anyway: contact, information and peer attitudes are malleable factors that interventions can easily change (p. 17).",
+"§SO  the theory of planned behaviour from reading 1 returns here as the reason attitudes alone cannot explain behaviour."
+]
+},
+{
+"h": "Can contact theory be applied in inclusive education?",
+"lines": [
+"§ANS Yes for peers' attitudes, only partly for social participation: combining contact and information works best.",
+"Allport was convinced that both contact and information were needed for attitude change. As hypothesised, the review concludes that programmes combining contact and information can promote peers' attitudes as well as the social participation of students with disabilities. This shows that contact theory applies in primary inclusive education, especially for peers' attitudes. For social participation, contact theory can only be partially validated, because the evidence is limited to the interactions theme; research is needed on acceptance, friendships and social self-perception (p. 17). The practical advice: educational professionals best pick programmes that include both contact and information (p. 17).",
+"§SO  this is the evidence behind the Sophia-style case answer: structured, fun, equal-status contact plus guided information and discussion."
+]
+}
+],
+"recap": [
+[
+"Interactions?",
+"Short-term building blocks, mostly measured mechanically; links to acceptance and friendship mixed."
+],
+[
+"Rewards and prompts?",
+"Immediate effects but may erode intrinsic motivation; prompted data overestimate voluntary contact."
+],
+[
+"Fading?",
+"Outside negative experiences weigh heavier; advise long-term or curricular programmes."
+],
+[
+"Limits?",
+"Only content studied; overlapping associations; vague studies excluded; model simpler than reality."
+],
+[
+"Verdict?",
+"Validated for attitudes, partly for participation; combine contact and information."
+]
+],
+"trap": [
+"The review shows that contact theory is fully validated for the social participation of students with disabilities.",
+"Only partially: the evidence covers the interactions theme only; acceptance, friendships and social self-perception still need research."
+]
+}
+]
