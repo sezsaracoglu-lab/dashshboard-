@@ -1,0 +1,754 @@
+[
+{
+"n": 1,
+"t": "What inclusion is",
+"h2": "Inclusion: the school adapts, not the child",
+"q": "When a child with special educational needs sits in a regular class, is that already inclusion?",
+"why": "Meeting 6 is about inclusive education, which in the Netherlands goes by the name passend onderwijs. Before you can ask whether inclusion works, you need to know what the word means, because people use it for very different things. This first reading is a textbook chapter that maps the whole debate; readings 2 and 3 then zoom into contact theory, and reading 3 also uses the theory of planned behaviour.",
+"cards": [
+{
+"h": "Who wrote it, and what kind of text is this?",
+"lines": [
+"§ANS A textbook chapter by Nathan Lambert and Norah Frederickson that reviews the whole inclusion debate and asks how psychology can help.",
+"Chapter 4 of an educational psychology textbook is called \"Inclusion for children with special educational needs: How can psychology help?\". It is not one study but a **review chapter**: it explains definitions, history and current practice, then weighs the research on whether inclusion works, the problems with that research, and four psychological theories about how classmates treat children with special needs. **Special educational needs (SEN)**, in plain words, means that a child needs educational provision that is additional to, or different from, the good, differentiated teaching that meets most children's needs (our plain definition, built on the 2015 Code of Practice that the chapter quotes on p. 71; the chapter itself gives no formal definition).",
+"§SO  read it as a map: each step of this walk-through is one region of that map, from \"what is inclusion?\" to \"which theory explains how peers react?\"."
+]
+},
+{
+"h": "What does inclusion mean?",
+"lines": [
+"§ANS Inclusion means making mainstream schools able to meet every learner's needs, so all children can take part.",
+"The broadest definition is that inclusion means maximising the participation of all learners in mainstream community schools, whatever their ability, gender, language, ethnicity, economic status, social class, care status, religion, disability or sexual orientation. At its heart are policies, curricula, cultures and practices that make sure diverse learning needs can be met in **mainstream** settings (UNESCO, 2009, pp. 68–69). Mainstream simply means the regular school that most children attend. So inclusion concerns all pupils, but the chapter, like most research, focuses on children with SEN.",
+"§SO  inclusion is not a place a child is sent to; it is a property of the school: its rules, lessons and culture."
+]
+},
+{
+"h": "How is inclusion different from integration?",
+"lines": [
+"§ANS In integration the child adapts to fit the school; in inclusion the school adapts to fit all its pupils.",
+"**Integration** (called \"mainstreaming\" in the US) came first. It meant that pupils with SEN adapted, or got extra support, so they could \"fit in\" with mainstream education as it already was. Those promoting **inclusion** put the weight on the school: schools should change so they can meet the needs of all pupils (p. 69). Thomazet (2009) puts it sharply: under inclusion, the special needs are no longer the child's but the school's. Our example: Adam uses a wheelchair. Integration gives him a helper to carry his books up to the second-floor classroom; inclusion moves the class downstairs and plans lessons so Adam can join every activity.",
+"§SO  the test question is always \"who changes?\". If only the child is helped to cope with an unchanged school, it is integration, even inside a regular classroom."
+]
+},
+{
+"h": "How can you tell how inclusive a placement is?",
+"lines": [
+"§ANS By placing it on a continuum: real placements mix separate, integrated and inclusive parts.",
+"Lindsay (2007) noted that the distinction between integration and inclusion is not always clear in practice. Many pupils described as \"included\" are in fact taught through a mix of segregated, integrated and inclusive practice. Norwich (2008) therefore suggested seeing inclusivity as a **continuum** (Figure 4.1, p. 70): from full-time residential special provision at the most separate end, through special units inside mainstream schools and part-time arrangements, to full time in an ordinary class at the most included end.",
+"§FIG cF1",
+"§SO  \"Is this child included?\" is rarely a yes or no question; a better question is \"where on the continuum is this arrangement?\"."
+]
+}
+],
+"recap": [
+[
+"What kind of text?",
+"A review chapter by Lambert and Frederickson: definitions, history, evidence, method problems and four theories."
+],
+[
+"Inclusion?",
+"Maximising the participation of all learners in mainstream schools by changing policies, curricula, cultures and practices (UNESCO, 2009)."
+],
+[
+"Integration?",
+"The pupil adapts, or gets support, to fit in with existing mainstream education (US: mainstreaming)."
+],
+[
+"How inclusive?",
+"Norwich's continuum, from full-time residential provision to full time in an ordinary class (Figure 4.1)."
+]
+],
+"trap": [
+"A child with SEN who sits in a mainstream class is included.",
+"Sitting in a mainstream class can still be integration. Inclusion means the school, its curriculum and its teaching adapt; many arrangements mix segregated, integrated and inclusive parts."
+]
+},
+{
+"n": 2,
+"t": "From special schools to policy",
+"h2": "From special schools to a worldwide policy, and back again?",
+"q": "If almost every country signed up to inclusion, why are there still special schools, and why is the debate still alive?",
+"why": "Policy and practice often tell different stories. This step follows inclusion from the first special school in 1760 to today's laws, and then checks the numbers: did fewer children end up in special schools?",
+"cards": [
+{
+"h": "How did special schooling grow, and why was it challenged?",
+"lines": [
+"§ANS Special schools grew for two centuries, were challenged from the 1960s, and gave way to a policy of integration after 1978.",
+"Thomas Braidwood's Academy for the Deaf (1760) began more than two centuries of growth in \"special schooling\" in the UK. By the early 1980s almost 2 per cent of school-age children were taught in special schools, away from their typically developing peers. These schools were meant to educate children once thought \"uneducable\", but from the 1960s they were debated, within the movement for comprehensive schooling (Norwich, 2008) and the civil rights movement (Hodkinson, 2010). The influential **Warnock Report** (1978) led to a policy of integration. Under the 1981 Education Act, children with SEN were to be integrated in mainstream schools as long as:",
+"§LI **1**: they received the provision they needed",
+"§LI **2**: their parents supported the placement",
+"§LI **3**: the education of others was not disrupted",
+"§LI **4**: it was an efficient use of resources",
+"§SO  integration came with conditions from the start, and those conditions (parents, other pupils, resources) are the same tensions that return in every later debate."
+]
+},
+{
+"h": "How did inclusion become international policy?",
+"lines": [
+"§ANS Through the Salamanca Statement (1994) and the UN Convention on the Rights of Persons with Disabilities, followed by national laws.",
+"The **Salamanca Statement** (UNESCO, 1994), signed by representatives of 92 countries, called on governments to adopt inclusive education and enrol all children in regular schools unless there were compelling reasons not to. In 2008 the UN Convention on the Rights of Persons with Disabilities was adopted; its Article 24 calls for an inclusive education system at all levels. The UN committee's 2016 guidance added that inclusion means systemic reform of content, teaching, structures and strategies, and that placing pupils with disabilities in mainstream classes without such structural changes does not count as inclusion (p. 70). Countries followed with laws, such as the US Individuals with Disabilities Education Act (1997) and the UK Special Educational Needs and Disability Act (2001): children with significant needs, now identified through an Education, Health and Care (EHC) Plan, must be taught in mainstream schools unless this conflicts with parents' wishes or the efficient education of other children, a rule repeated in the Children and Families Act (2014) (pp. 70–71).",
+"§SO  in law, inclusion is the default and special schooling the exception that needs a reason."
+]
+},
+{
+"h": "What do the numbers show?",
+"lines": [
+"§ANS Special school places fell, then levelled off, and from the mid-2000s rose again.",
+"Norwich (2008) found the share of pupils in special schools fell from 1.87 per cent to 1.30 per cent between 1983 and 2001, then plateaued at about 1.2 to 1.3 per cent from 2001 to 2008. Black and Norwich (2019) report a rising national trend between 2007 and 2017, the first rise in 30 years, and Black (2019) concludes that the share rose from a low of 1.12 per cent in 2005 to a high of 1.38 per cent in 2018 (p. 71). The chapter itself says the impact of the laws on practice is perhaps not as apparent as one might expect.",
+"§FIG cF2",
+"§SO  the policy of inclusion did not simply empty the special schools; the trend reversed, which keeps the debate open."
+]
+},
+{
+"h": "Why is the debate still alive?",
+"lines": [
+"§ANS Because schools themselves changed little, and in 2011 the UK government signalled renewed support for special schools.",
+"Lloyd (2008) and Greenstein (2013) argue that policy never addressed an education system whose curriculum stays narrow and academic and whose success is measured against norm-related standards. Without real change to schools and schooling, much of what is called inclusion stays closer to integration (p. 71). Politics moved too: in 2011 the UK Department for Education published a Green Paper that said it wanted to end a bias towards inclusion and to prevent the unnecessary closure of special schools. The 2015 Code of Practice shows the mixed picture: the majority of children with SEN will have their needs met in local mainstream settings, yet a mainstream place may be incompatible with others' education, for example when a child's behaviour threatens the safety or learning of others, and parents may request a mainstream or a special school (p. 71).",
+"§SO  today's policy holds two ideas at once: inclusion as the norm, and special provision as a legitimate choice."
+]
+},
+{
+"h": "Where does the educational psychologist fit?",
+"lines": [
+"§ANS At the level of the individual child and at the level of the whole school.",
+"Much of the work is with individual children: consulting with parents and teachers, advising the local authority, and helping schools build the skills and strategies to meet a wider range of needs. An educational psychologist must contribute advice to every EHC Plan, which is drawn up through a legally regulated assessment by several agencies. Educational psychologists also develop, research and evaluate inclusive initiatives, for example by helping a school community change its culture, systems or curriculum (p. 72).",
+"§SO  the psychologist works on both sides of the definition from step 1: helping the child, and helping the school adapt."
+]
+}
+],
+"recap": [
+[
+"1981 conditions?",
+"Provision met, parents supportive, others not disrupted, efficient use of resources."
+],
+[
+"International policy?",
+"Salamanca Statement (1994, 92 countries); UN Convention Article 24 (2008); 2016 guidance: placement without structural change is not inclusion."
+],
+[
+"Numbers?",
+"1.87% → 1.30% (1983–2001), plateau about 1.2–1.3% (2001–2008), 1.12% (2005) → 1.38% (2018)."
+],
+[
+"Why still debated?",
+"Schools changed little (Lloyd, 2008); 2011 Green Paper: end the bias towards inclusion and protect special schools."
+],
+[
+"Educational psychologist?",
+"Advice on every EHC Plan; supports children, parents, teachers and whole-school change."
+]
+],
+"trap": [
+"Since the Salamanca Statement, the share of UK children in special schools has fallen steadily.",
+"It fell between 1983 and 2001, levelled off between 2001 and 2008, and rose again: from 1.12% in 2005 to 1.38% in 2018."
+]
+},
+{
+"n": 3,
+"t": "Rights versus evidence",
+"h2": "Should children with SEN be in mainstream schools? Rights versus evidence",
+"q": "If research showed that inclusion did not improve results, would that settle the question?",
+"why": "Everyone in the inclusion debate seems to argue past each other. This step shows why: some argue from rights, others from outcomes, and both have problems. It also explains why research on whether inclusion works is so hard to do well, which matters for every finding in the next steps.",
+"cards": [
+{
+"h": "Which two kinds of argument meet in this debate?",
+"lines": [
+"§ANS One side treats inclusion as a scientific question about outcomes; the other treats it as a matter of rights, where outcomes are largely irrelevant.",
+"Lindsay (2003) set out the two positions. On one side, the **efficacy** of inclusion, meaning whether it actually produces better outcomes for children with SEN, is a fair topic for scientific research. On the other, adopting inclusion as public policy is a matter of **rights and morality**, so studies of efficacy are largely beside the point. The chapter's judgement: there are problems with both the rights position and the efficacy research (p. 72).",
+"§SO  when you read any claim about inclusion, first ask which kind it is: \"it works\" (evidence) or \"it is right\" (rights)."
+]
+},
+{
+"h": "What does the case of Jacob show?",
+"lines": [
+"§ANS That teachers and parents can look at the same child and value different outcomes.",
+"Jacob is nine and has Down's syndrome. He has attended his local primary school since he was four; he spent two years in the reception class, so he is a year behind his age group. He uses Makaton signing to support his communication and can read basic text. For literacy and maths he joins the class introduction and is then withdrawn to a quiet room with one other child and a **learning support assistant** (a classroom helper). He follows his own programmes in everything except project work and PE. He has a close friend who also has significant SEN, but his social circle has narrowed as play has become more verbal, and he has started to call himself \"stupid\" (pp. 72–73). His teachers fear the move to secondary school and think a school for moderate learning difficulties might suit him better. His parents want him to stay, at least until secondary school, and Jacob wants to stay with his friends. The chapter notes that the teachers focus on **actual or possible outcomes** (academic progress, language), the parents on **aspirational outcomes** (being part of his family and local community).",
+"§SO  Jacob is in a mainstream school but spends much of his learning time withdrawn, so on the continuum from step 1 he sits well short of full inclusion (our reading; the chapter leaves the question to you)."
+]
+},
+{
+"h": "What happens when rights conflict?",
+"lines": [
+"§ANS Different people's rights can point in opposite directions, so \"it is a right\" does not end the discussion.",
+"Farrell (2000) describes the dilemma: a parent may feel their child has a right to a mainstream school, while an objective assessment suggests the child's right to a good education could only be met in a special school. Whose right comes first? And if one child seriously disrupts the education of others, they have a right to a good education too. Even a strong advocate of the rights position, Gallagher (2001), recognises that some groups choose separate schooling, for example the deaf community, and that denying them that choice would deny their right to self-determination (p. 73).",
+"§SO  the rights argument has its own internal conflicts: the child's, the parents' and the classmates' rights can pull apart."
+]
+},
+{
+"h": "Why is efficacy research so hard?",
+"lines": [
+"§ANS Because the groups compared differ in more than just inclusion: in what \"inclusion\" means, who is in them, what they aim for and what they have.",
+"Real-world research on inclusion faces four well-documented problems (p. 74):",
+"§LI **IV**: the **independent variable**, here how inclusive the placement is, is hard to pin down; some practices evaluated as \"inclusion\" are really integration",
+"§LI **Match**: poor matching: pupils in special schools often have a range of additional problems, so the groups are not comparable",
+"§LI **Aims**: different objectives: mainstream settings stress academic subjects, special schools stress self-help and social education",
+"§LI **Means**: different resources: teachers' qualifications and experience, and the resources available, differ between settings",
+"Our example: if special school pupils score lower on reading, is that because of the school, because they had more severe difficulties to begin with, or because their school spent the year on social skills instead of reading?",
+"§SO  every comparison of \"included\" with \"special school\" pupils must be read with these four doubts in mind; that is why the next step speaks of marginal, cautious conclusions."
+]
+}
+],
+"recap": [
+[
+"Two positions?",
+"Efficacy is a fair scientific question, versus inclusion is a matter of rights where efficacy is largely irrelevant (Lindsay, 2003)."
+],
+[
+"Jacob?",
+"Teachers weigh actual outcomes (progress, language); parents weigh aspirational outcomes (family, community)."
+],
+[
+"Conflicting rights?",
+"Parent's choice versus child's right to a good education versus classmates' rights (Farrell, 2000); the deaf community's choice (Gallagher, 2001)."
+],
+[
+"Method problems?",
+"Unclear independent variable, poor matching, different objectives, different resources."
+]
+],
+"trap": [
+"If research found no advantage of inclusion, the debate would be settled.",
+"For the rights position efficacy is largely irrelevant, and the research is hard to interpret because of four method problems: unclear independent variable, poor matching, different objectives and different resources."
+]
+},
+{
+"n": 4,
+"t": "Outcomes for children with SEN",
+"h2": "Do children with SEN do better in inclusive placements?",
+"q": "If you pooled all the studies comparing inclusive and special placements, which side would come out ahead?",
+"why": "Step 3 showed why single studies are hard to trust. Reviews try to see the pattern across many studies. This step walks through three kinds of review, from the oldest to the newest, and lands on the bottom line that the course expects you to know.",
+"cards": [
+{
+"h": "What did the early reviews find?",
+"lines": [
+"§ANS A small advantage for integration, but only when the teaching was adapted to the child.",
+"Despite the method problems, most reviews over three decades reach similar conclusions. The early **narrative reviews**, where an expert reads the studies and summarises them in words, found the evidence inconclusive but leaned slightly in favour of integration or inclusion, with qualifications. Madden and Slavin (1983), for example, concluded that integrated placements seemed to bring some academic and social advantage, but only if a suitable individualised or differentiated programme was offered (p. 74).",
+"§SO  the placement alone is not the active ingredient; the adapted teaching inside it is."
+]
+},
+{
+"h": "What does a meta-analysis add, and what does Table 4.1 show?",
+"lines": [
+"§ANS Meta-analyses found small-to-moderate positive effects of inclusion, for both academic and social outcomes.",
+"A **meta-analysis** pools the numerical results of many studies with statistics, which reduces the chance that a reviewer's own bias shapes the conclusion. Its key number is the **effect size**: the strength of a finding, measured in a way that is relatively independent of each study's sample size, so small and large studies can be combined. Baker et al. (1994) summarised three meta-analyses (Table 4.1). All effect sizes were positive, meaning inclusive placement came out ahead: a small-to-moderate benefit for both academic and social outcomes (p. 74). Notice how much the academic effect varies, from 0.08 to 0.44.",
+"§FIG cT1",
+"§SO  the evidence points the same way across meta-analyses, but the size of the benefit is modest and unstable."
+]
+},
+{
+"h": "What did Odom et al. add?",
+"lines": [
+"§ANS Positive outcomes for young children in inclusive settings, but children with SEN were less socially integrated than their peers.",
+"Odom et al. (2004) carried out a **systematic review** (a review with a fixed, transparent search and selection method) of studies from 1990 to 2002 on 3 to 5-year-olds with disabilities and their typically developing peers in inclusive classrooms. They organised the research with Bronfenbrenner's **bioecological model**, which sees a child developing inside nested systems: the biosystem (child characteristics), microsystem (classroom practices), mesosystem (interactions among participants, such as families and professional teams), exosystem (social policy), macrosystem (cultural and societal values) and chronosystem (change over time). For child characteristics and classroom practices, the conclusions matched the meta-analyses: a range of positive developmental and behavioural outcomes in inclusive settings, although children with SEN were not as socially integrated as their typically developing peers (p. 75).",
+"§FIG cF3",
+"§SO  being in the same classroom is not the same as being part of the group; this social gap is the thread of the next step."
+]
+},
+{
+"h": "What is the bottom line?",
+"lines": [
+"§ANS The findings are marginally positive, and with no clear evidence either way, the main case for inclusion rests on children's rights.",
+"Later reviews by Lindsay (2007) and Lindsay et al. (2020) confirmed the marginally positive findings of earlier research. Lindsay et al. (2020) acknowledge the significant limitations of this research and conclude that, in the absence of clear findings, the main case for inclusive education is currently based on children's rights (p. 75).",
+"§SO  the two positions from step 3 meet here: the evidence is too weak to decide the question, so the rights argument carries the policy."
+]
+}
+],
+"recap": [
+[
+"Madden and Slavin (1983)?",
+"Some academic and social advantage of integration, but only with an individualised or differentiated programme."
+],
+[
+"Meta-analysis and effect size?",
+"Statistical pooling to reduce reviewer bias; effect size = strength of a finding, fairly independent of sample size."
+],
+[
+"Table 4.1?",
+"All positive: academic 0.15, 0.44, 0.08; social 0.11, 0.11, 0.28 (small-to-moderate)."
+],
+[
+"Odom et al. (2004)?",
+"Bioecological model; positive outcomes, but children with SEN less socially integrated."
+],
+[
+"Bottom line?",
+"Marginally positive; main case for inclusion is children's rights (Lindsay et al., 2020)."
+]
+],
+"trap": [
+"Meta-analyses show that inclusion has a large academic benefit for children with SEN.",
+"The effects are small to moderate and vary a lot (academic 0.08 to 0.44); reviews speak of a marginal advantage, and Madden and Slavin found it only with a suitable individualised programme."
+]
+},
+{
+"n": 5,
+"t": "Social and emotional outcomes",
+"h2": "Are children with SEN accepted, and how do they see themselves?",
+"q": "If inclusion was meant to make children with SEN part of the group, did it?",
+"why": "The strongest hopes for inclusion were social: more friendships, more acceptance. This step tests those hopes against the reviews. It also brings in the role of peers, one of the core questions of this meeting.",
+"cards": [
+{
+"h": "Why did social outcomes get so much attention?",
+"lines": [
+"§ANS Because inclusion was predicted, on the basis of psychological theory, to increase interaction and acceptance, and the first findings said the opposite.",
+"Supporters predicted that inclusion would increase social interaction, peer acceptance and positive social behaviour for children with SEN. Initial findings failed to support this: children with SEN were less socially accepted and more often rejected by their mainstream classmates. Stobart (1986) asked whether integrating children with disabilities could be defended on psychological grounds, and Gresham (1982) warned against **misguided mainstreaming**: placing children with SEN in mainstream schools without appropriate preparation (p. 75).",
+"§SO  placing children together does not by itself make them friends; preparation matters. Steps 7 to 10 explain why."
+]
+},
+{
+"h": "What did Gresham and MacMillan find?",
+"lines": [
+"§ANS Children with milder, common forms of SEN were less accepted, more rejected and had fewer social skills; their self-concept findings were mixed.",
+"Gresham and MacMillan (1997) reviewed children with **high-incidence SEN**, the common types such as moderate learning difficulties, behavioural difficulties, ADHD and dyslexia. The social picture was very clear: compared with their mainstream classmates, they were more poorly accepted, more often rejected, had lower social skills and more problem behaviours. Findings on **self-concept** (how a child sees and values herself) were less clear: some studies found lower self-concepts, some higher, and some no difference (pp. 75–76).",
+"§SO  acceptance by others and self-concept are different outcomes; the first was clearly worse, the second was not."
+]
+},
+{
+"h": "Why did the self-concept findings disagree?",
+"lines": [
+"§ANS Because self-concept depends on who a child compares herself with.",
+"Drawing on **social comparison theory**, much of the research could be explained by the group children compared themselves with. A child's self-concept was usually higher when assessed in a special education classroom than in a mainstream classroom, where the other children's achievement was higher (p. 76). Our example: Zoe has a learning difficulty. In a small special class she is one of the stronger readers; in a mainstream class she is one of the weakest. Same Zoe, different comparison, different self-image.",
+"§SO  a mainstream placement can lower a child's self-concept even while bringing other benefits; this may help explain why Jacob calls himself \"stupid\" (our link; the chapter does not make it)."
+]
+},
+{
+"h": "What about classmates' attitudes?",
+"lines": [
+"§ANS Children prefer peers without disabilities, but inclusive classrooms had a medium-sized positive effect on attitudes; context can reverse that.",
+"In a meta-analysis of studies from 1990 to 2000, Nowicki and Sandieson (2002) found that children without disabilities were preferred to children with physical or intellectual disabilities, but that inclusive classrooms had a **medium-sized effect** in favour of positive attitudes. There was no consistent effect of type of disability, though context and disability seemed to interact. Tripp et al. (1995), for example, found that attitudes towards hypothetical children with physical difficulties, measured during PE, were more favourable in non-inclusive classes, while attitudes to children with learning difficulties did not differ. In apparent contradiction to contact theory, contact in these PE lessons seemed to have a negative impact (p. 76).",
+"§SO  contact can help or harm depending on the situation; step 8 shows which conditions make the difference."
+]
+},
+{
+"h": "What did Koster et al. find about social participation?",
+"lines": [
+"§ANS Students with SEN had fewer friends and fewer interactions and were less accepted, yet saw their own social life no differently.",
+"Koster et al. (2010) looked at four aspects of **social participation**: friendships and relationships, contacts and interactions, students' social self-perception, and acceptance by classmates. Compared with students without SEN, students with SEN seemed less well accepted, had significantly fewer friends, fewer interactions with classmates and more interactions with the teacher. But the social self-perception of the two groups did not differ significantly, and there were no significant differences between categories of disability on any of the four aspects (p. 76).",
+"§FIG cT2",
+"§SO  children with SEN talk more with the teacher and less with classmates (perhaps the teacher partly fills the gap; our reading), and a child may not feel the gap that others measure."
+]
+}
+],
+"recap": [
+[
+"Misguided mainstreaming?",
+"Placement without appropriate preparation (Gresham, 1982)."
+],
+[
+"Gresham and MacMillan (1997)?",
+"High-incidence SEN: less accepted, more rejected, fewer social skills; self-concept mixed."
+],
+[
+"Social comparison?",
+"Self-concept higher in a special class than in a mainstream class with higher-achieving peers."
+],
+[
+"Nowicki and Sandieson (2002)?",
+"Peers without disabilities preferred; inclusive classrooms: medium-sized positive effect on attitudes; Tripp et al. (1995): PE as an exception."
+],
+[
+"Koster et al. (2010)?",
+"Fewer friends and peer interactions, more teacher interactions, less acceptance; social self-perception not different."
+]
+],
+"trap": [
+"Children with SEN always have a lower self-concept in mainstream classes.",
+"Self-concept findings are mixed and depend on the comparison group; Koster et al. found no significant difference in social self-perception."
+]
+},
+{
+"n": 6,
+"t": "Classmates and teachers",
+"h2": "Does inclusion harm the other pupils, and what do teachers think?",
+"q": "Parents often worry that a child with SEN will hold the rest of the class back. Is that worry justified?",
+"why": "Inclusion affects everyone in the room. This step checks the effects on classmates without SEN, then turns to teachers, whose attitudes and relationships turn out to matter for how peers treat a child with SEN.",
+"cards": [
+{
+"h": "Does inclusion hurt classmates' learning?",
+"lines": [
+"§ANS No: the effects on classmates without SEN are neutral to positive.",
+"Dyson et al. (2004), using the National Pupil Database, found no real evidence of a relationship between how inclusive a local authority or school was and overall pupil attainment. Kalambouka et al. (2005) reviewed 26 mostly North American studies: 23 per cent of reported outcomes were positive for children without SEN, 53 per cent neutral, 10 per cent mixed and only 15 per cent negative, with more positive results on academic than on social measures. Ruijs and Peetsma (2009), reviewing effects on students both with and without SEN, also reported neutral to positive effects, and a meta-analysis of 47 studies by Szumski et al. (2017) found a weak positive effect of inclusive education on the academic achievement of peers without SEN (pp. 76–77).",
+"§FIG cF4",
+"§SO  the common worry that inclusion drags down the class is not what these reviews find."
+]
+},
+{
+"h": "What did the Dutch study find?",
+"lines": [
+"§ANS Classmates' achievement was not affected, possibly because inclusion in the Netherlands is well funded.",
+"Ruijs (2017) studied the academic achievement of \"regular students\" in Dutch schools. The presence of children with SEN had no apparent impact on the achievement of classmates without SEN, and there were no differences between types of SEN, such as visual or behavioural problems. Ruijs points out that the study focused on children with a diagnosed SEN, who tend to have more severe problems but also receive extra resources and support, and hypothesises that the high level of funding for inclusion in the Netherlands may be enough to avoid negative effects (p. 77).",
+"§SO  the result may depend on the resources that come with the child; that is a hypothesis, not a finding."
+]
+},
+{
+"h": "What do teachers think of inclusion?",
+"lines": [
+"§ANS Most teachers are neutral or negative and report lacking competence and confidence; more experience of teaching children with SEN goes with more positive views.",
+"Teachers' attitudes are increasingly seen as key to the success of inclusion. A small study by Humphrey and Symes (2013), 53 teachers in 11 secondary schools in north-west England, found generally positive attitudes to including pupils with autism, with senior managers and SEN coordinators feeling more able to cope with challenging behaviour. Larger reviews are less positive. De Boer et al. (2011) reviewed 26 international studies of primary school teachers: the majority held **neutral or negative** attitudes, and no study reported clearly positive results. Teachers felt they lacked competence and confidence. The less teaching experience teachers had, the more positive they tended to be; but the more experience they had of teaching children with SEN specifically, the more positive they were. Teachers were most negative about pupils with learning and behavioural difficulties and most positive about pupils with physical and sensory difficulties (p. 77).",
+"§SO  general experience and SEN-specific experience pull in opposite directions; exam questions like to test exactly this difference."
+]
+},
+{
+"h": "Can teacher attitudes change, and why do they matter for peers?",
+"lines": [
+"§ANS Studies report that training improved teachers' attitudes, and a more negative teacher relationship with a child with SEN went with lower acceptance by classmates.",
+"There is a growing argument for addressing attitudes in initial teacher training (Florian et al., 2010). Killoran et al. (2013) found that trainee teachers' attitudes to inclusion improved after a pre-service course, and Kurniawati et al. (2017) found that an in-service programme improved both teachers' attitudes and their knowledge about SEN and teaching strategies. Teacher attitudes also reach the peers: the teacher–pupil relationship can affect how a child with SEN is accepted (Humphrey & Symes, 2011), and Robertson et al. (2003) found that the more negative a teacher's relationship with a child with SEN, the less likely that child was to be socially accepted by classmates (pp. 77–78).",
+"§SO  classmates watch the teacher; the teacher is part of the social environment that the theories in the next steps describe."
+]
+}
+],
+"recap": [
+[
+"Kalambouka et al. (2005)?",
+"26 studies: 23% positive, 53% neutral, 10% mixed, 15% negative; more positive on academic measures."
+],
+[
+"Szumski et al. (2017)?",
+"47 studies: weak positive effect on non-SEN peers' achievement."
+],
+[
+"Ruijs (2017)?",
+"Dutch schools: no impact on classmates; high funding may prevent negative effects (hypothesis)."
+],
+[
+"De Boer et al. (2011)?",
+"Most teachers neutral or negative; more SEN-specific experience → more positive; most negative about learning and behavioural difficulties."
+],
+[
+"Robertson et al. (2003)?",
+"Worse teacher relationship with a child with SEN → lower peer acceptance."
+]
+],
+"trap": [
+"Teachers with more years of experience are more positive about inclusion.",
+"De Boer et al. found the reverse for general teaching experience; it was experience of teaching children with SEN specifically that went with more positive attitudes."
+]
+},
+{
+"n": 7,
+"t": "Theory of planned behaviour",
+"h2": "Why does a child choose to play with a classmate with SEN? The theory of planned behaviour",
+"q": "Two children have the same kind view of a classmate with SEN. Why does only one of them actually play with him?",
+"why": "Steps 4 to 6 showed that children with SEN are often less accepted. The chapter now asks how psychology can explain and change that. It names four theories; this step teaches the first, the theory of planned behaviour, which this meeting asks you to know.",
+"cards": [
+{
+"h": "Why turn to psychological theory?",
+"lines": [
+"§ANS Because theory can help build school cultures where children with SEN are genuinely socially included.",
+"Lindsay (2007) argued that more detailed use of psychological theory would help create the best educational experiences for children with SEN. The chapter adds that theory has a particularly important part to play in building inclusive cultures where children are genuinely socially included. It examines four theories that have been used to understand and change children's attitudes and behaviour towards peers with SEN (p. 78):",
+"§LI **1**: theory of planned behaviour",
+"§LI **2**: contact theory",
+"§LI **3**: labelling and attribution theory",
+"§LI **4**: social exchange theory",
+"§SO  steps 7 to 10 each take one theory; together they answer \"what is the role of peers, and how can we improve attitudes?\"."
+]
+},
+{
+"h": "What does the theory of planned behaviour say?",
+"lines": [
+"§ANS Behaviour follows from intention, and intention comes from three things: attitude, subjective norm and perceived behavioural control.",
+"According to the **theory of planned behaviour** (Ajzen, 1991), three major influences shape a behaviour, such as playing positively with a classmate with SEN (Figure 4.2, p. 79):",
+"§LI **Attitude**: your own positive or negative view of the behaviour",
+"§LI **Norm**: the **subjective norm**: what you think important others, such as parents, teachers and friends, think of it",
+"§LI **Control**: **perceived behavioural control**: your self-efficacy, how able you feel to do it",
+"Together these three set the strength of the **intention** to perform the behaviour, and intention is the major determinant of whether the behaviour actually happens (p. 78).",
+"§FIG cF5",
+"§SO  a kind attitude is only one of three inputs: a child who thinks her friends disapprove, or who does not know how to include the classmate, may still not act."
+]
+},
+{
+"h": "Where do real barriers come in?",
+"lines": [
+"§ANS Actual behavioural control can block or allow the behaviour directly, so environments matter as much as attitudes.",
+"Besides intention, **actual behavioural control** may directly affect whether a child can carry out the behaviour. To the extent that children are aware of the barriers, their perceived control can stand in for actual control, shown by the dotted line in Figure 4.2. The chapter's example: a child may struggle to act on her intention to interact with a classmate with SEN because of how the classroom is organised, such as groupings decided by the teacher. So both attitudes and the balance of environmental facilitators and barriers matter, and interventions probably need to address both (p. 78).",
+"§SO  changing minds is not enough; a school must also remove the practical barriers to contact."
+]
+},
+{
+"h": "What did studies with children find?",
+"lines": [
+"§ANS Attitudes and perceived control predicted children's intentions, and intentions predicted the time they spent with classmates with physical disabilities.",
+"Roberts and Lindsell (1997) found that 8 to 12-year-olds' attitudes towards peers with physical disabilities strongly predicted their intentions to interact positively with them, and that the children's attitudes correlated with those of their teachers and mothers, the subjective norm. Roberts and Smith (1999) found that both attitudes and perceived behavioural control predicted intentions to interact with and befriend such peers, and that intentions predicted how much time children reported spending with classmates with physical disabilities in the classroom and playground (pp. 78–79).",
+"§SO  the chain attitude → intention → behaviour held in real classrooms, with norms and control playing their part."
+]
+},
+{
+"h": "Can lessons about disability change attitudes?",
+"lines": [
+"§ANS Yes for young children, much less for older ones.",
+"De Boer et al. (2014) tested a three-week project of six lessons about disabilities, aimed at kindergarten and elementary children's attitudes towards peers with intellectual, physical, and severe physical and intellectual disabilities. Attitudes were measured before, shortly after and one year after the project. There were positive, immediate effects for the younger kindergarten children, but only limited effects for the older elementary children (p. 79).",
+"§SO  in this study, lessons about disability helped mainly the youngest children; the next step shows that information combined with contact can do more."
+]
+}
+],
+"recap": [
+[
+"Four theories?",
+"Planned behaviour, contact, labelling and attribution, social exchange."
+],
+[
+"Three influences?",
+"Attitude toward the behaviour, subjective norm, perceived behavioural control."
+],
+[
+"Intention?",
+"The major determinant of behaviour; actual control can act directly (dotted line)."
+],
+[
+"Studies?",
+"Roberts and Lindsell (1997): attitudes predict intentions, correlate with teachers' and mothers'; Roberts and Smith (1999): intentions predict time spent together."
+],
+[
+"De Boer et al. (2014)?",
+"Six lessons: immediate effects in kindergarten, limited in elementary."
+]
+],
+"trap": [
+"In the theory of planned behaviour, a positive attitude leads directly to the behaviour.",
+"Attitude is one of three influences (with subjective norm and perceived behavioural control) that together shape intention; intention is the major determinant, and actual control can block the behaviour."
+]
+},
+{
+"n": 8,
+"t": "Contact theory",
+"h2": "When does contact with classmates with SEN improve attitudes?",
+"q": "Does putting children with and without SEN in the same class automatically make them like each other?",
+"why": "Contact theory is the theory that all three readings of this meeting share. Readings 2 and 3 go deep into it; this step gives you the chapter's version: the four conditions, the studies, and two newer ideas, extended and imagined contact.",
+"cards": [
+{
+"h": "What does contact theory claim?",
+"lines": [
+"§ANS Contact between groups improves attitudes and reduces prejudice, but only under four conditions.",
+"Contact theory was one of the first theories \"conscripted\", in Stobart's (1986) word, to handle the psychology of inclusion. The original theory (Allport, 1954) holds that interaction between groups can change the attitudes of **in-group** members (for example pupils without disabilities) towards **out-group** members (for example pupils with disabilities), and can reduce stereotyping and prejudice, if four conditions are met (p. 79):",
+"§LI **Equal**: equal status between the groups in the contact situation",
+"§LI **Goals**: common goals",
+"§LI **No contest**: no competition between groups",
+"§LI **Sanction**: authority's sanction of the contact",
+"The chapter notes that these conditions were unlikely to have been met in the PE classes of Tripp et al. (1995) from step 5.",
+"§SO  contact is not the medicine on its own; the conditions are. That solves the PE puzzle."
+]
+},
+{
+"h": "Does direct contact work?",
+"lines": [
+"§ANS Planned, cooperative contact improved attitudes; ordinary integration, where the conditions were probably not met, showed no clear effect.",
+"Marom et al. (2007) used both contact theory and the theory of planned behaviour to design a programme for 10 to 12-year-olds. First, children received information from special-school staff about the disabilities of the pupils they would meet, plus general information about disability. Then they met pupils with disabilities from special schools in joint, non-competitive activities such as music, art and social games, weekly to fortnightly for a school year. Attitudes and specific self-efficacy improved in the intervention group but not in a control group (pp. 79–80). Notice how the two theories fit together: contact theory shaped the meetings (non-competitive, joint activities), and the theory of planned behaviour supplied the targets, attitude and self-efficacy, which is the perceived behavioural control of step 7. Maras and Brown (1996) also found that mainstream children in an integration programme with a school for children with severe learning difficulties became more positive over time, while a control group changed little. But Maras and Brown (2000) found attitudes no more positive in schools with integration than in schools without, and questioned whether Allport's conditions were met, given large classes and little cooperative learning (p. 80).",
+"§SO  contact works when it is designed: information first, then cooperation on equal terms, sustained over time."
+]
+},
+{
+"h": "Should differences be hidden or made visible?",
+"lines": [
+"§ANS Keeping the group visible went with sharper differences in attitudes between the groups, but it helped attitudes spread to children with SEN not yet met.",
+"Contact with a few out-group members only matters for society if the effect **generalises** to the whole group. Two models disagree on how (p. 80):",
+"§LI **Decat.**: the **decategorisation model** (Brewer & Miller, 1984): get to know out-group members as individuals and make category differences less noticeable",
+"§LI **Intergroup**: the **intergroup contact model** (Hewstone & Brown, 1986): keep group boundaries noticeable and stress that the people met are typical of their group, so attitudes transfer to those not met",
+"Maras and Brown (2000) compared schools that did not identify the children with SEN as a group with schools that clearly did (and gave mainstream children information about them). In the categorised schools, attitudes differed more sharply between groups and were relatively less positive towards children with SEN. But generalisation was supported: preferences for known and unknown peers with SEN were more strongly related in the categorised schools (p. 80).",
+"§SO  there is a trade-off: hiding differences may feel kinder, but making them visible helps attitudes carry over to new children."
+]
+},
+{
+"h": "Can contact work through stories?",
+"lines": [
+"§ANS Yes: hearing about friendships between disabled and non-disabled children improved intended behaviour.",
+"The **extended contact effect**, also called the indirect cross-friendship hypothesis, says that knowing that members of your own group are friends with out-group members may reduce prejudice. Cameron and Rutland (2006) tested this with 5 to 10-year-olds in British primary schools: once a week for six weeks, children heard stories about friendships between disabled and non-disabled children and discussed them in small groups. Some stories played down the disabled child's category and stressed individual qualities (decategorisation); others stressed the category and the child's typicality (intergroup). Intended behaviour improved in both conditions, and attitudes also improved in the intergroup condition (pp. 80–81).",
+"§SO  the intergroup model again did better, this time without any real meeting."
+]
+},
+{
+"h": "Can contact work just by imagining it?",
+"lines": [
+"§ANS Yes: imagining playing with a disabled child reduced bias, and combining it with information improved every outcome measured.",
+"**Imagined contact** is the mental simulation of a social interaction with a member of an out-group (Crisp et al., 2009). The idea is that imagining a positive interaction activates feelings similar to those of real contact, so its effects might be similar to direct or extended contact. In Cameron et al. (2011), 5 to 10-year-olds used a picture of a park, pictures of park objects and photographs of a non-disabled and a disabled child, and spent three minutes imagining themselves in the park, having fun and playing with a disabled friend. Compared with a control group, they showed less intergroup bias in general attitude and in ratings of warmth and competence. For the youngest (5 to 6 years) it also led to more positive intended friendship behaviour, which was not apparent in 7 to 10-year-olds, perhaps because younger children have less out-group experience. Ginevra et al. (2021) compared information about peers with SEN, imagined contact, and the two combined: the combination improved all outcomes, namely attitudes, stereotypes, feelings and intention to engage in contact (p. 81).",
+"§SO  information (the cognitive route) plus imagined contact (the behavioural route) together improved every outcome measured."
+]
+},
+{
+"h": "Why does this matter in practice?",
+"lines": [
+"§ANS Extended and imagined contact can prepare a class before a child with SEN arrives, without the anxiety of a first meeting.",
+"The chapter sees real advantages of extended and imagined contact over direct contact. They might avoid negative feelings such as the anxiety a first direct meeting can bring, and could be especially useful to prepare a mainstream class before a child with SEN arrives. They are also useful where there is very little chance of direct contact; Cameron et al. (2011) note that this is particularly valuable because intergroup bias is most likely to form, and go unchallenged, in low-diversity contexts (p. 81).",
+"§SO  you can start building acceptance before the first day of school."
+]
+}
+],
+"recap": [
+[
+"Four conditions?",
+"Equal status, common goals, no competition between groups, authority's sanction (Allport, 1954)."
+],
+[
+"Direct contact?",
+"Marom et al. (2007): information plus non-competitive joint activities improved attitudes and self-efficacy; Maras and Brown (2000): no clear effect in integration schools, perhaps because the conditions were not met."
+],
+[
+"Two models?",
+"Decategorisation (individuals, categories less noticeable) versus intergroup (categories noticeable, typical members): intergroup helps generalisation."
+],
+[
+"Extended contact?",
+"Stories of cross-group friendships (Cameron & Rutland, 2006): intended behaviour improved; attitudes in the intergroup condition."
+],
+[
+"Imagined contact?",
+"Three minutes imagining play (Cameron et al., 2011): less bias; friendship intentions only at 5 to 6; information plus imagined contact improved all outcomes (Ginevra et al., 2021)."
+]
+],
+"trap": [
+"Any contact between children with and without SEN improves attitudes.",
+"Contact helps when Allport's conditions are met; in PE classes (Tripp et al., 1995) contact even seemed to harm, and in schools with large classes and little cooperative learning (Maras &amp; Brown, 2000) it did not clearly help."
+]
+},
+{
+"n": 9,
+"t": "Labels and blame",
+"h2": "Does a label hurt or help, and why do classmates react with anger or sympathy?",
+"q": "If research says contact works better when the group is visible, should we label children as \"special\" after all?",
+"why": "Step 8 ended with a surprise: making differences visible can help. That seems to clash with an older worry that labels harm children. This step weighs that worry, then explains with attribution theory why classmates react to difference with anger or with sympathy.",
+"cards": [
+{
+"h": "What was the worry about labels?",
+"lines": [
+"§ANS That labels would become self-fulfilling prophecies, which seems to clash with the new contact findings.",
+"The contact research suggests that more positive attitudes can be fostered when a child's \"special\" category is clear to other children. That seems to contradict the criticism of labelling that helped drive integration. Dunn (1968) argued that labels in common use at the time worked as a destructive self-fulfilling prophecy (p. 82). A **self-fulfilling prophecy** is an expectation that makes itself come true: treat a child as unable, and she may become less able.",
+"§SO  the question is empirical: do labels really make peers more negative?"
+]
+},
+{
+"h": "What matters more: the label or the behaviour?",
+"lines": [
+"§ANS The behaviour: peers react to what a child does, not to the label.",
+"Research on labelling has consistently shown that peer attitudes are more influenced by a child's behaviour than by a category label. Van Bourgondien (1987) showed 8 to 12-year-olds videos of a child behaving positively or negatively, and told half of them that the child was in a special class: the behaviour, but not the label, significantly affected their attitudes. Law et al. (2007) gave 11 to 12-year-olds descriptions of peers with ADHD: attitudes were mainly negative and related to their willingness to join in social, academic and physical activities, but the diagnostic label added no influence of its own (p. 82).",
+"§SO  if a child with ADHD is excluded, the behaviour is driving it, so support should target behaviour and understanding, not just avoid the label."
+]
+},
+{
+"h": "Can a label protect a child?",
+"lines": [
+"§ANS Sometimes: a label softened peers' attitudes towards a withdrawn child, but barely towards an aggressive one.",
+"Bak and Siperstein (1986) showed 9 to 12-year-olds a video of a child reading. The child was either labelled with an intellectual disability or not, and shown as either socially withdrawn or aggressive. When the child was withdrawn, attitudes were less negative with the label: the label protected. When the child was aggressive, the label had only a weak effect (p. 82).",
+"§SO  a label can give peers an explanation that makes them kinder, but only for some behaviours. Attribution theory explains why."
+]
+},
+{
+"h": "How does attribution theory explain peers' reactions?",
+"lines": [
+"§ANS People react with anger when they think someone is responsible for a problem, and with sympathy when they think the person is not.",
+"**Attribution theory** (Weiner, 1985) centres on perceived responsibility. A negative or unexpected event sets off a search for an explanation. Someone seen as responsible (failing an exam because they did not bother to study) tends to provoke anger; someone not held responsible (failing because they were ill) tends to provoke sympathy. Juvonen (1991) suggested that meeting someone \"different\" can work like such an unexpected event (p. 82). Sigelman and Begley (1987) told 5 to 6 and 8 to 9-year-olds about peers who used a wheelchair, were obese, had a learning disability or were aggressive, with or without information on whether the cause was controllable. Children in both age groups assigned blame in proportion to responsibility. Without causal information, they held all but the child in the wheelchair responsible, with older children placing more weight on external causes (p. 82).",
+"§SO  this may explain the label result (our reading): a label can say \"not his fault\" for withdrawal, but peers may still see aggression as controllable."
+]
+},
+{
+"h": "What did Juvonen find in real classrooms?",
+"lines": [
+"§ANS The more different a classmate seemed, the more he was rejected, and perceived responsibility drove that through anger or sympathy.",
+"Juvonen (1991) asked 12-year-olds to name classmates they saw as different from themselves and say how. Six kinds of difference appeared: rule breaking (including aggression), social image (including bragging), activity level, low achievement, social withdrawal and physical condition. The more different a classmate was seen to be, the more likely he was to be rejected. Both for imagined and for real classmates, perceived responsibility for the difference predicted feelings (anger and sympathy) and how much the child was liked, and these in turn predicted social consequences such as rejection and social support (p. 83).",
+"§FIG cF6",
+"§SO  peers do not just react to difference; they react to who they think is to blame for it. Adults can shape that by explaining."
+]
+}
+],
+"recap": [
+[
+"Labelling worry?",
+"Labels as a destructive, self-fulfilling prophecy (Dunn, 1968)."
+],
+[
+"Label or behaviour?",
+"Behaviour (Van Bourgondien, 1987); ADHD labels added nothing (Law et al., 2007)."
+],
+[
+"Protective label?",
+"For a withdrawn child, not much for an aggressive one (Bak & Siperstein, 1986)."
+],
+[
+"Attribution theory?",
+"Responsible → anger; not responsible → sympathy (Weiner, 1985); blame follows controllability (Sigelman & Begley, 1987)."
+],
+[
+"Juvonen (1991)?",
+"More different → more rejected; responsibility → feelings and liking → rejection or support."
+]
+],
+"trap": [
+"Labels always make peers more negative towards a child with SEN.",
+"Peers react more to behaviour than to labels, and a label can even protect a withdrawn child, though it barely helps an aggressive one."
+]
+},
+{
+"n": 10,
+"t": "Social exchange, and what it means",
+"h2": "Do children judge classmates with SEN by different rules, and what should schools do?",
+"q": "Do children forgive a classmate with SEN for things they would hold against anyone else?",
+"why": "The last theory looks at friendships as a kind of trade of costs and benefits, and finds that children apply different rules to classmates with SEN. The step then pulls all four theories together into the chapter's two conclusions for schools.",
+"cards": [
+{
+"h": "What does social exchange theory say?",
+"lines": [
+"§ANS Children want to be with someone to the extent that the benefits of interacting outweigh the costs, measured against a minimum expectation.",
+"**Social exchange theory** (Thibaut & Kelley, 1959; Kelley & Thibaut, 1978) holds that the wish to affiliate with someone depends on the sum of the perceived costs and benefits of interacting with them, set against a minimum level of expectation, the **comparison level**. The comparison level may be different for children with SEN (p. 83). Our example: a classmate who shares and helps is a benefit; one who grabs and shouts is a cost.",
+"§SO  if peers expect less from a child with SEN, the same behaviour can be judged differently."
+]
+},
+{
+"h": "What is the asymmetry in who is accepted?",
+"lines": [
+"§ANS Typical children are judged on both costs and benefits; children with SEN are judged mainly on avoiding costs.",
+"Most children rejected by classmates score high on costly behaviours (such as aggression) and low on beneficial behaviours (such as cooperation); well-accepted children show the opposite (Newcomb et al., 1993). That pattern is **symmetrical**. Children with SEN who were rejected did not show it: they scored low on beneficial behaviours but not high on costly ones (Frederickson & Furnham, 1998). The asymmetry also appeared between high and average acceptance: for children with SEN, beneficial behaviours did not mark good acceptance; only low levels of costly behaviour did (p. 83).",
+"§FIG cF7",
+"§SO  for a child with SEN, being accepted is mostly about not being costly, not about being a great friend; different rules apply."
+]
+},
+{
+"h": "Exchange or communal relationship?",
+"lines": [
+"§ANS Classmates treat typical peers as exchange partners and peers with SEN with communal, caring norms.",
+"Clark and Mills (1979, 1993) distinguish **exchange relationships**, where people keep track of give and take, from **communal relationships**, where people respond to the other's needs. The symmetrical judgements of typical children fit exchange norms; the asymmetrical judgements of children with SEN suggest a special responsiveness to their needs, fitting asymmetrical communal norms. Case studies describe warmth, but more of a helper–helpee or even parental relationship than a two-way friendship (p. 83). Frederickson and Simmonds (2008) tested this: children aged 8 to 9 and 10 to 11 shared rewards they had earned together with either an acquaintance or a classmate with SEN. Among the older, but not the younger, children, the results fitted exchange relationships with acquaintances and asymmetrical communal relationships with classmates with SEN (p. 84).",
+"§SO  kindness from peers is real, but it can be caring rather than equal, which is not the same as friendship."
+]
+},
+{
+"h": "How do the class and the school shape acceptance?",
+"lines": [
+"§ANS Children with SEN are better accepted in cohesive, cooperative classes and in schools that focus on learning for all rather than competition.",
+"Social exchange theory predicts features of the environment. Frederickson and Furnham (1998) predicted that the costs of interaction would be higher in less cohesive classes, and that where mainstream pupils find their work difficult, they would feel more similar to children with SEN, lowering the relative costs. In line with this, high classroom cohesiveness (and low disruptive behaviour) went with acceptance of children with SEN, and rejection was lower when they were rated as cooperative and where most children found the work difficult (p. 84). At school level, McDougall et al. (2004) found that positive relationships between students and a school goal structure that promoted learning and understanding for all, rather than social comparison and competition, went with positive attitudes towards peers with disabilities. They recommend school-wide, ecological initiatives to create a supportive school (p. 85).",
+"§SO  acceptance is not only a matter of individual children; the class ethos and the school culture set the stage."
+]
+},
+{
+"h": "What do the four theories conclude together?",
+"lines": [
+"§ANS The school's social environment shapes attitudes, and openly acknowledging differences works better than pretending they are not there.",
+"The chapter draws two consistent findings from all the strands of theory (p. 85). First, aspects of the school social environment have a predictable and important influence on pupils' attitudes, intentions and actions. Second, for many children with SEN, clearly acknowledging their differences, as well as what they have in common with classmates, seems more likely to help their inclusion than appearing not to notice the differences. This may feel counter-intuitive, but even young children notice and react to atypical behaviour (Coie & Pennington, 1976; Maas et al., 1978). Rather than leaving classmates to make their own, often negative, attributions, adults get better outcomes by giving **advance information**, **ongoing explanations** and **structured, supported opportunities for contact**.",
+"§SO  this is the chapter's answer to \"how can psychology help?\": shape the environment, explain differences, and organise good contact."
+]
+}
+],
+"recap": [
+[
+"Social exchange theory?",
+"Affiliation = perceived costs and benefits against a comparison level (Thibaut & Kelley, 1959)."
+],
+[
+"Asymmetry?",
+"Rejected typical children: high costly, low beneficial; rejected children with SEN: low beneficial, not high costly (Frederickson & Furnham, 1998)."
+],
+[
+"Exchange versus communal?",
+"Give and take versus responding to needs (Clark & Mills); older children shared rewards communally with classmates with SEN (Frederickson & Simmonds, 2008)."
+],
+[
+"Environment?",
+"Cohesive classes, many finding work difficult, learning-for-all goal structure (McDougall et al., 2004)."
+],
+[
+"Two conclusions?",
+"The school social environment matters; acknowledge differences with information, explanations and structured contact."
+]
+],
+"trap": [
+"To include a child with SEN, teachers should avoid drawing any attention to differences.",
+"The chapter concludes that acknowledging differences (and commonalities), with advance information, explanations and structured contact, is more likely to help than ignoring them."
+]
+}
+]
