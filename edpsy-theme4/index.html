@@ -860,8 +860,8 @@ const HH=(t,s)=>`<text x="320" y="26" ${mid} class="t-h">${t}</text>`+(s?`<text 
 const BX=(x,y,w,h,f,st,sw=1.6,r=14,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}" ${e}/>`;
 const TL=(x,y,arr,o='',lh=15)=>arr.map((t,j)=>`<text x="${x}" y="${y+j*lh}" ${o}>${t}</text>`).join('');
 function SEQ(id,outId,C){const svg=$('#'+id);if(!svg)return;const out=$('#'+outId),n=C.rounds.length,top=C.top||258,unit=C.unit||'Case';let S;
- function start(){S={i:0,score:0,ans:false,pick:null,got:{},end:false};S.z=k=>(!S.ans&&!S.end&&S.r.pick)?`data-k="z${k}" style="cursor:pointer"`:'';setR();draw();hint()}
- function setR(){S.r=C.rounds[S.i];S.perm=S.r.o?shuf(S.r.o.map((_,j)=>j)):null;S.ans=false;S.pick=null}
+ function start(){S={i:0,score:0,ans:false,pick:null,got:{},end:false};{const P=C.rounds.map((r,i)=>i).filter(i=>C.rounds[i].pick&&!C.rounds[i].keep),M=C.fixed?P:shuf(P.slice());S.ord=C.rounds.map((_,i)=>i);P.forEach((p,j)=>S.ord[p]=M[j]);}S.z=k=>(!S.ans&&!S.end&&S.r.pick)?`data-k="z${k}" style="cursor:pointer"`:'';setR();draw();hint()}
+ function setR(){S.r=C.rounds[S.ord[S.i]];S.perm=S.r.o?shuf(S.r.o.map((_,j)=>j)):null;S.ans=false;S.pick=null}
  function hint(){out.innerHTML=`<b>${unit} ${S.i+1} of ${n}.</b> `+(S.r.hint||(S.r.pick?'Read the card, then tap the place in the picture where it belongs.':'Read the card, then choose.'))}
  function draw(){const r=S.r;let s=HH(C.title,C.hook)+C.draw(S);
   if(S.end){s+=BX(12,top+10,616,124,'#f3f0f8','#d9d0ea',1.4,16)+`<text x="320" y="${top+42}" ${mid} font-weight="700" font-size="15" fill="#2b2f3a">🏁 ${S.score} of ${n} right</text>`+TL(320,top+68,C.end,`${mid} class="t-t" font-size="12.5"`,20);
