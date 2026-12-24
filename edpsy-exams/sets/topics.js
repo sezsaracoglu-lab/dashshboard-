@@ -107,5 +107,6 @@ const GROUPS = [
   { id: "t3", name: "Theme 3", sub: "Self-regulation" },
   { id: "t4", name: "Theme 4", sub: "Digital learning" },
   { id: "t5", name: "Meeting 5", sub: "Reading comprehension" },
-  { id: "t6", name: "Meeting 6", sub: "Inclusive education" }
+  { id: "t6", name: "Meeting 6", sub: "Inclusive education" },
+  { id: "gem", name: "Gemini practice", sub: "Made in Gemini, checked" }
 ];
