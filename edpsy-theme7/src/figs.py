@@ -52,3 +52,34 @@ def _bda():
         if i<2: s+=AR(x+198,70,x+210,70)
     return s+'</svg>'
 FIGS['cF2']=_wrap('cF2','📐 When teachers make assessment-based decisions',_bda(),'From McMillan (2017, p. 14), drawn by us. Only the start of this section is in the required pages.')
+
+# ================= Readings 2 and 3 · figures reused from the fact-checked Word notes (figs.json)
+import json as _json
+_FJ=_json.load(open('figs_r23.json'))
+def _fj(key,fk=None,title='',cap=''):
+    w,h,inner=_FJ[key]
+    import re as _re
+    inner=_re.sub(r'<text[^>]*italic[^>]*>[^<]*</text>','',inner);h=h-45
+    return _wrap(fk or key,title,'<svg viewBox="0 0 %d %d" style="width:100%%;max-width:640px;min-width:540px;display:block" xmlns="http://www.w3.org/2000/svg" font-family="Inter,DM Sans,Arial,sans-serif">%s</svg>'%(w,h,inner),cap)
+FIGS['cG1']=_fj('cycle',fk='cG1',title='📐 Figure 1 · The formative assessment cycle',cap='Redrawn from Cauley &amp; McMillan (2010, Figure 1, p. 2): student motivation sits at the centre of the cycle.')
+FIGS['cT3']=_tab('cT3','📐 Table 1 · Low-level and high-level formative assessment','170px 1fr 1fr',['Characteristic','Low-level','High-level'],[
+ ['Nature of evidence','Mostly objective, standardised','Varied: objective, constructed response, anecdotal'],
+ ['Structure','Mostly formal, planned','Informal, spontaneous, "at the moment"'],
+ ['Participants','Teachers','Teachers and students'],
+ ['Feedback','Mostly delayed and general','Immediate and specific for low achievers, delayed for high achievers'],
+ ['When conducted','Mostly after instruction','Mostly during instruction'],
+ ['Instructional adjustments','Mostly prescriptive, planned','Mostly flexible, unplanned'],
+ ['Choice of tasks','Mostly teacher determined','Teacher and student determined'],
+ ['Teacher–student interaction','Based on formal roles','Extensive, informal, trusting, honest'],
+ ['Role of self-evaluation','Little or none','Integral'],
+ ['Type of motivation','Mostly extrinsic (e.g. passing a test)','Mostly intrinsic'],
+ ['Attributions for success','External (teacher, luck)','Internal, unstable (e.g. moderate effort)']],
+ 'Redrawn from Cauley &amp; McMillan (2010, Table 1, p. 2), adapted from McMillan; our wording.',560)
+FIGS['cG2']=_fj('goals',fk='cG2',title='📐 What promotes each goal, and what each goal leads to',cap='Our summary of Cauley &amp; McMillan (2010, p. 3); outcome findings are correlational.')
+FIGS['cG3']=_fj('butler',fk='cG3',title='📐 Same written work, different feedback',cap='Sketch of the pattern reported for Butler &amp; Nisan (1986) and Butler (1987), cited on p. 4; no numbers are given in the reading.')
+FIGS['cG4']=_fj('five',fk='cG4',title='📐 The five practices as one chain',cap='Our sketch of the five practices (pp. 3–5).')
+FIGS['cZ1']=_fj('zim',fk='cZ1',title='📐 Zimmerman\'s three phases',cap='Our sketch after Chen &amp; Bonner (2020, pp. 376–377), based on Zimmerman (2002, 2008).')
+FIGS['cF3']=_fj('casrl',fk='cF3',title='📐 Figure 2 · The CA:SRL framework',cap='Redrawn from Chen &amp; Bonner (2020, Figure 2, p. 379). IFU = inferences, interactive feedback and use, the "glue" between the stages.')
+FIGS['cC1']=_fj('calib',fk='cC1',title='📐 Calibration: confidence versus performance',cap='Our illustration of calibration (Chen &amp; Bonner, 2020, p. 380, citing Hacker et al., 2008).')
+FIGS['cN1']=_fj('nn',fk='cN1',title='📐 Monitoring and control (Nelson &amp; Narens)',cap='Our sketch after Chen &amp; Bonner (2020, p. 382).')
+FIGS['cD1']=_fj('dich',fk='cD1',title='📐 Formative versus summative: a false dichotomy',cap='Our sketch of the authors\' argument (p. 389).')

@@ -1,0 +1,298 @@
+[
+{
+"n": 1,
+"t": "What formative assessment is",
+"h2": "Formative assessment: evidence, feedback, change",
+"q": "Is every quiz or question a teacher asks \"formative assessment\"?",
+"why": "Reading 1 ended with McMillan's claim that motivation depends heavily on the nature of feedback. This reading, written by McMillan with Kathleen Cauley, zooms into the classroom: how can assessment during teaching raise both motivation and achievement?",
+"cards": [
+{
+"h": "Who wrote it, and what kind of text is this?",
+"lines": [
+"§ANS A short practitioner article for teachers by Cauley and McMillan (2010) in The Clearing House: it summarises research into advice and reports no new data.",
+"The article has no method section. It turns research, backed by reviews such as Black and Wiliam (1998), into five practical techniques. Most findings come as one sentence with a citation, without numbers or study details. So you can trust the general direction, but you should not present its claims as effect sizes from one experiment.",
+"§SO  this is the \"how to\" reading of the meeting: what teachers can actually do during a lesson."
+]
+},
+{
+"h": "What is formative assessment?",
+"lines": [
+"§ANS A process in which evidence of student learning is gathered and instruction is modified in response to feedback; teachers adjust their teaching and students adjust their learning tactics.",
+"The authors start by correcting a common view: formative assessment is too often seen as simply gathering information (p. 1). Following Popham (2008), they define **formative assessment** as gathering evidence and then changing something in response. Three components are key: **evidence** of students' knowledge and understanding, the **nature of the feedback** given to students, and **shifts in the way students learn**. The definition needs all three; with only some of them, it is at most low-level formative assessment (pp. 1–2). Our example: a teacher who collects exit tickets but never reads them has evidence, but no feedback and no change.",
+"§SO  the test of formative assessment is not \"did I check?\", but \"did something change because of what I saw?\""
+]
+},
+{
+"h": "How does it differ from summative assessment?",
+"lines": [
+"§ANS Summative assessment only records current achievement; formative assessment is used, mostly during instruction, to spot misunderstandings, give feedback and choose instructional correctives.",
+"Formative assessment can also follow a test, but effective teachers use it **during instruction**, mostly through informal observation and oral questions while content is taught or reviewed (p. 1). They spot specific misunderstandings, give feedback so students can correct errors, and choose **instructional correctives**: changes in teaching or learning, by teachers and students, aimed at fixing what went wrong. The result is a seamless chain: assessment, instruction, more assessment, more instruction.",
+"§SO  the same quiz can be summative or formative; what decides it is whether the results lead to feedback and correction."
+]
+},
+{
+"h": "Why do students learn more from it?",
+"lines": [
+"§ANS Because ongoing assessment leads to feedback, feedback to correctives, and correctives to more engagement and achievement, with student motivation at the centre of the cycle (Figure 1).",
+"The authors give four reasons (p. 2): **frequent**, ongoing assessment allows fine-tuning and keeps students focused on progress; **immediate** assessment makes feedback meaningful; **specific** rather than global assessment shows concretely how to improve; and formative assessment fits **constructivist** theories, in which learners actively build understanding. Stiggins adds that students use the information they have to decide whether learning is worth the effort, and his \"assessment FOR learning\" gives clear standards, strong and weak examples, and feedback for personal goals. The research cited shows a **positive relationship** with motivation and achievement (Black & Wiliam, 1998; Brookhart, 1997, 2007; McMillan, 2004); the article gives no effect sizes.",
+"§FIG cG1",
+"§SO  frequent, immediate and specific are the three words to remember, plus the constructivist fit."
+]
+}
+],
+"recap": [
+[
+"What kind of text?",
+"A practitioner article that summarises research into advice; no new data, no effect sizes."
+],
+[
+"The definition?",
+"Evidence gathered, instruction modified in response to feedback, by teachers and students (Popham, 2008)."
+],
+[
+"Three components?",
+"Evidence of understanding, the nature of feedback, shifts in how students learn."
+],
+[
+"Why it works?",
+"Frequent, immediate, specific, constructivist; motivation is at the centre of the cycle."
+]
+],
+"trap": [
+"Formative assessment means collecting information about students during the lesson.",
+"Collecting is only the first component. Without feedback and a change in teaching or learning, it is not formative assessment in the full sense."
+]
+},
+{
+"n": 2,
+"t": "Low-level or high-level",
+"h2": "Table 1: from low-level to high-level formative assessment",
+"q": "Can a teacher do formative assessment \"a little\" or \"a lot\"?",
+"why": "Step 1 defined formative assessment. But two teachers who both \"do\" it can do very different things. The authors treat it as a set of characteristics present to a greater or lesser degree.",
+"cards": [
+{
+"h": "What do low-level and high-level mean?",
+"lines": [
+"§ANS Low-level formative assessment is rudimentary, with some characteristics missing or only introduced; high-level formative assessment fully integrates them into teacher and student practice.",
+"Formative assessment is not on or off (pp. 1–2). Think of a dimmer: the more characteristics a teacher builds in, the brighter the light. A high level has the most positive effect, on one condition: the classroom climate must be **supportive and trusting**. Without trust, students may hide errors instead of showing them (our reading).",
+"§SO  when an exam asks about \"high-level formative assessment\", think of a whole profile, not one technique."
+]
+},
+{
+"h": "Which characteristics separate the two levels?",
+"lines": [
+"§ANS Evidence, structure, participants, feedback, timing, adjustments, task choice, interaction, self-evaluation, motivation and attributions: on each, high-level practice is varied, informal, shared with students and aimed at intrinsic motivation.",
+"Table 1 (p. 2) lists eleven characteristics. At a **low level**, evidence is mostly objective and standardised, assessment is formal and planned, done by the teacher, mostly after instruction, with prescriptive adjustments, teacher-chosen tasks, formal roles, little self-evaluation, extrinsic motivation (passing a test) and external attributions (teacher, luck). At a **high level**, evidence is varied (objective, constructed response, anecdotal), assessment is informal and \"at the moment\", students take part, it happens mostly during instruction, adjustments are flexible, tasks are chosen with students, interaction is trusting and honest, self-evaluation is integral, motivation is mostly intrinsic, and success is attributed to **internal, unstable** causes such as moderate effort.",
+"§FIG cT3",
+"§SO  the high-level column is a picture of a classroom where students are partners in assessment."
+]
+},
+{
+"h": "Which row surprises most students?",
+"lines": [
+"§ANS High-level formative assessment does not mean immediate feedback for everyone: low achievers need immediate, specific feedback, high achievers work best with delayed feedback.",
+"The feedback row says \"mostly immediate and specific for low achievers, delayed for high achievers\" (pp. 2–3). The table does not explain why. A plausible reason (ours) is that strong students can first try to find their own errors, while weaker students may practise mistakes if nobody corrects them quickly. Reading 3 will cite a study with a similar pattern.",
+"§SO  if an option says \"high-level means immediate feedback for all students\", it is wrong."
+]
+}
+],
+"recap": [
+[
+"Low versus high?",
+"Degree to which Table 1's characteristics are fully integrated."
+],
+[
+"Feedback row?",
+"Immediate and specific for low achievers, delayed for high achievers."
+],
+[
+"Attributions?",
+"Low: external (teacher, luck). High: internal, unstable (moderate effort)."
+],
+[
+"Condition?",
+"A supportive, trusting classroom climate."
+]
+],
+"trap": [
+"High-level formative assessment means giving every student immediate feedback.",
+"Table 1 says immediate, specific feedback for low achievers, but delayed feedback for high achievers."
+]
+},
+{
+"n": 3,
+"t": "Mastery or performance goals",
+"h2": "How feedback pushes students towards mastery or performance goals",
+"q": "Why would a grade or a comment change why a student studies?",
+"why": "Step 2 showed that high-level formative assessment aims at intrinsic motivation. This step explains the engine behind that: feedback tells students what \"doing well\" means here, and that shapes the goals they adopt. You met goal orientations in Theme 2.",
+"cards": [
+{
+"h": "What are the two goal orientations?",
+"lines": [
+"§ANS A performance (ego-involved) goal is a focus on comparing one's ability with others; a mastery goal is a focus on learning, understanding, improving and taking on challenges.",
+"In plain words: with a **performance goal** I want to look smart, or at least not look stupid, compared with classmates. With a **mastery goal** I want to get better at this (p. 3). Our example: after a test, one student asks \"what did the others get?\", another asks \"which question type do I still get wrong?\".",
+"§SO  performance = ego-involved = comparison; mastery = learning and improving. Exams often swap these labels."
+]
+},
+{
+"h": "What promotes each goal?",
+"lines": [
+"§ANS Public evaluation, explaining results by ability and rewarding those who beat others promote performance goals; evaluating progress, chances to improve, mistakes as part of learning, varied methods and private evaluation promote mastery goals.",
+"The authors cite Ames (1992), Patrick et al. (2001) and Meece et al. (2006) (p. 3). Students adopt mastery goals when evaluation is tied to **progress towards individual goals**, takes **active participation** into account, and gives **positive feedback on strategy use** (Ames, 1992; Kaplan & Maehr, 1999). These are exactly the features of good formative assessment.",
+"§FIG cG2",
+"§SO  formative assessment is, in effect, a mastery-goal machine: private, progress-based and forgiving of mistakes."
+]
+},
+{
+"h": "What does each goal lead to?",
+"lines": [
+"§ANS Mastery-oriented students use deeper strategies and persist on challenging tasks; performance-oriented students are more likely to procrastinate, use superficial strategies and, in some groups, cheat.",
+"Mastery-oriented students relate new learning to prior knowledge (Anderman, Austin & Johnson, 2002) and are more persistent (Meece et al., 2006), signs of intrinsic motivation. Performance-oriented students worry about how others judge their ability, which goes with extrinsic motivation (p. 3). The article reports these as associations without describing the study designs, so do not read them as proof that the goal causes the outcome.",
+"§SO  feedback shapes goals, and goals go with the quality of learning."
+]
+}
+],
+"recap": [
+[
+"Performance goal?",
+"Ego-involved: comparing ability with others."
+],
+[
+"Mastery goal?",
+"Learning, improving, mastering, challenge."
+],
+[
+"Promotes mastery?",
+"Progress towards individual goals, participation, feedback on strategy use, private evaluation."
+],
+[
+"Outcomes?",
+"Mastery: deep strategies, persistence. Performance: procrastination, shallow strategies, sometimes cheating (reported as associations)."
+]
+],
+"trap": [
+"Mastery goals mean wanting to be the best in the class.",
+"Wanting to be the best is a performance (ego) goal. Mastery means wanting to learn and improve, whatever others do."
+]
+},
+{
+"n": 4,
+"t": "Targets, feedback and effort",
+"h2": "Clear targets, progress feedback and effort attributions",
+"q": "Is praise always good, and is a grade useful feedback?",
+"why": "Step 3 explained why feedback matters for goals. Now the article gets practical. The authors name five practices; this step covers the first three, which belong together: a target, information about progress towards it, and the right explanation for success.",
+"cards": [
+{
+"h": "Practice 1: why do clear targets matter?",
+"lines": [
+"§ANS Students who know the target, see models of strong and weak work and get continuous feedback can understand what they learn, set goals and self-assess.",
+"Formative assessment works best when students know what is expected (Stiggins; p. 3). Students can rephrase standards in their own words or create their own definitions of quality (Bruce, 2001). Examples of weak and stellar work are especially powerful (Sadler, 1989; Chappuis, 2005). Clear targets let students set **task goals**, focused on learning and meeting standards rather than beating others, which support mastery goals.",
+"§SO  feedback only makes sense if the student knows what it is feedback about."
+]
+},
+{
+"h": "Practice 2: what makes feedback effective?",
+"lines": [
+"§ANS Feedback that focuses on developing skills and mastery, treats mistakes as chances to learn and stresses progress towards targets; normative feedback that compares students should be avoided.",
+"The authors describe **quick-and-quiet feedback** (pp. 3–4): short, individual, spontaneous comments on one aspect of the work while the teacher walks around during seatwork, for example asking a student to explain how he solves a subtraction problem, or giving a clue about the borrowing step he misses, paired with a new explanation. The warnings: **normative feedback** motivates for extrinsic reasons, promotes performance goals and can lower expectations; a final grade alone does not show how effort improved skills; and ability judgments with comparisons can be debilitating (Elliott & Dweck, 1988).",
+"§SO  good feedback compares the student with the target and with her own past work, not with classmates."
+]
+},
+{
+"h": "What did Butler find?",
+"lines": [
+"§ANS Task-specific comments raised interest and commitment more than grades or praise (Butler & Nisan, 1986); grades and praise increased an ego-involved orientation in high and low achievers alike (Butler, 1987).",
+"In plain words: the same essay marked three ways produces different students. A grade or \"well done!\" turns attention to \"how good am I compared with others?\"; a specific comment keeps attention on the task. Private feedback was linked to more engagement and less comparison (with Brookhart, 2008). The article gives no numbers or sample details. Our addition: Butler's studies varied the type of feedback experimentally, but the article itself does not describe the design.",
+"§FIG cG3",
+"§SO  a grade alone, or praise alone, is weak feedback for motivation."
+]
+},
+{
+"h": "Practice 3: how should success be explained?",
+"lines": [
+"§ANS Attribute success to moderate effort, which students control, and respond to failure with changes in instruction or tasks; pity, praise for easy tasks and unsolicited help can signal low ability (Graham, 1990).",
+"**Attributions** are the reasons students give for success or failure (p. 4). Effort is effective because it is under the student's control and implies she is capable of learning. Graham (1990) describes how teachers can unintentionally signal low ability by **expressing pity** after a failure, **praising success on an easy task**, and offering **unsolicited help**; overused, these lead to detrimental low-ability attributions. Without effort attributions and supportive changes in instruction, formative assessment can leave students feeling hopeless. Why \"moderate\"? The article does not explain; our reading is that if success always needs huge effort, students may conclude they lack ability.",
+"§SO  kindness can backfire: the message the student hears may be \"she thinks I can't do it\"."
+]
+}
+],
+"recap": [
+[
+"Practice 1?",
+"Clear targets with strong and weak examples; task goals."
+],
+[
+"Practice 2?",
+"Progress feedback, quick-and-quiet; avoid normative feedback."
+],
+[
+"Butler?",
+"Task-specific comments beat grades and praise for interest; grades and praise raise ego orientation."
+],
+[
+"Practice 3 and Graham?",
+"Attribute success to effort; pity, easy praise and unsolicited help signal low ability."
+]
+],
+"trap": [
+"Praising a student for a correct answer on an easy task builds her confidence.",
+"Graham (1990): praise for success on an easy task can signal that the teacher thinks she has low ability."
+]
+},
+{
+"n": 5,
+"t": "Self-assessment and goals",
+"h2": "Self-assessment and attainable goals: the chain to motivation",
+"q": "How do students take over the job of judging their own work?",
+"why": "Step 4 gave students a target, feedback and the right explanation for success. The last two practices hand more control to students: they judge their own work and set their own next goal. Then the authors draw their conclusion.",
+"cards": [
+{
+"h": "Practice 4: what is self-assessment?",
+"lines": [
+"§ANS Much more than checking answers: students monitor and evaluate the nature of their thinking to identify strategies that improve understanding (McMillan & Hearn, 2008).",
+"Self-assessment has three steps (pp. 4–5): students **judge their own work** (self-monitor), **identify gaps** between current and desired performance (self-evaluation), and **identify and carry out** further learning activities. Teachers can prompt it: how well do you think you are learning this now, how does your work compare with the rubric, which strategy worked best (McTighe & O'Connor, 2005)? Students benefit most when they can correct their work before handing it in (Bruce, 2001). Self-assessment supports mastery goals through **autonomy**: students are in control, for example deciding whether to reread a story now or as homework, and why.",
+"§SO  self-assessment is being your own coach: looking at how you think, not only whether the answer is right."
+]
+},
+{
+"h": "Practice 5: why attainable goals?",
+"lines": [
+"§ANS Feedback should help students set attainable goals tied to specific performance standards, because seeing progress towards such goals strengthens self-efficacy.",
+"**Self-efficacy** is the belief in one's ability to perform the task at hand; it is high when students are confident that appropriate effort will lead to success (p. 5). **Schunk and Swartz (1993)**: goals that refer to specific performance standards are most effective, because self-efficacy grows as students observe progress towards the goal. Teacher feedback on the value of the strategy and on progress improves self-efficacy. **Schunk (1991)**: self-efficacy can rise when rewards depend on performance rather than mere task engagement. Our example: \"write a paragraph with a clear topic sentence and three supporting details\" lets you see yourself improving; \"do your best\" does not.",
+"§SO  seeing progress is what builds the belief \"I can\"."
+]
+},
+{
+"h": "What do the authors conclude?",
+"lines": [
+"§ANS Formative assessment, especially feedback and instructional correctives, can be a powerful way to support motivation and achievement.",
+"Teachers gain information to modify instruction and help students self-assess. When students focus on improvement and progress, they are more likely to adopt mastery goals and develop high self-efficacy; when teachers and students attribute success to effort, future success is supported (p. 5). Read the five practices as one chain: a **target**, **feedback** on progress towards it, the right **explanation** for success, the skill to **judge oneself**, and a next **goal**. This is a conclusion from a research summary, not from a new study.",
+"§FIG cG4",
+"§SO  the chain is the exam answer: targets → progress feedback → effort attributions → self-assessment → attainable goals → mastery goals and self-efficacy."
+]
+}
+],
+"recap": [
+[
+"Self-assessment?",
+"Monitoring and evaluating one's thinking, in three steps; supports autonomy."
+],
+[
+"Attainable goals?",
+"Tied to specific standards; progress builds self-efficacy (Schunk & Swartz, 1993)."
+],
+[
+"Self-efficacy?",
+"Belief in one's ability to perform the task at hand."
+],
+[
+"Conclusion?",
+"Formative assessment, especially feedback and correctives, can powerfully support motivation and achievement."
+]
+],
+"trap": [
+"Self-assessment means students check their answers with the answer key.",
+"Self-assessment is monitoring and evaluating one's thinking: judge the work, find the gap, and act to improve."
+]
+}
+]

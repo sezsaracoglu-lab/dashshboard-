@@ -60,7 +60,7 @@ V2CSS='''.pager .pl.q{flex-wrap:nowrap;align-items:flex-start}.pager .pl.q span{
 '''
 head=head.replace('</style>',V2CSS+'</style>',1)
 nb="""/* ---------- My notebook (assets/notebook.js, private, in this browser only) ---------- */
-const NBSHORT={start:'Start here','r-mc':'Reading 1 · The role of assessment','r-cm':'Reading 2 · Formative assessment and motivation','r-cb':'Reading 3 · Assessment and self-regulation',apply:'Compare and apply'};
+const NBSHORT={start:'Start here',vd:'Videos','r-mc':'Reading 1 · The role of assessment','r-cm':'Reading 2 · Formative assessment and motivation','r-cb':'Reading 3 · Assessment and self-regulation',apply:'Compare and apply'};
 window.SezNotebookHere=function(){const pn=document.querySelector('.panel.on');if(!pn)return null;const id=pn.id.slice(2),steps=$$('.step',pn),on=pn.querySelector('.step.on');
  let label='Theme 7 · '+(NBSHORT[id]||id),hash=id;if(on){label+=' · '+on.dataset.t;hash=id+'-'+(steps.indexOf(on)+1)}else if(id==='start'){const t=$('#stTitle');if(t&&t.textContent)label+=' · '+t.textContent}
  return {label,hash,course:'Educational Psychology'}};

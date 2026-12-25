@@ -6,11 +6,14 @@ SIDE='''<body>
 <button class="nb" data-nb="1" type="button">📒 <span>My notebook<small>Words and simple explanations · private</small></span></button>
 <div class="nsep">The three readings</div>
 <button class="nb" data-p="r-mc">📘 <span>1 · The role of assessment<small>McMillan (2017) · chapter 1, pp. 1–14</small></span></button>
-<button class="nb" data-p="r-cm">📗 <span>2 · Formative assessment and motivation<small>Cauley &amp; McMillan (2010) · coming next</small></span></button>
-<button class="nb" data-p="r-cb">📙 <span>3 · Assessment and self-regulation<small>Chen &amp; Bonner (2020) · coming next</small></span></button>
+<button class="nb" data-p="r-cm">📗 <span>2 · Formative assessment and motivation<small>Cauley &amp; McMillan (2010) · article</small></span></button>
+<button class="nb" data-p="r-cb">📙 <span>3 · Assessment and self-regulation<small>Chen &amp; Bonner (2020) · article</small></span></button>
+<button class="nb" data-p="vd">🎬 <span>Videos<small>One video per reading · 8 to 10 min</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="Theme7_Classroom_Assessment_Lecture_Notes_for_the_Exam.docx" download>📄 <span>Exam notes, whole theme (Word)<small>Professor's lecture notes · all three readings</small></span></a>
 <a class="nb" href="Theme7_Reading1_Role_of_Assessment_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme7_Reading2_Formative_Assessment_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme7_Reading3_CASRL_Framework_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
 <div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>
