@@ -3,6 +3,16 @@ exec(open('r1_cards.py',encoding='utf-8').read())
 for _f in ['r2_cards.py','r2_end.py','r3_cards.py','r3_end.py']:
     if os.path.exists(_f): exec(open(_f,encoding='utf-8').read())
 exec(open('r1_end.py',encoding='utf-8').read())
+
+def VIS(img,title,note,portrait=False):
+    mw='520px' if portrait else '100%'
+    return ('<div class="vsum" style="background:#fff;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;margin:14px 0">'
+     '<div class="eyebrow">🖼️ The whole article on one page</div><h3 style="margin:.2em 0 .5em">'+title+'</h3>'
+     '<a href="visuals/'+img+'" target="_blank" rel="noopener" title="Open full screen"><img src="visuals/'+img+'" alt="One-page visual summary: '+title+'" loading="lazy" style="display:block;width:100%;max-width:'+mw+';margin:0 auto;border-radius:12px;border:1px solid var(--line)"></a>'
+     '<p class="mini" style="margin:.6em 0 0">'+note+' · <a href="visuals/'+img+'" target="_blank" rel="noopener">Open full screen</a> · <a href="visuals/'+img+'" download>Download to print</a></p></div>')
+VERDICT+=VIS('t5_r1_inference_making.jpg','Stimulating inference-making in beginning readers (van Zeijts et al., 2024)','Made in Gemini; key numbers checked against the article (Table 4: free recall 0.30 vs 0.36 reading, 0.29 vs 0.38 listening). In Experiment 3 the questioning and no-questioning children were different groups')
+if 'VERDICT2' in dir(): VERDICT2+=VIS('t5_r2_ilc_framework.jpg','The iLC framework: inference skills through visual narratives (Kendeou et al., 2020)','Made in Gemini; checked against the article (24 modules, 12 fiction and 12 non-fiction; elaborators and paraphrasers)',True)
+if 'VERDICT3' in dir(): VERDICT3+=VIS('t5_r3_audio_support_dyslexia.jpg','Audio-support and dyslexia in reading comprehension (Knoop-van Campen et al., 2022)','Made in Gemini; checked against the article (35 students analysed: 18 with dyslexia, 17 controls; mean age 13.20)')
 exec(open('figs.py',encoding='utf-8').read())
 PLACE([(STEPS,3,4,'zF1'),(STEPS,4,3,'zT1'),(STEPS,4,None,'zT1'),(STEPS,5,3,'zT2'),(STEPS,5,None,'zT2'),
        (STEPS,6,2,'zF2'),(STEPS,6,3,'zT3'),(STEPS,6,4,'zT4'),(STEPS,6,None,'zT4'),
