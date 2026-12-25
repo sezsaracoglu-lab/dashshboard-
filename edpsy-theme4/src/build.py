@@ -60,7 +60,7 @@ V2CSS='''.pager .pl.q{flex-wrap:nowrap;align-items:flex-start}.pager .pl.q span{
 '''
 head=head.replace('</style>',V2CSS+'</style>',1)
 nb="""/* ---------- My notebook (assets/notebook.js, private, in this browser only) ---------- */
-const NBSHORT={start:'Start here','r-mm':'Reading 1 · Media multitasking and academic performance','r-cpu':'Reading 2 · Cell phone use and self-regulation','r-sc':'Reading 3 · Self-control and smartphone use',apply:'Compare and apply'};
+const NBSHORT={start:'Start here',vs:'Visual summaries','r-mm':'Reading 1 · Media multitasking and academic performance','r-cpu':'Reading 2 · Cell phone use and self-regulation','r-sc':'Reading 3 · Self-control and smartphone use',apply:'Compare and apply'};
 window.SezNotebookHere=function(){const pn=document.querySelector('.panel.on');if(!pn)return null;const id=pn.id.slice(2),steps=$$('.step',pn),on=pn.querySelector('.step.on');
  let label='Theme 4 · '+(NBSHORT[id]||id),hash=id;if(on){label+=' · '+on.dataset.t;hash=id+'-'+(steps.indexOf(on)+1)}else if(id==='start'){const t=$('#stTitle');if(t&&t.textContent)label+=' · '+t.textContent}
  return {label,hash,course:'Educational Psychology'}};
@@ -71,7 +71,7 @@ if os.path.exists('layout_b.js'):
     _k=script2.rindex('</script>');script2=script2[:_k]+open('layout_b.js',encoding='utf-8').read()+'\n'+script2[_k:]
 
 body=open('body.html',encoding='utf-8').read()
-extra=''.join(open(f,encoding='utf-8').read() for f in ['body2.html','body3.html','body4.html','body5.html'] if os.path.exists(f))
+extra=''.join(open(f,encoding='utf-8').read() for f in ['body2.html','body3.html','body4.html','body5.html','body6.html'] if os.path.exists(f))
 assert '<div id="readingPanels"></div>' in body
 body=body.replace('<div id="readingPanels"></div>',extra+'\n<div id="readingPanels"></div>')
 head=head.replace('<title>World of Work · Theme 1</title>','<title>Theme 4 · Digital learning</title>')
