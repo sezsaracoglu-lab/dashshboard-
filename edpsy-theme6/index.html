@@ -1047,7 +1047,7 @@ const R=[
  {k:'g',ic:'📚',c:['Once a week, a class hears and discusses stories about','friendships between disabled and non-disabled children.'],q:'Which form of contact is this?',o:[['Extended contact'],['Imagined contact'],['Direct contact']],say:`<b>Extended contact</b>, the indirect cross-friendship hypothesis: knowing that in-group members have out-group friends can reduce prejudice.`}];
 const C4=[{k:'eq',x:14,ic:'⚖️',nm:['Equal','status'],q:['Equal','status']},{k:'cg',x:168,ic:'🎯',nm:['Common','goals'],q:['Common','goals']},{k:'nc',x:322,ic:'🤝',nm:['No competition','between groups'],q:['No competition','between groups']},{k:'au',x:476,ic:'🏫',nm:['Authority\'s','sanction'],q:['Authority\'s','sanction']}];
 SEQ('cntScene','cntOut',{title:'Contact works, under four conditions',hook:'Hook: contact is not the medicine; the conditions are',unit:'Plan',
- draw(S){const op=openSet(S,R);let s=TB(320,62,'Allport\'s (1954) four conditions','#34466b',11.5);
+ draw(S){const op=openSet(S,R);let s=TB(320,62,(S.r&&S.r.pick&&!S.ans&&!S.end)?'👆 Each plan breaks ONE of Allport\'s (1954) four conditions: tap it':'Allport\'s (1954) four conditions',(S.r&&S.r.pick&&!S.ans&&!S.end)?'#a8854a':'#34466b',11.5);
   C4.forEach(t=>{s+=TILE(S,op.has(t.k),Object.assign({y:70,w:150,h:76,f:'#e2f1e6',c:'#2f8a57'},t),{ty:56,icy:26,fs:11,lh:13})});
   s+=TB(320,170,'Three forms of contact','#34466b',11.5);
   [['🧑‍🤝‍🧑 Direct','meet and work together','x',true],['📚 Extended','stories of friendships','g',DONE(S,'g')],['💭 Imagined','picture playing together','f',DONE(S,'f')]].forEach((c,i)=>{const x=14+i*208,on=c[3];s+=BX(x,178,196,68,on?'#f6eedd':'#fff',on?'#a8854a':'#c9cfd9',1.5,12)+TB(x+98,204,c[0],on?'#a8854a':'#9aa3ad',12.5)+TX(x+98,224,on?c[1]:'?',`${mid} class="t-s"`)});
