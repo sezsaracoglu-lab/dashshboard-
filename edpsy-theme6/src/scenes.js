@@ -155,7 +155,7 @@ SEQ('tpbScene','tpbOut',{title:'Theory of planned behaviour (Ajzen, 1991)',hook:
   const ar=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#34466b" stroke-width="2" ${d?'stroke-dasharray="5 4"':''}/><circle cx="${x2}" cy="${y2}" r="3.5" fill="#34466b"/>`;
   s+=ar(190,81,256,134)+ar(190,141,256,141)+ar(190,201,256,148)+ar(410,141,460,141)+`<path d="M190 214 C 330 250, 430 220, 520 166" fill="none" stroke="#34466b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="520" cy="166" r="3.5" fill="#34466b"/>`;
   if(DONE(S,'f'))s+=TB(520,250,'🚧 actual control (dotted line)','#c0392b',10.8);
-  BXS.forEach(b=>{const on=op.has(b[0])||S.end,w=b[0]==='int'||b[0]==='beh'?152:170;s+=ZB(S,b[0],b[1],b[2],w,46,on,b[5],b[6])+(on?TB(b[1]+w/2,b[2]+20,b[3],b[5],12)+TX(b[1]+w/2,b[2]+36,b[4],`${mid} class="t-s"`):TB(b[1]+w/2,b[2]+28,'?','#34466b',13))+'</g>'});
+  BXS.forEach(b=>{const on=op.has(b[0])||S.end,w=b[0]==='int'||b[0]==='beh'?152:170;s+=ZB(S,b[0],b[1],b[2],w,46,on,b[5],b[6])+(on?TB(b[1]+w/2,b[2]+20,b[3],b[5],12)+TX(b[1]+w/2,b[2]+36,b[4],`${mid} class="t-s"`):TB(b[1]+w/2,b[2]+28,b[3],'#34466b',12))+'</g>'});
   return s},
  rounds:R,end:['Attitude + subjective norm + perceived control → intention','→ behaviour; actual control can block it.'],
  endOut:`<b>🏁 The model:</b> a kind attitude is only one of three inputs to intention, and a classroom barrier can stop even a strong intention. So work on attitudes, norms, confidence and the environment.`,extras:[]});

@@ -1172,7 +1172,7 @@ SEQ('scScene','scOut',{title:'What does the learner build, and where can she gro
   TH.forEach((t,j)=>{const y=86+j*54,on=(t[0]==='abil'?(g.abil||g.mind):g[t[0]])||S.end;s+=BX(24,y,276,46,on?'#efeaf7':'#f7f5f0',on?'#6d5a9e':'#d8d3c6',on?2:1.2,10,on?'':'stroke-dasharray="5 4"')+`<text x="46" y="${y+30}" ${mid} font-size="20">${t[1]}</text><text x="70" y="${y+19}" font-weight="700" font-size="11.5" fill="${on?'#6d5a9e':'#6b7280'}">${t[2]}</text>`+(on?TL(70,y+34,[t[3].join(' ')],'class="t-s" font-size="10.5"',13):'')});
   s+=`<text x="472" y="72" ${mid} class="t-b" font-size="12">🎯 LEA'S ZONES</text>`;const pick=S.r&&S.r.pick&&!S.ans&&!S.end;
   RG.forEach(r=>{const on=op.has(r[0])||S.end;s+=`<g ${S.z(r[0])}><circle cx="472" cy="170" r="${r[1]}" fill="${on?r[2]:'#fff'}" stroke="${on?r[3]:(pick?'#34466b':'#c9cfd9')}" stroke-width="${on?2.2:1.5}" ${(!on&&pick)?'stroke-dasharray="6 4"':''}/></g>`});
-  RG.forEach(r=>{const on=op.has(r[0])||S.end,y=r[0]==='al'?174:(r[0]==='zp'?132:101);if(on)s+=`<text x="472" y="${y}" ${mid} font-weight="700" font-size="10.8" fill="${r[5]}" pointer-events="none">${r[4]}</text>`});
+  RG.forEach(r=>{const on=op.has(r[0])||S.end,y=r[0]==='al'?174:(r[0]==='zp'?132:101);s+=`<text x="472" y="${y}" ${mid} font-weight="700" font-size="10.8" fill="${on?r[5]:'#34466b'}" pointer-events="none">${r[4]}</text>`});
   if(g.fade||S.end)s+=`<path d="M530 150 Q560 120 548 96" fill="none" stroke="#a8854a" stroke-width="2"/><text x="590" y="250" ${mid} font-size="10.5" fill="#a8854a">zone shifts ➚</text>`;
   return s},
  rounds:R,end:['Learners build theories about strategies, ability and themselves; and they','grow in the zone where help makes the difference, until they no longer need it.'],
