@@ -4,6 +4,18 @@ for _f in ['r2_cards.py','r2_end.py','r3_cards.py','r3_end.py']:
     if os.path.exists(_f): exec(open(_f,encoding='utf-8').read())
 exec(open('r1_end.py',encoding='utf-8').read())
 exec(open('figs.py',encoding='utf-8').read())
+
+def VIS(img,title,note):
+    return ('<div class="vsum" style="background:#fff;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;margin:14px 0">'
+     '<div class="eyebrow">🖼️ The whole reading on one page</div><h3 style="margin:.2em 0 .5em">'+title+'</h3>'
+     '<a href="visuals/'+img+'" target="_blank" rel="noopener" title="Open full screen"><img src="visuals/'+img+'" alt="One-page visual summary: '+title+'" loading="lazy" style="display:block;width:100%;border-radius:12px;border:1px solid var(--line)"></a>'
+     '<p class="mini" style="margin:.6em 0 0">'+note+' · <a href="visuals/'+img+'" target="_blank" rel="noopener">Open full screen</a> · <a href="visuals/'+img+'" download>Download to print</a></p></div>')
+VIS6={1:VIS('t6_r1_inclusion_sen.jpg','Inclusion for children with SEN (Lambert &amp; Frederickson, 2023)','Made in Gemini; checked against the chapter (Table 4.1 meta-analyses; Kalambouka et al.: 23% positive, 53% neutral, 10% mixed, 15% negative; labels matter less than behaviour). Careful with the red "Impact on classmates" stamp: what is not supported is the fear that inclusion harms classmates; the reviews found neutral to positive effects, and these are not proof of cause'),
+ 2:VIS('t6_r2_contact_theory.jpg','The value of contact (McKay, 2018)','Made in Gemini; checked against the article (Pettigrew &amp; Tropp, 2006: effects highest when all four conditions are met, but positive outcomes possible with none, one or two). The bar chart has no numbers: its bar lengths are illustrative only'),
+ 3:VIS('t6_r3_contact_review.jpg','Contact and information in inclusive education (Rademaker et al., 2020)','Made in Gemini; checked against the review (55 studies; solely contact mainly non-significant; solely information 43% positive, 53% non-significant; contact plus information mainly positive; mediation by attitudes could not be studied)')}
+VERDICT+=VIS6[1]
+if 'VERDICT2' in dir(): VERDICT2+=VIS6[2]
+if 'VERDICT3' in dir(): VERDICT3+=VIS6[3]
 PLACE([(STEPS,0,4,'cF1'),(STEPS,0,None,'cF1'),(STEPS,1,3,'cF2'),(STEPS,1,None,'cF2'),
        (STEPS,3,2,'cT1'),(STEPS,3,3,'cF3'),(STEPS,3,None,'cT1'),
        (STEPS,4,5,'cT2'),(STEPS,4,None,'cT2'),(STEPS,5,1,'cF4'),(STEPS,5,None,'cF4'),

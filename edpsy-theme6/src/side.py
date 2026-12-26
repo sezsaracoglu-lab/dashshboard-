@@ -11,6 +11,7 @@ SIDE='''<body>
 <div class="nsep">Put it together</div>
 <button class="nb" data-p="apply">🧩 <span>Compare and apply<small>Six questions side by side · case clinic</small></span></button>
 <button class="nb" data-p="vd">🎬 <span>Videos<small>One video per reading</small></span></button>
+<button class="nb" data-p="vs">🖼️ <span>Visual summaries<small>Each reading on one page · to review and print</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="Theme6_Reading1_Inclusion_SEN_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
 <a class="nb" href="Theme6_Reading2_Value_of_Contact_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
