@@ -16,6 +16,7 @@ VIS6={1:VIS('t6_r1_inclusion_sen.jpg','Inclusion for children with SEN (Lambert 
 VERDICT+=VIS6[1]
 if 'VERDICT2' in dir(): VERDICT2+=VIS6[2]
 if 'VERDICT3' in dir(): VERDICT3+=VIS6[3]
+if 'VERDICT3' in dir(): VERDICT3+=VIS('t6_r3_contact_review_2.jpg','Contact and information: key exam concepts (Rademaker et al., 2020), second version','Made in Gemini; checked against the review (Table 4). Careful with the small grey numbers in brackets: contact only was 6% positive, 89% non-significant and 6% not reported; information only 43% positive, 53% non-significant; contact plus information 89% positive and 11% not reported (not "non-significant")')
 PLACE([(STEPS,0,4,'cF1'),(STEPS,0,None,'cF1'),(STEPS,1,3,'cF2'),(STEPS,1,None,'cF2'),
        (STEPS,3,2,'cT1'),(STEPS,3,3,'cF3'),(STEPS,3,None,'cT1'),
        (STEPS,4,5,'cT2'),(STEPS,4,None,'cT2'),(STEPS,5,1,'cF4'),(STEPS,5,None,'cF4'),
