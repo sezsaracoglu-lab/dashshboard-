@@ -39,7 +39,7 @@ SEQ('fxScene','fxOut',{title:'Which force is pushing on this teacher\'s assessme
   const P=[[320,74],[512,112],[512,196],[320,226],[128,196],[128,112]];
   F.forEach((f,i)=>{const [cx,cy]=P[i];s+=`<line x1="320" y1="150" x2="${cx}" y2="${cy}" stroke="#e8dcc4" stroke-width="2"/>`});
   s+=`<circle cx="320" cy="150" r="44" fill="#34466b"/>`+TB(320,146,'CLASSROOM','#fff',10.5)+TB(320,161,'ASSESSMENT','#fff',10.5);
-  F.forEach((f,i)=>{const [cx,cy]=P[i],on=op.has(f.k);s+=TILE(S,on,{k:f.k,x:cx-72,y:cy-27,w:144,h:54,f:'#f6eedd',c:'#a8854a',ic:f.ic,nm:f.nm,q:['?']},{ty:36,icy:20,ics:16,fs:10.8,lh:12,qs:12})});
+  F.forEach((f,i)=>{const [cx,cy]=P[i],on=op.has(f.k);s+=TILE(S,on,{k:f.k,x:cx-72,y:cy-27,w:144,h:54,f:'#f6eedd',c:'#a8854a',ic:f.ic,nm:f.nm,q:f.nm},{ty:36,icy:20,ics:16,fs:10.8,lh:12,qs:12})});
   return s},
  rounds:R,end:['Six factors shape classroom assessment;','alignment means assessment fits all of them.'],
  endOut:`<b>🏁 Figure 1.1 complete:</b> 21st-century skills, technology, learning and motivation principles, standards, high-stakes testing and data literacy. Ask of any assessment: is it aligned with them?`,extras:[],top:262});
@@ -97,7 +97,7 @@ const R=[
  {k:'f',ic:'🔢',c:['Research cited in the chapter estimates how many interactions a','teacher has with students each day (p. 13).'],q:'About how many?',o:[['1,000 to 1,500'],['200 to 300'],['3,000 to 5,000']],say:`1,000 to 1,500 interactions a day (Billups &amp; Rauth, 1987; Jackson, 1990), often with incomplete or inaccurate information.`}];
 SEQ('dyScene','dyOut',{title:'Why is this classroom decision hard?',hook:'Hook: Doyle\'s five features of classrooms',unit:'Moment',cue:'Tap the feature that makes this moment hard',
  draw(S){const op=openSet(S,R);let s='';
-  D.forEach((d,i)=>{const on=op.has(d.k);s+=TILE(S,on,{k:d.k,x:14+i*124,y:60,w:116,h:96,f:'#e3ecf7',c:'#34466b',ic:d.ic,nm:d.nm,q:['?']},{ty:60,icy:30,ics:22,fs:11,lh:13})});
+  D.forEach((d,i)=>{const on=op.has(d.k);s+=TILE(S,on,{k:d.k,x:14+i*124,y:60,w:116,h:96,f:'#e3ecf7',c:'#34466b',ic:d.ic,nm:d.nm,q:d.nm},{ty:60,icy:30,ics:22,fs:11,lh:13})});
   s+=BX(14,170,612,76,'#f6eedd','#c9a96e',1.3,12)+TB(320,194,'👩‍🏫 Michelle Barrow, 21 first graders (pp. 11–13)','#a8854a',12)+TB(320,216,DONE(S,'f')?'≈ 1,000 to 1,500 interactions a day':'How many interactions a day? ?',DONE(S,'f')?'#2f3542':'#9aa3ad',12)+TX(320,236,'every action is a decision; every decision needs evidence',`${mid} class="t-s"`);
   return s},
  rounds:R,end:['Five features make decisions hard, so teachers need','accurate assessment all day long.'],
