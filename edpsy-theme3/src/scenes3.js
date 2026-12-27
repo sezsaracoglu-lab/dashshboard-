@@ -69,23 +69,15 @@ SEQ('cycScene','cycOut',{title:'Figure 2.1: the cycle of self-regulated learning
 })();
 
 /* ---------- step 5 · development ---------- */
-(function(){
-const LV=[{k:'obs',ic:'👀',nm:'1 · Observation',sub:'watch a model',c:'#a8854a',f:'#f6eedd'},{k:'emu',ic:'✍️',nm:'2 · Emulation',sub:'practise with feedback',c:'#a8854a',f:'#f6eedd'},{k:'sc',ic:'🔒',nm:'3 · Self-control',sub:'alone, the model\'s way',c:'#6d5a9e',f:'#efeaf7'},{k:'sr',ic:'🧭',nm:'4 · Self-regulation',sub:'adapt to conditions',c:'#6d5a9e',f:'#efeaf7'}];
-const R=[
- {k:'d3',ic:'🏠',c:['At home, alone, Lucas writes an essay following exactly the plan','his teacher used.'],pick:'sc',say:`<b>🔒 Self-control.</b> He is internalizing what he observed and starts to build his own efficacy, but still uses the model's representational patterns.`},
- {k:'d1',ic:'👩‍🏫',c:['Lucas watches his teacher write an essay aloud, planning, drafting','and checking, and hears her say she is confident it will work.'],pick:'obs',say:`<b>👀 Observation.</b> Models show how to perform and how to run forethought, performance and reflection, and pass on self-efficacy vicariously: the teacher shows her efficacy as well as the behaviour.`},
- {k:'d4',ic:'📜',c:['For a history essay with a strict word limit, he changes the plan,','shortens the drafting and checks his own work.'],pick:'sr',say:`<b>🧭 Self-regulation.</b> He systematically adapts his performance to new personal and environmental conditions, motivated by his own efficacy beliefs, and evaluates himself.`},
- {k:'d2',ic:'💬',c:['Lucas writes his own essay following the teacher\'s steps while she','gives feedback and encouragement.'],pick:'emu',say:`<b>✍️ Emulation.</b> Students practise the observed behaviour; teachers strengthen self-efficacy with feedback and encouragement.`},
- {k:'w1',ic:'↔️',c:['Look at where the influence comes from on each level.'],q:'Why is it called social-self progression?',o:[['Influence is social in levels','1–2, internal in levels 3–4'],['Social skills come','before study skills'],['Peers teach levels 1–2,','parents levels 3–4']],set:{ss:1},say:`<b>Social, then self</b> (Schunk, 1999): in the first two levels the source of influence is external, in the last two it is internalized.`},
- {k:'w2',ic:'💪',c:['Self-efficacy appears in every description above.'],q:'Where does self-efficacy develop in this model?',o:[['At every','level'],['Only at the','top level'],['Only during','observation']],say:`<b>At every level</b>: the model stresses personal agency and motivation through the development of self-efficacy in all phases.`},
- {k:'w3',ic:'🛤️',c:['A classmate learned to plan essays without ever watching a model.'],q:'Does that contradict Schunk and Zimmerman (1997)?',o:[['No: they did not claim','it is the only route'],['Yes: every learner','must pass all four'],['Yes: the model','skips no level']],say:`<b>No.</b> They did not contend that this progression is the only means of developing self-regulatory competence; it is a social cognitive account of it.`}];
-SEQ('devScene','devOut',{title:'Lucas learns to write an essay: four levels',hook:'Hook: watch · copy · alone · adapt',unit:'Moment',cue:'Tap the level this moment belongs to',
- draw(S){let s='';LV.forEach((m,i)=>{const x=12+i*156,y=182-i*40,on=placed(S,R,m.k).length>0||S.end;s+=ZONE(S,m.k,x,y,150,254-y,on,m.f,m.c,12)+`<text x="${x+75}" y="${y+26}" ${mid} font-size="20">${m.ic}</text><text x="${x+75}" y="${y+46}" ${mid} font-weight="700" font-size="11.5" fill="${on?m.c:'#34466b'}">${m.nm}</text>`+(on?`<text x="${x+75}" y="${y+60}" ${mid} font-size="10.5" fill="#6b7280">${m.sub}</text>`:'')+'</g>'});
-  const ss=S.got.w1||S.end;s+=`<text x="16" y="72" font-weight="700" font-size="11" fill="#a8854a">${ss?'Levels 1–2: influence from OUTSIDE (social)':'Where does the influence come from?'}</text>`+(ss?`<text x="16" y="88" font-weight="700" font-size="11" fill="#6d5a9e">Levels 3–4: influence from WITHIN (self)</text>`:'')+`<text x="16" y="108" font-size="10.5" fill="#6b7280">${S.got.w2||S.end?'💪 self-efficacy grows at every level':''}</text>`;return s},
- rounds:R,end:['Self-regulation starts outside the learner, in a model and a coach,','and moves inside: watch, copy, do it alone, then adapt it.'],
- endOut:`<b>🏁 Social-self progression</b> (Schunk &amp; Zimmerman, 1997; Schunk, 1999). Most self-regulation skills must be learned; as learners go through the cycle, their skills and self-efficacy develop further.`,
- extras:[]});
-})();
+ORD('devScene',{title:'Lucas learns to write an essay: four levels',hook:'Hook: social first, then self',
+ R:[{q:'Order Lucas\'s path (Schunk &amp; Zimmerman\'s social-self progression)',concept:'Four levels.',items:[
+   ['👀 Observation','watches his teacher write aloud','First he observes a model.'],
+   ['✍️ Emulation','writes with her steps, gets feedback','Then he practises the observed pattern with feedback.'],
+   ['🔒 Self-control','alone, following her plan exactly','Then alone, still using the model\'s patterns.'],
+   ['🧭 Self-regulation','adapts the plan to a strict word limit','Finally he adapts to new conditions.']],
+  say:['In levels 1–2 influence is social, in levels 3–4 internalized; self-efficacy develops at every','level. This is one route to self-regulation, not the only one.']}],
+ end:['Observation → emulation → self-control → self-regulation.','Self-efficacy grows at every level.']});
+
 
 /* ---------- step 6 · six components ---------- */
 (function(){
@@ -112,21 +104,25 @@ SEQ('compScene','compOut',{title:'Six components, one web',hook:'Hook: think · 
 })();
 
 /* ---------- step 7 · the clinic ---------- */
-(function(){
-const R=[
- {k:'t1',who:'Aisha',ic:'😟',c:['Aisha is sure she will never be good at maths and gives up at the','first hard problem.'],q:'Which move does the chapter recommend?',o:[['Structure step-by-step','mastery experiences'],['Tell her the next','test will be easy'],['Give her more','homework to do alone']],tool:['🏆','mastery experiences'],say:`<b>Build self-efficacy through mastery</b>, typically the strongest source of self-efficacy (Usher &amp; Pajares, 2008). Models who overcame difficulty and feedback that highlights her capability help too.`},
- {k:'t2',who:'Ben',ic:'⭐',c:['Ben works only for the teacher\'s stickers and stops as soon as','they end.'],q:'Which move does the chapter recommend?',o:[['Help him set his own','goals and incentives'],['Give bigger and','more stickers'],['Remove all goals','and rewards']],tool:['🎯','self-set goals'],say:`<b>Self-set goals and incentives</b> are more powerful motivators than imposed goals and rewards, and internalized plans have more lasting effects.`},
- {k:'t3',who:'Chloe',ic:'🔁',c:['Chloe keeps rereading her notes for hours, a method that has','clearly stopped working for her.'],q:'Which move does the chapter recommend?',o:[['Help her let go of','the old strategy'],['Praise her','persistence'],['Tell her to reread','even longer']],tool:['✂️','drop what fails'],say:`<b>Know when to stop.</b> Knowing when to quit or drop a strategy is part of being self-regulated; adults can help learners let go of strategies that no longer work.`},
- {k:'t4',who:'David',ic:'😠',c:['After a bad grade David is furious with himself.'],q:'Which move does the chapter recommend?',o:[['Redirect the anger','toward the task'],['Tell him to hide','his feelings'],['Lower his','standards']],tool:['🧭','reframe evaluation'],say:`<b>Frame self-evaluation adaptively.</b> Negative emotions such as anger at oneself can be redirected toward the task, creating distance between self-evaluation and the task.`},
- {k:'t5',who:'Elena',ic:'🤯',c:['Elena is overloaded by a complex new topic and loses track of','what she is doing.'],q:'Which move does the chapter recommend?',o:[['Scaffold the lesson and','show suitable examples'],['Ask her to monitor','every step even more'],['Let her work it','out alone']],tool:['🪜','scaffolding'],say:`<b>Scaffold to reduce cognitive load.</b> Lessons that scaffold instruction and show appropriate exemplars significantly reduce load, so students can allocate resources elsewhere (Choi et al., 2014).`},
- {k:'t6',who:'Sam',ic:'🌧️',c:['Sam worries about everything, including family matters he cannot','change, and it stalls his schoolwork.'],q:'Which move does the chapter recommend?',o:[['Help him focus on','what he can control'],['Tell him the worries','are not real'],['Ask him to solve the','family matters first']],tool:['🎛️','the controllable'],say:`<b>Focus on the controllable.</b> Teachers can help learners focus on what they can control rather than what they cannot; Bandura (1997) argued this makes the uncontrollable more bearable.`}];
-SEQ('clinScene','clinOut',{title:'Classroom clinic: symptom → treatment',hook:'Hook: build belief · hand over goals · know when to stop',unit:'Student',
- draw(S){let s=BX(12,56,616,196,'#fbf4e6','#c9a96e',1.6,14)+`<text x="320" y="78" ${mid} font-weight="700" font-size="12.5" fill="#a8854a">🧰 The teacher's toolbox</text>`;
-  R.forEach((r,i)=>{const x=24+(i%3)*202,y=92+Math.floor(i/3)*78,on=S.got[r.k]||S.end;s+=BX(x,y,190,66,on?'#fff':'#faf7f1',on?'#2f8a57':'#e8e1d3',on?1.8:1.2,12,on?'':'stroke-dasharray="5 4"')+(on?`<text x="${x+30}" y="${y+40}" ${mid} font-size="22">${r.tool[0]}</text><text x="${x+52}" y="${y+28}" font-weight="700" font-size="11.5" fill="#2f8a57">${r.tool[1]}</text><text x="${x+52}" y="${y+46}" font-size="10.5" fill="#6b7280">${r.ic} for ${r.who}</text>`:`<text x="${x+95}" y="${y+38}" ${mid} font-size="11" fill="#9aa3ad">empty slot</text>`)});return s},
- rounds:R,end:['Build belief through mastery, models and feedback; hand students their','own goals; scaffold; and help them drop what no longer works.'],
- endOut:`<b>🏁 Implications for practice.</b> Supporting the motivational antecedents of self-regulation is where small interventions are likely to reap sizeable benefits. Training executive functions (role play, decisions about one's own learning, social-emotional development) may help too (Blair &amp; Diamond, 2008).`,
- extras:[['🔭 Four open questions',`Self-regulation in understudied contexts (vocational, early childhood, distance education, high-poverty areas); in high-technology settings (few studies with matched controls); how forms of feedback affect the cycle; and how people choose standards and environments (humans as discrepancy creators; Bandura, 2001).`]]});
-})();
+ACT('clinScene',{title:'Classroom clinic: symptom → treatment',hook:'Hook: diagnose, then pick the move',role:'👩‍🏫 You coach four students who struggle with self-regulation.',unit:'Student',
+ meters:[['eff','💪 Self-efficacy','#6d5a9e'],['own','🧭 Ownership of learning','#2f8a57']],start:{eff:35,own:35},
+ R:[{ic:'😟',c:['Aisha is sure she will never be good at maths and gives up at the first hard','problem.'],q:'Which move do you make?',concept:'Mastery experiences.',o:[
+  [['Structure step-by-step mastery experiences'],{eff:20},['Mastery is typically the strongest source of self-efficacy (Usher &amp; Pajares, 2008).'],1],
+  [['Tell her maths is not for everyone'],{eff:-15},['That confirms her low self-efficacy.'],0],
+  [['Give her harder problems to toughen her up'],{eff:-10},['More failure, not mastery.'],0]]},
+ {ic:'⭐',c:['Ben works only for the teacher\'s stickers and stops as soon as they end.'],q:'Which move do you make?',concept:'Self-set goals.',o:[
+  [['Help him set his own goals and incentives'],{own:20},['Self-set goals and incentives motivate more than imposed ones, with more lasting effects.'],1],
+  [['Give more stickers'],{own:-10},['More external control.'],0],
+  [['Remove all rewards at once'],{own:-5},['Does not build his own regulation.'],0]]},
+ {ic:'🔁',c:['Chloe rereads her notes for hours; the method has clearly stopped working.'],q:'Which move do you make?',concept:'Know when to stop.',o:[
+  [['Help her let go of the old strategy and try another'],{own:15,eff:5},['Knowing when to drop a strategy is part of being self-regulated.'],1],
+  [['Tell her to reread even longer'],{own:-10},['More of what does not work.'],0],
+  [['Let her figure it out alone'],{own:-5},['Adults can help learners let go.'],0]]},
+ {ic:'🌀',c:['Elena is overloaded by a complex new topic and loses track of what she is doing.'],q:'Which move do you make?',concept:'Reduce cognitive load.',o:[
+  [['Scaffold the lesson and show suitable examples'],{eff:10,own:10},['Scaffolding and good exemplars reduce load, freeing resources for regulation.'],1],
+  [['Add more self-monitoring forms'],{own:-5},['Under high load fewer resources are left for monitoring; reduce the load first.'],0],
+  [['Speed up to cover more'],{eff:-10},['More load, not less.'],0]]}],
+ end:['Match the move to the symptom: mastery, own goals, letting go, scaffolding.','Also: redirect anger to the task; focus on what can be controlled.']});
 
 /* ---------- teaching extras, reading 3 ---------- */
 Object.assign(TT,{

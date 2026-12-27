@@ -50,85 +50,54 @@ SEQ('cueScene','cueOut',{title:'What tells you that you understood a text?',hook
 })();
 
 /* ---------- step 4 · delayed retrieval ---------- */
-(function(){
-const B=[{t:['Thiede & Anderson (2003) · summaries'],bars:[['delayed summary',1],['immediate summary',.5,'#9aa3ad'],['control',.5,'#9aa3ad']],on:'d1'},
- {t:['Thiede et al. (2003) · five keywords'],bars:[['delayed keywords',1],['immediate keywords',.5,'#9aa3ad'],['control',.5,'#9aa3ad']],on:'d2'},
- {t:['van Loon et al. (2014) · diagrams'],bars:[['delayed diagram',1],['immediate diagram',.5,'#9aa3ad'],['no diagram',.5,'#9aa3ad']],on:'d4'}];
-const R=[
- {k:'d1',ic:'📝',c:['Six texts. A control group reads and judges. One group summarizes each','text right after reading it. Another reads all six first, then','summarizes. Then everyone judges and takes the tests.'],q:'Which group judged its comprehension most accurately?',o:[['The delayed-','summary group'],['The immediate-','summary group'],['The control','group']],say:`<b>Delayed summaries</b> (Thiede &amp; Anderson, 2003). Accuracy was greater for the delayed-summary group than for the other groups, consistent with the theory.`},
- {k:'w1',ic:'🔥',c:['Right after reading, much of a text is still "warm" (active) in working','memory, even when you did not understand it well.'],q:'What does that do to an immediate retrieval attempt?',o:[['All texts feel alike, so the','cues do not tell them apart'],['It makes the poorly understood','texts stand out clearly'],['It makes judgments','more accurate']],set:{warm:1},say:`<b>Homogeneous cues</b>, according to activation theories. Retrieving well and poorly understood texts may feel similar right after reading, and what is in short-term memory may not be there at the later test. After a delay only long-term memory is left: poorly understood texts should yield little, well understood ones much more, giving <b>heterogeneous</b> cues that match the test.`},
- {k:'d2',ic:'🔑',c:['Summaries take a lot of time. Instead, students write five keywords','that capture the essence of each text, right away or after a delay.'],q:'Which group judged most accurately?',o:[['The delayed-','keyword group'],['The immediate-','keyword group'],['The control','group']],say:`<b>Delayed keywords</b> (Thiede et al., 2003), replicated with college readers (Chen, 2009) and extended to younger children (de Bruin et al., 2011).`},
- {k:'d3',ic:'⏱️',c:['Thiede et al. (2005) varied two time gaps: between reading and writing','keywords, and between writing keywords and judging.'],q:'Which gap turned out to be crucial?',o:[['Between reading and','writing the keywords'],['Between the keywords','and judging'],['Neither: only the','number of keywords']],say:`<b>Reading → keywords.</b> Generating keywords after a delay from reading, when textbase information had faded, produced a robust positive effect; the authors suggest it produced more valid cues.`},
- {k:'d4',ic:'🔀',c:['Students fill in missing parts of a cause-and-effect diagram of a text,','immediately or after a delay; a third group makes no diagram.'],q:'Which group judged most accurately?',o:[['The delayed-','diagram group'],['The immediate-','diagram group'],['The no-diagram','group']],say:`<b>Delayed diagramming</b> (van Loon et al., 2014), attributed to better use of diagnostic cues.`},
- {k:'d5',ic:'📉',c:['Anderson and Thiede (2008): summaries helped both typical college','students and at-risk readers. The researchers also asked which cues they used.'],q:'What distinguished the at-risk readers?',o:[['More often surface-feature','cues (less valid)'],['More often comprehension-','based cues'],['They used','no cues at all']],say:`<b>Less valid cues.</b> The cue data (analysed in Thiede et al., 2010) showed that accuracy depended on cue use and that at-risk readers relied more often on surface-feature cues than typical readers.`},
- {k:'d6',ic:'🎒',c:['A primary school wants to use delayed keywords with its pupils.'],q:'What does the chapter say about age?',o:[['Shown down to 6th grade;','may not work in 4th grade'],['Works from','1st grade'],['Only works with','college students']],say:`<b>From about 6th grade.</b> Retrieval tasks have improved accuracy for typical and at-risk college students and for students as young as 6th grade, but may not be effective for 4th graders (de Bruin et al., 2011).`}];
-SEQ('delScene','delOut',{title:'Test yourself before judging, but later',hook:'Hook: warm memory fools you · cold memory tells the truth',unit:'Experiment',
- draw(S){const g=S.got;let s=BX(12,56,304,52,g.w1||S.end?'#fbecea':'#fff','#c0392b',1.4,12)+`<text x="34" y="88" ${mid} font-size="20">🔥</text><text x="54" y="76" font-weight="700" font-size="11.5" fill="#c0392b">Right after reading</text><text x="54" y="94" font-size="10.5" fill="#6b7280">${g.w1||S.end?'everything still active: texts feel alike':'?'}</text>`+BX(324,56,304,52,g.w1||S.end?'#e2f1e6':'#fff','#2f8a57',1.4,12)+`<text x="346" y="88" ${mid} font-size="20">❄️</text><text x="366" y="76" font-weight="700" font-size="11.5" fill="#2f8a57">After a delay</text><text x="366" y="94" font-size="10.5" fill="#6b7280">${g.w1||S.end?'only long-term memory: differences show':'?'}</text>`;
-  B.forEach((b,j)=>{s+=BENCH(12+j*208,116,200,136,b.t.map(x=>x.split(' · ')[1]?x.split(' · ')[0]:x).concat([b.t[0].split(' · ')[1]||'']),b.bars,g[b.on]||S.end,{lw:118,gap:22})});return s},
- rounds:R,end:['Retrieval before judging improves accuracy only after a delay, when the','surface of the text has faded and long-term memory shows what you understood.'],
- endOut:`<b>🏁 Route 1: delayed retrieval.</b> Based on the modified-feedback hypothesis (Glenberg et al., 1987): judgments depend on what you can retrieve when you judge. The chapter reports that the delayed group beat the others, not the order of the others, so those bars are drawn equal.`,
- extras:[['✍️ Why summaries help comprehension',`Proposed routes: linking concepts with each other and with prior knowledge; focusing attention on the important information; and prompting self-testing that can reveal comprehension breaks and invite fix-up strategies. Summaries also improve comprehension by improving accuracy and making self-regulated study more effective (Thiede &amp; Anderson, 2003).`]]});
-})();
+PRED('delScene',{title:'Predict: test yourself before judging, but later',hook:'Hook: delay makes the cues diagnostic',role:'Thiede &amp; de Bruin (2017)',
+ R:[{c:['Six texts. A control group reads and judges; one group summarises each text','right after reading; another reads all six first, then summarises.'],q:'Which group judged its comprehension most accurately?',concept:'Delayed summaries.',
+  o:[['The delayed-summary group',1],['The immediate-summary group',0],['The control group',0]],
+  bars:[['Delayed summary',75,'#2f8a57','most accurate'],['Immediate summary',40,'#c9cfd9',''],['Control',38,'#c9cfd9','']],barNote:'Illustrative bars (Thiede &amp; Anderson, 2003).',
+  say:['Accuracy was greater after delayed summaries: right after reading, well and poorly understood','texts feel alike, so the cues do not tell them apart.']},
+ {c:['Thiede et al. (2005) varied two gaps: reading → writing keywords, and keywords →','judging.'],q:'Which gap turned out to be crucial?',concept:'The crucial delay.',
+  o:[['Between reading and writing the keywords',1],['Between keywords and judging',0],['Neither',0]],
+  bars:[['Delay before keywords',75,'#2f8a57','robust effect'],['Delay before judging',40,'#c9cfd9','']],barNote:'Illustrative bars.',
+  say:['Generating keywords after a delay from reading, when textbase information had faded, produced','a robust positive effect.']},
+ {c:['Students fill in a cause-and-effect diagram of a text, immediately or after a','delay; a third group makes no diagram.'],q:'Which group judged most accurately?',concept:'Delayed diagramming.',
+  o:[['The delayed-diagram group',1],['The immediate-diagram group',0],['No diagram',0]],
+  bars:[['Delayed diagram',72,'#2f8a57','most accurate'],['Immediate diagram',45,'#c9cfd9',''],['No diagram',40,'#c9cfd9','']],barNote:'Illustrative bars (van Loon et al., 2014).',
+  say:['Delayed diagramming worked best, attributed to better use of diagnostic cues. Retrieval tasks','help from about 6th grade; they may not work in 4th grade.']}],
+ end:['Self-test after a delay: summaries, keywords or diagrams.','Delay lets the textbase fade, so the cues reflect the situation model.']});
+
 
 /* ---------- step 5 · building the situation model ---------- */
-(function(){
-const B=[{t:['Concept maps','Redford et al. (2012), grade 7'],bars:[['make a map',1],['get a map',.5,'#9aa3ad'],['control',.5,'#9aa3ad']],on:'m2'},
- {t:['Self-explanation','Griffin et al. (2008), college'],bars:[['self-explain',1],['read twice',.5,'#9aa3ad'],['read once',.5,'#9aa3ad']],on:'e1'},
- {t:['Test expectancy','Thiede et al. (2011), college'],bars:[['expect inference',1],['expect memory',.5,'#9aa3ad']],on:'t1',note:'metacomprehension'}];
-const R=[
- {k:'m1',ic:'🗺️',c:['At-risk readers read texts with or without constructing','a concept map, then judge their comprehension.'],q:'What did Thiede et al. (2010, Experiment 2) find?',o:[['Greater accuracy when','they made concept maps'],['No difference'],['Lower accuracy:','maps distract']],say:`<b>Maps help.</b> Metacomprehension accuracy was greater when participants constructed concept maps. Concept mapping can be particularly helpful for less able readers (Nesbit &amp; Adesope, 2006).`},
- {k:'m2',ic:'📋',c:['7th graders: one group makes concept maps, one group is GIVEN','ready-made maps to look at while reading, one group has no maps.'],q:'How accurate was the group given ready-made maps?',o:[['No better than','the control group'],['As good as the','map makers'],['Best of','all groups']],say:`<b>No better than control</b> (Redford et al., 2012). Constructing maps improved accuracy among 7th graders, but examining ready-made maps did not. So the act of <b>generating</b> the map appears to be crucial; the authors speculated that it makes situation-model cues more salient.`},
- {k:'e1',ic:'🗣️',c:['College students either explain each sentence to themselves while reading,','read the texts twice (same study time), or read them once.'],q:'Which group judged most accurately?',o:[['The self-explanation','group'],['The read-twice','group'],['The read-once','group']],say:`<b>Self-explanation</b> (Griffin, Wiley &amp; Thiede, 2008), building on Chi's (2000) technique: explaining how each sentence relates to the whole focuses readers on their situation model.`},
- {k:'e2',ic:'⏳',c:['Why did the researchers include a group that read the texts twice?'],q:'What does that comparison rule out?',o:[['That the effect is only','due to more study time'],['That reading','helps at all'],['That the tests','were too easy']],say:`<b>A time control.</b> The read-twice group had study time equivalent to the self-explanation group, so the advantage of self-explaining cannot simply be explained by spending more time on the texts.`},
- {k:'t1',ic:'🧪',c:['After three practice texts with either fact tests (memory) or inference','tests (comprehension), students predict their scores on new texts.'],q:'Who predicted comprehension (inference) tests most accurately?',o:[['Those who expected','inference tests'],['Those who expected','memory tests'],['Both groups','equally']],say:`<b>The inference-expectancy group</b> had greater metacomprehension accuracy (Thiede, Griffin &amp; Wiley, 2011).`},
- {k:'t2',ic:'🧠',c:['Same study, now the tests of facts.'],q:'Who predicted the memory tests most accurately?',o:[['Those who expected','memory tests'],['Those who expected','inference tests'],['Both groups','equally']],say:`<b>The memory-expectancy group</b> had greater metamemory accuracy. So what students expect to be tested on shapes how they read and monitor.`},
- {k:'t3',ic:'🏫',c:['Thiede et al. (2012) looked at test expectancy in real schools.'],q:'What did they find?',o:[['Similar effects in grades 7–8,','shaped by the curriculum'],['No effects in','real schools'],['Effects only in','college students']],say:`<b>Similar effects</b> for 7th and 8th graders, with test expectancy shaped by their school curricula.`}];
-SEQ('sitScene','sitOut',{title:'Read so that the deep level is built',hook:'Hook: make the map · explain it · expect the deep test',unit:'Experiment',
- draw(S){const g=S.got;let s='';B.forEach((b,j)=>{s+=BENCH(12+j*208,56,200,196,b.t,b.bars,g[b.on]||S.end,{lw:112,gap:28});if(b.note)s+=`<text x="${112+j*208}" y="240" ${mid} font-size="10.5" fill="#6b7280">accuracy for inference tests</text>`});return s},
- rounds:R,end:['Generate a concept map, explain the text to yourself, and know that the','test asks for understanding: each one makes the situation model count.'],
- endOut:`<b>🏁 Route 2: build the situation model during reading.</b> These interventions help define the purpose of reading and seem to focus readers on valid cues, from elaborate tasks such as concept mapping to simply defining what the test will assess. Bars show only which group was more accurate (illustrative).`,
- extras:[]});
-})();
+SPOT('sitScene',{title:'Which activity builds the deep level?',hook:'Hook: generate it, explain it, expect inference tests',
+ R:[{ic:'🗺',c:['Students read texts and then judge how well they understood them.','(findings from several studies in the chapter)'],q:'Which group did NOT improve its accuracy over the control group?',concept:'Generating is crucial.',parts:[
+   [['Students who constructed concept','maps while reading.'],0,['Constructing maps improved accuracy.']],
+   [['Students given ready-made maps to','look at while reading.'],1,['No better than the control group: generating the map appears to be crucial.']],
+   [['Students who explained each','sentence to themselves.'],0,['Self-explanation improved accuracy (Griffin, Wiley &amp; Thiede, 2008).']],
+   [['Students told to expect','inference tests.'],0,['Inference expectancy improved accuracy (Thiede et al., 2011).']]]},
+ {ic:'🔁',c:['College students: self-explain each sentence, read twice, or read once.','(Griffin, Wiley &amp; Thiede, 2008)'],q:'Why include the read-twice group?',concept:'A time control.',parts:[
+   [['To rule out that the effect is only','due to more study time.'],1,['The read-twice group had equivalent study time, so the self-explanation advantage is not','just time.']],
+   [['To show that rereading is the','best strategy.'],0,['Not the purpose.']],
+   [['To test memory instead of','comprehension.'],0,['Not the purpose.']],
+   [['To have a group with no','texts.'],0,['Both groups read the texts.']]]}],
+ end:['Build the situation model: construct maps, self-explain, expect inference tests.','Ready-made maps do not help monitoring.']});
+
 
 /* ---------- step 6 · the chain ---------- */
-(function(){
-const LK=[{k:'l1',ic:'🔍',q:['Judge','accurately'],nm:['1 · Accurate','monitoring'],c:'#34466b',f:'#e3ecf7'},{k:'l2',ic:'🔁',q:['Restudy what is','less learned'],nm:['2 · Effective','regulation'],c:'#a8854a',f:'#f6eedd'},{k:'l3',ic:'📈',q:['Understand','more'],nm:['3 · Better','comprehension'],c:'#2f8a57',f:'#e2f1e6'}];
-LK.forEach((t,i)=>{t.x=12+i*214;t.y=60;t.w=188;t.h=110});
-const R=[
- {k:'dr',ic:'🎯',c:['The discrepancy-reduction model: students keep studying until the gap','between how well they know something and how well they want to know','it is zero.'],q:'Which material does it predict students will restudy most?',o:[['The harder, less','learned material'],['The easier, better','learned material'],['All material','equally']],say:`<b>The harder material</b>, because its gap is larger (Dunlosky &amp; Hertzog, 1997). Much of the data fits (Son &amp; Kornell, 2008), and allocating study time this way appears to optimize learning (Tullis &amp; Benjamin, 2011).`},
- {k:'p1',ic:'🔑',c:['In Thiede et al. (2003), the delayed-keyword group judged its','comprehension more accurately than the other groups.'],pick:'l1',say:`<b>Link 1: accurate monitoring.</b> The first part of the chain in the study that first linked accuracy to overall comprehension.`},
- {k:'p2',ic:'🔁',c:['In Thiede et al. (2003), the delayed-keyword group chose to reread','the texts it had learned less well, not the ones it knew better.'],pick:'l2',say:`<b>Link 2: effective regulation.</b> The delayed-keyword group applied a discrepancy-reduction rule when choosing what to restudy.`},
- {k:'p3',ic:'📈',c:['After rereading, the delayed-keyword group\'s overall comprehension','was significantly better than that of the other groups.'],pick:'l3',say:`<b>Link 3: better comprehension.</b> Thiede et al. (2003) gave the first empirical evidence that metacomprehension accuracy affects overall comprehension; Thiede et al. (2012) showed the same chain in grades 7 and 8.`},
- {k:'p4',ic:'🧒',c:['4th, 6th and 7th graders all chose to restudy less learned texts; children','as young as grade 1 gave harder items more study time.'],pick:'l2',say:`<b>Link 2: regulation is in place early</b> (de Bruin et al., 2011; Dufresne &amp; Kobasigawa, 1989); at-risk readers do it too (Anderson &amp; Thiede, 2008).`},
- {k:'wk',ic:'⛓️',c:['So which link of the chain needs a teacher\'s help most?'],q:'The chapter\'s conclusion:',o:[['Link 1: monitoring','accuracy'],['Link 2: choosing what','to restudy'],['Link 3: comprehension','itself']],say:`<b>Monitoring.</b> Regulatory skills appear to be in place early, while inaccurate monitoring is common even in college. So improving accuracy should produce more effective regulation and, in turn, better comprehension. The chapter does note some evidence that students find it hard to turn monitoring into study behaviour (Sussan &amp; Son, 2014).`}];
-SEQ('chainScene','chainOut',{title:'From judging to understanding: the chain',hook:'Hook: judge right · reread right · understand more',unit:'Finding',
- draw(S){const op=openSet(S,R);let s=LK.map(t=>TILE(S,op.has(t.k)||S.end,t,{ty:58,icy:30,fs:12.5,lh:16})).join('')+`<path d="M202 115 L224 115 M416 115 L438 115" stroke="#c9a96e" stroke-width="4"/>`;
-  s+=BX(12,184,616,68,'#fbf4e6','#c9a96e',1.4,12)+`<text x="320" y="208" ${mid} font-weight="700" font-size="12" fill="#a8854a">The discrepancy-reduction rule</text><text x="320" y="230" ${mid} font-size="11.5" fill="#2f3542">${S.got.dr||S.end?'study until "how well I know it" reaches "how well I want to know it": the bigger the gap, the more restudy':'?'}</text>`;
-  return s},
- rounds:R,end:['Accurate monitoring leads to better restudy choices, and better restudy','choices to better comprehension; the weak link is the first.'],
- endOut:`<b>🏁 Strong support for the importance of monitoring</b>, in the authors' words: improving accuracy makes self-regulated learning more effective and improves learning. They add that there is still work to be done. The three-link chain is our drawing of their argument.`,
- extras:[]});
-})();
+ORD('chainScene',{title:'Build the chain from judging to understanding',hook:'Hook: monitor, regulate, comprehend',
+ R:[{q:'Order the chain shown in Thiede et al. (2003)',concept:'The chain.',items:[
+   ['🎯 Link 1 · Accurate monitoring','the delayed-keyword group judged more accurately','Accurate judgment comes first.'],
+   ['🔁 Link 2 · Effective regulation','they reread the less-learned texts','Regulation follows from accurate judgments.'],
+   ['📈 Link 3 · Better comprehension','overall comprehension was better after rereading','Better comprehension is the result.']],
+  say:['The first evidence that metacomprehension accuracy affects comprehension. Regulation (link 2)','appears early, so the link that needs help most is monitoring accuracy (link 1).']}],
+ end:['Accurate monitoring → effective regulation → better comprehension.','Teachers should target monitoring accuracy.']});
+
 
 /* ---------- step 7 · advice for teachers ---------- */
-(function(){
-const K=[['Keep: the chapter','supports it'],['Drop: the chapter','argues against it']];
-const C=[['a1',0,'Train pupils in choosing which texts to reread','Drop. Even young students already give harder material more study time, which is effective regulation, so teachers need not intervene there.'],
- ['a2',1,'Make the test assess deep understanding, and say so','Keep. Construct tests that assess the learning you want, describe the nature of the test explicitly, and stress deep comprehension over extracting facts: students adjust their reading and monitoring to the test.'],
- ['a3',0,'Hand out ready-made concept maps to save time','Drop. Given maps did not improve accuracy (Redford et al., 2012); generating the map appears to be crucial.'],
- ['a4',1,'Have pupils write keywords or a summary later, then judge','Keep. Promote self-testing (retrieval attempts), such as summaries or cause-and-effect diagrams, as a way to improve monitoring; the research shows the effect after a delay.'],
- ['a5',0,'Test mainly whether pupils can recall facts from the text','Drop. The authors suggest that perhaps the best way to help monitoring is to stress deep comprehension rather than extracting facts, with tests that assess it.'],
- ['a6',1,'Teach pupils to make concept maps while they read','Keep. Teachers can teach students to construct concept maps while reading, a task that builds an elaborate situation model.'],
- ['a7',1,'Show pupils how their maps or summaries relate to the test','Keep. Showing how concept maps, summaries or diagrams map onto comprehension tests may help students identify and use valid cues.']];
-const R=C.map(c=>({k:c[0],ic:c[1]?'✅':'🚫',c:[c[2]+'.'],q:'Keep or drop, according to the chapter?',o:c[1]?[K[0],K[1]]:[K[1],K[0]],say:`<b>${c[3].split('.')[0]}.</b>${c[3].slice(c[3].indexOf('.')+1)}`}));
-SEQ('tchScene','tchOut',{title:'Advice for a reading teacher: keep or drop?',hook:'Hook: work on monitoring, not on regulation',unit:'Plan',
- draw(S){const g=S.got;let s=BX(12,56,304,196,'#e2f1e6','#2f8a57',1.6,14)+`<text x="164" y="78" ${mid} class="t-ok" font-size="12.5">✅ KEEP</text>`+BX(324,56,304,196,'#fbecea','#c0392b',1.6,14)+`<text x="476" y="78" ${mid} class="t-r" font-size="12.5">🚫 DROP</text>`;
-  const n=[0,0];C.forEach(c=>{if(!(g[c[0]]||S.end))return;const side=c[1]?0:1,i=n[side]++,x=side?334:22,y=88+i*38;s+=BX(x,y,284,32,'#fff',side?'#c0392b':'#2f8a57',1,9)+TL(x+10,y+13,wrap2(c[2],48),'font-size="10.5" fill="#2f3542"',12)});return s},
- rounds:R,end:['Teachers should work on monitoring, not on regulation: test deep','understanding, say what the test asks, and promote delayed self-testing.'],
- endOut:`<b>🏁 Implications for practice.</b> The good news: even young students regulate well. The bad news: inaccurate monitoring is ubiquitous, even in college. So the teacher's job is to focus readers on cues that predict the test.`,
- extras:[]});
-function wrap2(t,n){const w=t.split(' '),out=[''];w.forEach(x=>{if((out[out.length-1]+' '+x).trim().length>n)out.push(x);else out[out.length-1]=(out[out.length-1]+' '+x).trim()});return out.slice(0,2)}
-})();
+ALLOC('tchScene',{title:'Plan your reading lessons',hook:'Hook: improve monitoring, not rereading choices',budget:6,
+ opts:[['⏳ Delayed keywords or summaries','self-testing after a delay',{acc:9,comp:3}],['🗺 Students construct concept maps','builds the situation model',{acc:8,comp:4}],['📄 Hand out ready-made maps','saves time',{acc:0,comp:1}],['🔁 Train choosing what to reread','regulation practice',{acc:0,comp:1}]],
+ meters:[['acc','🎯 Monitoring accuracy','#6d5a9e'],['comp','📖 Comprehension','#2f8a57']],base:{acc:20,comp:30},
+ R:[{goal:'Your students judge their understanding badly. Raise monitoring accuracy. (our example)',target:{acc:65},say:['Promote delayed self-testing and constructing maps: both improved accuracy. Ready-made maps','did not, and young students already regulate rereading well.'],hint:['Ready-made maps did not raise accuracy; the chapter says rereading choices need no training.']}],
+ end:['Keep: delayed self-testing, constructed maps, tests of deep understanding.','Drop: ready-made maps, training rereading choices, fact-only tests.'],note:'The meter values are our illustration of the chapter\'s advice, not data.'});
+
 
 /* ---------- teaching extras, reading 2 ---------- */
 Object.assign(TT,{

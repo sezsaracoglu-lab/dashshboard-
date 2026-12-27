@@ -88,31 +88,21 @@ SEQ('opScene','opOut',{title:"Brad's plan, and how to keep track of yourself",ho
 })();
 
 /* ---------- step 4a · TOTE and Winne & Hadwin ---------- */
-(function(){
-const TB=[['t1','🔍',['compare with','the standard'],'TEST'],['op','🔧',['change what','you do'],'OPERATE'],['ex','🔍',['compare','again'],'TEST'],['ex','🚪',['stop: it','matches'],'EXIT']];
-const ST=[{k:'p1',ic:'🗂️',q:['What exactly','is the task?'],nm:['1 · Definition','of the task'],c:'#34466b',f:'#e3ecf7'},{k:'p2',ic:'🎯',q:['What do I aim','for, and how?'],nm:['2 · Goals','and plans'],c:'#34466b',f:'#e3ecf7'},{k:'p3',ic:'⚙️',q:['Do it with','strategies'],nm:['3 · Studying','tactics'],c:'#34466b',f:'#e3ecf7'},{k:'p4',ic:'🔀',q:['Change the plan','if it fails?'],nm:['4 · Adaptations','(optional)'],c:'#a8854a',f:'#f6eedd'}];
-ST.forEach((t,i)=>{t.x=12+i*156;t.y=158;t.w=148;t.h=92});
-const R=[
- {k:'t1',ic:'📖',c:['Jenny (the chapter\'s example) reads her history text and stops','to summarize. She compares her summary with her own standard','for a good summary: accurate, and covering all topics.'],q:'What is this first move called in the TOTE model?',o:[['Test: compare the','present with a standard'],['Operate: change','what you do'],['Exit:','stop']],say:`<b>🔍 Test.</b> The initial test phase compares the present situation with a standard. If they are the same, no further action is needed. TOTE stands for Test-Operate-Test-Exit (Miller, Galanter &amp; Pribram, 1960).`},
- {k:'op',ic:'📖',c:['Her summary misses the point of the second paragraph.'],q:'What does her mind do next?',o:[['Operate: she rereads','the second paragraph'],['Exit: she reads on','anyway'],['Test: she compares','once more first']],say:`<b>🔧 Operate.</b> If the present does not match the standard, control switches to the operate function, which changes behaviour to resolve the gap. Jenny locates the problem (her understanding of the second paragraph) and applies a correction strategy: rereading it.`},
- {k:'ex',ic:'📖',c:['After rereading, her new summary matches her standard.'],q:'What happens now?',o:[['Test again, then exit:','she reads on'],['Operate again:','reread once more'],['Start the chapter','from the beginning']],say:`<b>🔍 Test, then 🚪 Exit.</b> The new state of affairs is compared with the standard in a second test. When they match, you exit the model; when they do not, more changes and comparisons follow.`},
- {k:'p1',ic:'🗂️',c:['Winne and Hadwin\'s model. Kai gets an essay assignment. He reads','the teacher\'s instructions and recalls how his last essay went and','how competent he feels.'],pick:'p1',say:`<b>Phase 1 · Definition of the task.</b> Learners process information about the task conditions to define the task clearly. Two sources: task conditions from the external environment (the teacher's directions) and cognitive conditions from long-term memory (how they did before, perceived competence, attributions).`},
- {k:'p2',ic:'🎯',c:['Kai decides: "A first draft by Friday, and I will make an outline','before I start writing."'],pick:'p2',say:`<b>Phase 2 · Goals and plans.</b> Learners decide on a goal and a plan for reaching it, including relevant learning strategies.`},
- {k:'p3',ic:'⚙️',c:['Kai makes the outline and starts drafting with it.'],pick:'p3',say:`<b>Phase 3 · Studying tactics.</b> As learners begin to apply their strategies, they move into the third phase.`},
- {k:'p4',ic:'🔀',c:['Halfway through, the outline is not working for this topic.','Kai switches to mapping his ideas first.'],pick:'p4',say:`<b>Phase 4 · Adaptations.</b> Students change their plan when their own evaluation says it is not working. When the first plan succeeds, this phase is skipped, so it is optional.`},
- {k:'tc',ic:'📄',c:['Back to phase 1. The teacher\'s written directions for the essay.'],q:'Which source of information is this?',o:[['A task condition','(from the environment)'],['A cognitive condition','(from long-term memory)']],say:`<b>Task condition.</b> Task conditions are interpreted from the external environment, such as the teacher's directions. Cognitive conditions are retrieved from long-term memory, such as how you did on prior work, and motivational variables such as perceived competence and attributions.`},
- {k:'opt',ic:'❓',c:['A classmate claims: "Every learner always goes through all four phases."'],q:'Which phase can be skipped, and when?',o:[['Adaptations, if the','original plan works'],['Goals and plans,','if the task is easy'],['Task definition, if the','teacher explains it']],say:`<b>Three necessary phases, one optional.</b> Definition of the task, goals and plans, and studying tactics are necessary; adaptations is optional. The model also matters because it combines cognitive with motivational variables, an advance over purely cognitive models.`}];
-SEQ('ipLoop','ipLoopOut',{title:'The mind checks its own work',hook:'Hook: test · operate · test · exit',unit:'Moment',
- draw(S){const g=S.got;let s=`<text x="320" y="64" ${mid} class="t-s">The TOTE loop (Miller, Galanter &amp; Pribram, 1960)</text>`;
-  TB.forEach((b,j)=>{const x=12+j*156,on=g[b[0]]||S.end;s+=BX(x,72,148,62,on?'#e3ecf7':'#fff',on?'#34466b':'#c9cfd9',on?2:1.4,12)+`<text x="${x+24}" y="${110}" ${mid} font-size="20">${b[1]}</text>`+(on?`<text x="${x+46}" y="94" font-weight="700" font-size="13" fill="#34466b">${b[3]}</text>`:'')+TL(x+46,on?112:98,b[2],'class="t-s" font-size="10.5"',13);
-   if(j<3)s+=`<path d="M${x+148} 103 L${x+156} 103" stroke="#c9a96e" stroke-width="3"/>`});
-  s+=`<path d="M398 134 C398 148 246 148 246 136" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/><text x="406" y="150" font-size="10.5" fill="#c0392b">◀ no match: operate again</text>`;
-  const op=openSet(S,R);s+=ST.map(t=>TILE(S,op.has(t.k)||S.end,t,{ty:56,icy:26})).join('');
-  return s},
- rounds:R,end:['Compare, find the gap, fix it, compare again; and in a whole task:','define it, set goals and plans, use tactics, adapt if needed.'],
- endOut:`<b>🏁 The mind's control loop.</b> In information processing theory, self-regulation is roughly metacognitive awareness: monitoring, directing and regulating your actions toward goals. Winne and Hadwin's model adds that within each phase, SMART processes work on information under a COPES script.`,
- extras:[['🔤 SMART',`<b>Searching</b> (scanning memory to retrieve information), <b>monitoring</b> (comparing retrieved with desired information), <b>assembling</b> (linking new with stored information), <b>rehearsing</b> (repeating, or keeping information from being lost) and <b>translating</b> (creating a new format, such as words from images) (Winne, 2001).`],['🧩 COPES',`The five slots of a script: <b>conditions</b> (resources such as beliefs, motivation, prior knowledge), <b>operations</b> (methods, strategies), <b>products</b> (new information, such as new goals), <b>evaluations</b> (do the products meet the standards?) and <b>standards</b> (qualities the products should have, such as accuracy). The elements a student "copes with" to learn.`]]});
-})();
+ORD('ipLoop',{title:'The mind checks its own work',hook:'Hook: Test, Operate, Test, Exit',
+ R:[{q:'Jenny summarises her history text (the chapter\'s example). Order the TOTE loop',concept:'The TOTE model.',items:[
+   ['🔍 Test','compare the summary with her standard','The loop starts by comparing the present with a standard.'],
+   ['🔧 Operate','reread the second paragraph','A mismatch switches control to operate.'],
+   ['🔍 Test again','the new summary against the standard','After operating, the new state is tested again.'],
+   ['🚪 Exit','it matches: she reads on','Exit only when the test shows a match.']],
+  say:['Test → Operate → Test → Exit: when the present matches the standard, you exit; when not, more','changes and comparisons follow.']},
+ {q:'Kai gets an essay assignment. Order Winne and Hadwin\'s phases',concept:'Winne and Hadwin\'s model.',items:[
+   ['1 · Definition of the task','teacher\'s instructions plus memory of past essays','Defining the task comes first.'],
+   ['2 · Goals and plans','"draft by Friday, outline first"','Then a goal and a plan.'],
+   ['3 · Studying tactics','he outlines and drafts','Then applying the strategies.'],
+   ['4 · Adaptations (optional)','he switches to mapping ideas','Only if the plan is not working.']],
+  say:['Three necessary phases and one optional: adaptations is skipped when the first plan works.']}],
+ end:['TOTE: test, operate, test, exit.','Winne and Hadwin: task, goals and plans, tactics, adaptations.']});
+
 
 /* ---------- step 4b · learning strategies ---------- */
 (function(){
@@ -141,31 +131,20 @@ SEQ('ipStrat','ipStratOut',{title:'The learner\'s toolbox: four drawers',hook:'H
 })();
 
 /* ---------- step 5a · developmental theory ---------- */
-(function(){
-const KP=[[null,'0–3 m',['Neuro-','physiological','modulation']],[null,'3–9 m',['Sensori-','motor','modulation']],['cp','9–12 m',['Compliance','(1st voluntary','control)']],['ic','12–18 m',['Impulse','control']],['scn','24–36 m',['Self-','control']],['srg','36 m +',['Self-','regulation']]];
-const DF=[['prod','🤐','Production deficiency',['no helpful self-talk','is produced']],['med','🗯️','Mediational deficiency',['self-talk is produced','but does not steer']],['cont','🛑','Continued-use deficiency',['stops using it once','no longer required']]];
-const R=[
- {k:'cp',ic:'👶',c:['A 10-month-old stops reaching for the plant when her father','asks her to. Her first voluntary control depends on her','receptivity and on the relationship with her caregiver.'],pick:'cp',say:`<b>9 to 12 months · the first voluntary control, as compliance.</b> (The chapter describes this period but gives it no phase name; "compliance" is our label.) Around the end of the first year, the first voluntary control shows up as doing what caregivers ask, depending on the infant's receptivity and the quality of the mother-child relationship (Kopp, 1982).`},
- {k:'ic',ic:'🚼',c:['A 15-month-old notices what a situation asks of him and can','start, keep up and stop an action himself. Goal-directed','actions become visible.'],pick:'ic',say:`<b>12 to 18 months · impulse control.</b> Awareness of the social demands of situations and starting, maintaining and stopping physical acts and communications; signs of intentionality appear. The second year is critical for the shift from external to internal control (Kochanska et al., 1998).`},
- {k:'scn',ic:'🧒',c:['A 2½-year-old responds more to adult commands and uses her','growing language to communicate; adult guidance is increasingly','internalized.'],pick:'scn',say:`<b>24 to 36 months · self-control.</b> Greater reactivity to adult commands and more communicative and social interaction through the growth of language and the directive functions of speech.`},
- {k:'srg',ic:'👦',c:['A 4-year-old follows rules that guide his behaviour by himself,','thinks before acting, and adapts when the situation changes.'],pick:'srg',say:`<b>36 months and older · self-regulation.</b> Milestones: adopting rules that guide behaviour, more internalization of others' guidance, cognitive mediation of behaviour (thought processes), and adapting behaviour to changes in environmental demands.`},
- {k:'dg',ic:'🔢',c:['A researcher reads a series of digits, one per second, and the','child repeats them.'],q:'How many digits can an average 5-year-old repeat, and a 12-year-old?',o:[['About 4 at age 5;','6 or 7 at age 12'],['About 7 at age 5;','10 at age 12'],['About 2 at age 5;','4 at age 12']],say:`<b>4, then 6 or 7</b> (Meece, 2002). Behind this growth lie information processing capacity and better cognitive processes, which probably interact: as capacity grows, better strategies can be applied. After early childhood, development is mainly learning to use existing processes better (automaticity, selective attention, control over attention).`},
- {k:'prod',ic:'🤐',c:['Mila, 6, knows a little rhyme that would help her remember','the steps of a task, but she does not think of saying it.'],q:'Which deficiency is this?',o:[['Production deficiency'],['Mediational deficiency'],['Continued-use deficiency']],say:`<b>🤐 Production deficiency:</b> a failure to generate task-relevant verbalizations (rules, strategies, information to remember) when they could improve performance (Fuson, 1979).`},
- {k:'med',ic:'🗯️',c:['Sami says the steps out loud while he works, but what he does','does not follow what he says.'],q:'Which deficiency is this?',o:[['Mediational deficiency'],['Production deficiency'],['Continued-use deficiency']],say:`<b>🗯️ Mediational deficiency:</b> task-relevant verbalizations are produced but do not affect later behaviour. Young children produce verbalizations that do not necessarily mediate performance; with development they learn to verbalize when it benefits them. The model fits simple verbal self-regulation better than complex verbalizations.`},
- {k:'cont',ic:'🛑',c:['Jade was trained to talk herself through subtraction. When the','training sessions end, she stops doing it.'],q:'Which deficiency is this?',o:[['Continued-use deficiency'],['Production deficiency'],['Mediational deficiency']],say:`<b>🛑 Continued-use deficiency.</b> Once trained, children often stop using private speech when no longer required to verbalize (Schunk, 1982). Causes: inadequate understanding of the strategy, linking it to the training context, or not understanding that it benefits performance.`},
- {k:'rem',ic:'💡',c:['Jade thinks effort and time matter more for success than','the strategy does.'],q:'What helps her keep using it, according to the chapter?',o:[['Strategy value information:','it helps, it helped others'],['More praise for','her effort'],['Dropping the strategy','and trying harder']],say:`<b>Strategy value information:</b> telling students to use the strategy because it will help them, informing them that it benefited other students, and giving feedback that links strategy use to progress. It enhances performance, continued use and transfer (Lodico et al., 1983; Paris, Newman &amp; McVey, 1982). For the other causes: repeated instruction with spaced review, and training on multiple tasks.`}];
-SEQ('dvScene','dvOut',{title:'Growing into self-regulation',hook:'Hook: first control · impulses · self-control · self-regulate',unit:'Child',
- draw(S){const g=S.got,op=openSet(S,R);let s=`<path d="M24 104 L616 104" stroke="#e3e0d8" stroke-width="6" stroke-linecap="round"/><text x="320" y="64" ${mid} class="t-s">Kopp's (1982) phases, from birth</text>`;
-  const pick=S.r&&S.r.pick&&!S.ans&&!S.end;
-  KP.forEach((p,j)=>{const x=14+j*102.6,on=!p[0]||op.has(p[0])||S.end,pre=!p[0];
-   s+=`<g ${p[0]?S.z(p[0]):''}>`+BX(x,72,96,82,pre?'#f3f1ec':on?'#e2f1e6':'#fff',pre?'#d8d3c6':on?'#2f8a57':(pick?'#34466b':'#c9cfd9'),on&&!pre?2.2:1.4,12,(!on&&pick)?'stroke-dasharray="6 4"':'')+`<text x="${x+48}" y="90" ${mid} font-weight="700" font-size="11" fill="#a8854a">${p[1]}</text>`+(on?TL(x+48,108,p[2],`${mid} font-weight="700" font-size="10.8" fill="${pre?'#6b7280':'#2f8a57'}"`,13):`<text x="${x+48}" y="122" ${mid} font-size="20" fill="#c9cfd9">?</text>`)+'</g>'});
-  s+=`<text x="320" y="176" ${mid} class="t-s">Why children do not always use helpful self-talk (Fuson, 1979; Schunk, 1982)</text>`;
-  DF.forEach((d,j)=>{const x=12+j*208,on=g[d[0]]||S.end;s+=BX(x,184,200,66,on?'#efeaf7':'#fff',on?'#6d5a9e':'#c9cfd9',on?2:1.4,12)+`<text x="${x+24}" y="${222}" ${mid} font-size="20">${d[1]}</text>`+(on?`<text x="${x+44}" y="204" font-weight="700" font-size="11.2" fill="#6d5a9e">${d[2]}</text>`+TL(x+44,222,d[3],'class="t-s" font-size="10.5"',13):`<text x="${x+44}" y="222" font-size="11" fill="#b0b6bf">deficiency ${j+1}: ?</text>`)});
-  return s},
- rounds:R,end:['Control grows in phases; attention, memory and metacognition grow with age;','and self-talk only helps if it is produced, steers, and keeps being used.'],
- endOut:`<b>🏁 Development sets the stage.</b> Teachers can forewarn students of attentional demands, use outlines and study guides as advance organizers, and use prompts, questions and feedback to keep students focused. And they can teach not only a strategy but why it works, on several tasks, with spaced review.`,
- extras:[['🗣️ Luria\'s three stages',`(1) Others' speech directs the child's behaviour (ages 1½ to 2½). (2) The child's own overt speech can start motor behaviours but does not necessarily stop them (ages 3 to 4). (3) Private speech can start, direct and stop motor behaviours (ages 4½ to 5½) (Luria, 1961).`],['🧠 What grows after early childhood',`Fine discriminations, automaticity, selective attention and control over attention. When decoding becomes automatic, more processing goes to comprehension; poor readers spend so much effort on decoding that comprehension suffers. Metacognitive understanding expands greatly between ages 5 and 10 (Flavell, 1999).`]]});
-})();
+ORD('dvScene',{title:'Growing into self-regulation',hook:'Hook: from following to steering',
+ R:[{q:'Order Kopp\'s (1982) developmental phases by age',concept:'Developmental theory.',items:[
+   ['9–12 months · first voluntary control','stops reaching when a parent asks (infant compliance)','The earliest phase.'],
+   ['12–18 months · impulse control','starts, keeps up and stops actions','Impulse control follows.'],
+   ['24–36 months · self-control','responds to adult commands, guidance internalised','Self-control comes in the third year.'],
+   ['36 months+ · self-regulation','follows rules alone, adapts to the situation','Self-regulation is the last phase.']],
+  say:['Self-regulation grows in phases with age; in Kopp\'s framework self-control emerges in the third','year and self-regulation from about the fourth.']},
+ {q:'Order the deficiencies: as children develop, then after training',concept:'Verbalization deficiencies.',items:[
+   ['🗯 Mediational deficiency','he says the steps, but they do not steer him','Young children\'s words do not yet guide behaviour.'],
+   ['🤐 Production deficiency','she could use helpful words but does not produce them','Later the words can steer, but are not produced when needed.'],
+   ['🛑 Continued-use deficiency','trained, but stops when no longer required','Finally, trained use stops when it is no longer required.']],
+  say:['Mediational, then production (Fuson, 1979; for complex speech they may coexist); continued-use','after training (Schunk, 1982). Strategy value information helps keep a strategy in use.']}],
+ end:['Kopp: first control, impulse control, self-control, self-regulation.','Private speech can fail at production, mediation or continued use.']});
+
 
 /* ---------- step 5b · social constructivist theory ---------- */
 (function(){
@@ -250,24 +229,19 @@ SEQ('cyScene','cyOut',{title:'Before, during, after: the self-regulation cycle',
 })();
 
 /* ---------- step 6c · social to self ---------- */
-(function(){
-const LV=[{k:'obs',ic:'👀',q:['watch someone','do it'],nm:['Observation'],c:'#34466b',f:'#e3ecf7'},{k:'emu',ic:'🪞',q:['do it like them,','with feedback'],nm:['Emulation'],c:'#34466b',f:'#e3ecf7'},{k:'sct',ic:'🎛️',q:['do it alone,','the same way'],nm:['Self-control'],c:'#2f8a57',f:'#e2f1e6'},{k:'srg',ic:'🧭',q:['adapt it to','new situations'],nm:['Self-regulation'],c:'#2f8a57',f:'#e2f1e6'}];
-LV.forEach((t,i)=>{t.x=12+i*156;t.y=150-i*30;t.w=148;t.h=222-t.y});
-const R=[
- {k:'l1',ic:'👩‍🏫',c:['Mira watches her tutor apply a revision strategy to a few','short sentences, step by step.'],pick:'obs',say:`<b>👀 Observation.</b> Learners can work out the major features of a strategy by observing models, but most also need practice to master it. Guidance, feedback and social reinforcement during practice improve accuracy.`},
- {k:'l2',ic:'🪞',c:['Mira now revises her own sentences. She asks the same kind of','question the tutor asked, in her own words, and the tutor gives','feedback.'],pick:'emu',say:`<b>🪞 Emulation.</b> The learner's performance approximates the general form of the model's: she imitates general patterns or styles (the type of question), not the model's exact words. The source of learning is still mainly social.`},
- {k:'l3',ic:'🎛️',c:['At home, Mira uses the strategy on a new worksheet by herself,','following the steps the way she saw them done.'],pick:'sct',say:`<b>🎛️ Self-control.</b> Learners use the strategy independently on transfer tasks; it is internalized but still shaped by representational standards of the modeled performance and by self-reinforcement.`},
- {k:'l4',ic:'🧭',c:['For an essay with a different structure, Mira changes the','strategy herself so that it fits the new text.'],pick:'srg',say:`<b>🧭 Self-regulation.</b> Learners systematically adapt strategies to changing personal and situational conditions, decide when to use them, and are motivated by goals and self-efficacy, with little or no guidance from models.`},
- {k:'l5',ic:'📋',c:['A classmate copies the tutor\'s exact sentences word for word.'],q:'Is that the emulation level?',o:[['No: emulation imitates the','general pattern, not the words'],['Yes: emulation means','copying exactly'],['Yes, it is already','self-regulation']],say:`<b>Not copying.</b> Observers at the emulation level are not copying the model but imitating general patterns or styles: the type of question a model asks, not the model's words.`},
- {k:'l6',ic:'🎓',c:['Years later Mira is an excellent writer, and she still hires an','editor to help her refine her work.'],q:'Does that mean she is not self-regulated?',o:[['No: self-regulation is not','social independence'],['Yes: a self-regulated','writer works alone'],['Yes: she has fallen back','to the emulation level']],say:`<b>Social influences do not disappear.</b> Learners at the self-control and self-regulation levels use social sources less often but still rely on them; advanced learners seek out teachers, coaches and tutors to refine their skills. Self-regulation means increasing internalization and self-direction, not social independence.`}];
-SEQ('lvScene','lvOut',{title:'From others to self: four levels',hook:'Hook: watch · imitate · do alone · adapt',unit:'Moment',
- draw(S){const op=openSet(S,R);let s=LV.map(t=>TILE(S,op.has(t.k)||S.end,t,{ty:52,icy:28,fs:12.5})).join('');
-  s+=`<defs><linearGradient id="lvG" x1="0" x2="1"><stop offset="0" stop-color="#34466b"/><stop offset="1" stop-color="#2f8a57"/></linearGradient></defs><rect x="12" y="232" width="616" height="8" rx="4" fill="url(#lvG)" opacity=".7"/><text x="12" y="252" class="t-b" font-size="11">◀ source of the skill: mainly social</text><text x="628" y="252" text-anchor="end" class="t-ok" font-size="11">mainly the self ▶</text>`;
-  return s},
- rounds:R,end:['Observation and emulation draw on others; self-control and self-regulation','on yourself; and social help stays available all the way up.'],
- endOut:`<b>🏁 Social to self</b> (Schunk &amp; Zimmerman, 1997). Beginners learn strategies fastest from teaching, models, structured tasks and encouragement. Internalization begins at observation and emulation, increases at self-control and becomes established at self-regulation.`,
- extras:[]});
-})();
+SPOT('lvScene',{title:'From others to self: spot the level',hook:'Hook: observation, emulation, self-control, self-regulation',
+ R:[{ic:'✍️',c:['Mira learns a revision strategy from her tutor. (the chapter\'s levels,','our example)'],q:'Which moment is the EMULATION level?',concept:'Emulation.',parts:[
+   [['She watches her tutor revise a few','sentences, step by step.'],0,['Observation.']],
+   [['She revises her own sentences, asking the','same kind of question, with feedback.'],1,['Emulation: imitating the general pattern (the type of question), not the exact words.']],
+   [['At home she uses the steps alone on','a new worksheet.'],0,['Self-control: independent, still shaped by the model\'s standards.']],
+   [['She adapts the strategy herself to an','essay with a new structure.'],0,['Self-regulation: adapting to changing conditions.']]]},
+ {ic:'🧑‍🎓',c:['Years later Mira is an excellent writer. (our example)'],q:'Which statement about her is WRONG?',concept:'Not social independence.',parts:[
+   [['Hiring an editor shows she is not','self-regulated.'],1,['Wrong: social influences do not disappear; advanced learners still seek help.']],
+   [['She uses social sources less often','than as a beginner.'],0,['Right: less often, but still.']],
+   [['She decides when to use which','strategy.'],0,['Right: part of the self-regulation level.']],
+   [['Her goals and self-efficacy','motivate her.'],0,['Right.']]]}],
+ end:['Social first (observation, emulation), then self (self-control, self-regulation).','Self-regulation is not social independence.']});
+
 
 /* ---------- step 7a · fourteen processes ---------- */
 (function(){
@@ -290,25 +264,21 @@ SEQ('catScene','catOut',{title:'Fourteen ways students regulate their learning',
 })();
 
 /* ---------- step 7b · goal lab ---------- */
-(function(){
-const B=[{t:['Bandura & Schunk (1981) · subtraction'],bars:[['proximal goal',1],['general goal',.45,'#9aa3ad'],['distant goal',.45,'#9aa3ad']],on:'g1'},
- {t:['Schunk (1983a) · long division'],bars:[['difficult, attainable',1],['easier goal',.55,'#9aa3ad']],on:'g3'},
- {t:['Schunk & Swartz (1993) · writing paragraphs'],bars:[['process + feedback',1],['process goal',.7,'#6fae84'],['product goal',.45,'#9aa3ad'],['general goal',.45,'#9aa3ad']],on:'g5'},
- {t:['Zimmerman & Kitsantas (1997) · darts'],bars:[['shifting goal',1],['process goal',.72,'#6fae84'],['product goal',.45,'#9aa3ad']],on:'g7'}];
-const R=[
- {k:'g1',ic:'➖',c:['Children practise subtraction over several sessions. Group A: finish','one set each session. Group B: finish all sets by the last session.','Group C: "work productively".'],q:'Which goal gave the highest self-efficacy and achievement?',o:[['One set each session','(proximal goal)'],['All sets by the end','(distant goal)'],['"Work productively"','(general goal)']],say:`<b>The proximal goal</b> produced the best self-regulated practice and the highest self-efficacy and achievement in subtraction (Bandura &amp; Schunk, 1981).`},
- {k:'g2',ic:'🔭',c:['And the distant goal, compared with simply "work productively"?'],q:'What did it bring?',o:[['No benefit over','the general goal'],['Clearly better','results'],['Clearly worse','results']],say:`<b>No benefit</b> compared with the general goal (Bandura &amp; Schunk, 1981).`},
- {k:'g3',ic:'➗',c:['Long division: some children get difficult but attainable goals for','the number of problems per session, others easier goals.'],q:'Which goal raised motivation and achievement?',o:[['Difficult but','attainable goals'],['Easier','goals'],['No difference','between them']],say:`<b>Difficult goals</b> enhanced motivation during self-regulated practice and achievement (Schunk, 1983a). Assuming people believe they can improve, higher goals lead to greater effort and persistence.`},
- {k:'g4',ic:'🗣️',c:['Same study. Some children hear from an adult "You can do this";','others hear that similar children completed that many problems.'],q:'Which kind of information promoted self-efficacy?',o:[['The adult\'s direct','"You can do this"'],['That similar children','had done it'],['Neither made','a difference']],say:`<b>Direct goal attainment information</b> ("You can do this") promoted self-efficacy (Schunk, 1983a).`},
- {k:'g5',ic:'✍️',c:['Children learn a strategy for writing paragraphs. Goals: learn the','strategy (process), write paragraphs (product), or do your best.','Half of the process group also gets feedback linking strategy to progress.'],q:'Which condition was most effective?',o:[['Process goal plus','progress feedback'],['Product goal:','write paragraphs'],['"Do your best"']],say:`<b>Process goal plus feedback</b> was the most effective, and the process goal alone brought some benefits. These children outperformed the product and general goal children on self-efficacy, writing achievement, self-evaluated progress and self-regulated strategy use (Schunk &amp; Swartz, 1993).`},
- {k:'g6',ic:'🗓️',c:['Six weeks after the writing programme, the researchers test again.'],q:'What did they find?',o:[['Gains held, and strategies','were used on new paragraphs'],['The gains had','disappeared'],['Only the product goal','group kept its gains']],say:`<b>Maintained and transferred.</b> Gains were maintained after 6 weeks, and children applied the self-regulated composing strategies to types of paragraphs they had not been taught.`},
- {k:'g7',ic:'🎯',c:['Teenage girls learn to throw darts. Goals: focus on the steps','(process), focus on the score (product), or first the steps and,','once they run automatically, the score (shifting).'],q:'Which goal led to the highest self-efficacy and performance?',o:[['The shifting','goal'],['The process goal','only'],['The product goal','only']],say:`<b>The shifting goal</b> (Zimmerman &amp; Kitsantas, 1997). In the first study, process-goal girls beat product-goal girls, and self-recording also helped; the second study replicated this and added the shifting goal, which did best of all.`}];
-SEQ('glScene','glOut',{title:'The goal lab: which goal works best?',hook:'Hook: near · hard · process first · then shift',unit:'Experiment',
- draw(S){const g=S.got;return B.map((b,j)=>BENCH(12+(j%2)*312,56+Math.floor(j/2)*100,304,94,b.t,b.bars,g[b.on]||S.end,{lw:122,gap:b.bars.length>3?14:17,bh:11})).join('')},
- rounds:R,end:['Near goals, challenging but attainable goals, learning the process','with progress feedback, then shifting to outcome goals.'],
- endOut:`<b>🏁 Goal setting is a key part of forethought.</b> The chapter reports these results without numbers, so the bars only show the order (illustrative heights). The shifting goal connects to the four levels: moving from following a strategy to adapting it is the step to self-regulation.`,
- extras:[]});
-})();
+PRED('glScene',{title:'The goal lab: predict which goal works best',hook:'Hook: close, hard, process, then shift',role:'Goal-setting studies in the chapter',
+ R:[{c:['Children practise subtraction. Goals: one set each session (proximal), all sets by the','last session (distant), or "work productively" (general).'],q:'Which gave the highest self-efficacy and achievement?',concept:'Proximal goals.',
+  o:[['One set each session (proximal)',1],['All sets by the end (distant)',0],['"Work productively" (general)',0]],
+  bars:[['Proximal',80,'#2f8a57','highest'],['Distant',45,'#c9cfd9','no benefit over general'],['General',45,'#c9cfd9','']],barNote:'Illustrative bars (Bandura &amp; Schunk, 1981).',
+  say:['The proximal goal gave the best self-regulated practice, self-efficacy and achievement; the','distant goal brought no benefit over the general goal.']},
+ {c:['Writing paragraphs: a process goal (learn the strategy), a product goal (write','paragraphs) or "do your best"; half the process group also gets progress feedback.'],q:'Which condition was most effective?',concept:'Process goals plus feedback.',
+  o:[['Process goal plus progress feedback',1],['Product goal',0],['"Do your best"',0]],
+  bars:[['Process + feedback',85,'#2f8a57','best'],['Process alone',65,'#a8854a','some benefit'],['Product',45,'#c9cfd9',''],['Do your best',40,'#c9cfd9','']],barNote:'Illustrative bars (Schunk &amp; Swartz, 1993).',
+  say:['Process goal plus feedback was most effective; gains held after 6 weeks and transferred to new','types of paragraphs.']},
+ {c:['Teenage girls learn darts: focus on the steps (process), on the score (product),','or first the steps and then the score (shifting).'],q:'Which goal led to the highest self-efficacy and performance?',concept:'Shifting goals.',
+  o:[['The shifting goal',1],['The product goal',0],['The process goal',0]],
+  bars:[['Shifting',85,'#2f8a57','highest'],['Process',65,'#a8854a',''],['Product',45,'#c9cfd9','']],barNote:'Illustrative bars (Zimmerman &amp; Kitsantas, 1997).',
+  say:['The shifting goal; process-goal girls beat product-goal girls, and self-recording also helped.']}],
+ end:['Proximal, difficult-but-attainable and process goals work best.','Shift from process to product once the steps run automatically.']});
+
 
 /* ---------- step 7c · feedback, self-evaluation, monitoring ---------- */
 (function(){
@@ -330,24 +300,21 @@ SEQ('mnScene','mnOut',{title:'Making progress visible',hook:'Hook: evaluate ofte
 })();
 
 /* ---------- step 8a · models ---------- */
-(function(){
-const G=[['m1','😞',['Pessimistic model','who persists','a long time'],'self-efficacy ↓'],['m2','🥇',['"You are more','competent than','the model"'],'more self-efficacy'],['m3','📃',['Model versus','written','instruction'],'both help; model more'],['m4','🧒',['Peer, adult','or no model'],'peers > adult > none'],['m5','😅',['Coping versus','mastery (a task','failed before)'],'coping > mastery'],['m6','👥',['Several models','instead of one'],'several models win'],['m7','📹',['Watching','yourself','on video'],'self-efficacy ↑'],['m8','✍️',['Writing revision:','coping, mastery,','or no model'],'coping>mastery>none']];
-const R=[
- {k:'m1',ic:'🧩',c:['Children watch an adult fail at a wire puzzle for a long time,','saying pessimistic things while trying.'],q:'What happened to the children\'s self-efficacy?',o:[['It went down'],['It went up'],['It did not change']],say:`<b>Down.</b> Children who observed a pessimistic model persist for a long time lowered their self-efficacy judgments (Zimmerman &amp; Ringle, 1981).`},
- {k:'m2',ic:'🔤',c:['College students solve anagrams and are told they did better than','a model, or the same. Then they watch the model fail.'],q:'Who kept the higher self-efficacy and persistence?',o:[['Those told they were','more competent'],['Those told they were','equally competent'],['No difference between','the two groups']],say:`<b>Told "more competent".</b> Students who heard they were better than the model kept higher self-efficacy and persisted longer than students who heard they were just as good (Brown &amp; Inouye, 1978).`},
- {k:'m3',ic:'➗',c:['Children learning division get either an adult model who says the','steps while solving, or written instruction.'],q:'What did Schunk (1981) find?',o:[['Both helped; modeling gave higher','achievement, more accurate beliefs'],['Only written','instruction helped'],['Neither had','any effect']],say:`<b>Both helped</b> self-efficacy, persistence and achievement, but modeling led to higher achievement and a more accurate match between self-efficacy and actual performance. A path analysis showed that self-efficacy affected persistence and achievement, and persistence raised achievement.`},
- {k:'m4',ic:'🧒',c:['Children watch a peer mastery model, a peer coping model, an adult','mastery model or no model solving subtraction problems.'],q:'Which models raised self-efficacy and achievement most?',o:[['The peer models','(mastery or coping)'],['The adult','model'],['No model','at all']],say:`<b>Peer models</b> increased self-efficacy and achievement better than the adult model and no model; the adult-model children outperformed the no-model children (Schunk &amp; Hanson, 1985).`},
- {k:'m5',ic:'🍰',c:['Now fractions, a task at which the children had not been','successful before. Peer coping or peer mastery models?'],q:'Which worked better?',o:[['Peer coping','models'],['Peer mastery','models'],['No difference']],say:`<b>Peer coping models</b> enhanced self-efficacy and achievement more than peer mastery models (Schunk, Hanson &amp; Cox, 1987). Coping models may be more effective when students have little task familiarity or previous learning difficulties.`},
- {k:'m6',ic:'👥',c:['Same research: several peer models instead of one.'],q:'How did multiple models do?',o:[['As well as one coping model,','better than one mastery model'],['Worse than one','mastery model'],['Only multiple coping','models helped']],say:`<b>Multiple models</b> (coping or mastery) did as well as one coping model and better than one mastery model: with several models, a learner is likely to find one who resembles her.`},
- {k:'m7',ic:'📹',c:['Children are videotaped solving problems and then watch their','own tapes before practising.'],q:'Compared with taped children who did not watch, and untaped ones?',o:[['Higher self-efficacy, motivation','and strategy use'],['No difference'],['Lower self-efficacy:','they saw their errors']],say:`<b>Self-modeling works</b> (Schunk &amp; Hanson, 1989): higher self-efficacy, motivation and self-regulated strategy use than children who were taped but did not watch, and children who were not taped.`},
- {k:'m8',ic:'✍️',c:['College students learn writing revision. They watch a coping model,','a mastery model or no model; some also get encouragement and feedback.'],q:'What was the order for writing skill and self-efficacy?',o:[['Coping > mastery','> no model'],['Mastery > coping','> no model'],['All models','equal']],say:`<b>Coping &gt; mastery &gt; no model</b> (Zimmerman &amp; Kitsantas, 2002); encouragement and feedback promoted skill and self-efficacy in every condition. The study tested the observation and emulation levels of the social-to-self progression.`}];
-SEQ('mdScene','mdOut',{title:'Who should a learner watch?',hook:'Hook: similar · struggling · several · yourself',unit:'Study',
- draw(S){const g=S.got;let s='';G.forEach((m,j)=>{const x=12+(j%4)*156,y=56+Math.floor(j/4)*100,on=g[m[0]]||S.end,cur=S.ans&&S.r.k===m[0];
-  s+=BX(x,y,148,92,on?'#e2f1e6':'#fff',cur?'#c9a96e':on?'#2f8a57':'#c9cfd9',cur?2.6:on?1.8:1.3,12)+`<text x="${x+22}" y="${y+28}" ${mid} font-size="19">${m[1]}</text>`+TL(x+40,y+20,m[2],'font-weight="700" font-size="10.5" fill="#34466b"',12.5)+(on?BX(x+6,y+60,136,26,'#fff','#2f8a57',1,8)+`<text x="${x+74}" y="${y+77}" ${mid} font-weight="700" font-size="10.5" fill="#2f8a57">${m[3]}</text>`:`<text x="${x+74}" y="${y+76}" ${mid} font-size="12" fill="#c9cfd9">result ?</text>`)});return s},
- rounds:R,end:['A struggling peer who recovers, several models, or watching yourself:','similarity to the model is what makes the difference.'],
- endOut:`<b>🏁 Models teach skills and convey that observers can succeed</b> if they follow the same sequence. Observing models is also how learners acquire self-evaluative standards, and similarity increases adoption. The chapter gives no numbers for these studies; the cards show the direction of each result.`,
- extras:[]});
-})();
+PRED('mdScene',{title:'Who should a learner watch? Predict the modeling studies',hook:'Hook: similar, coping, and yourself',role:'Modeling studies in the chapter',
+ R:[{c:['Children watch a peer mastery model, a peer coping model, an adult mastery model,','or no model solving subtraction problems.'],q:'Which models raised self-efficacy and achievement most?',concept:'Peer models.',
+  o:[['The peer models (mastery or coping)',1],['The adult model',0],['No model',0]],
+  bars:[['Peer models',80,'#2f8a57','highest'],['Adult model',60,'#a8854a',''],['No model',40,'#c9cfd9','']],barNote:'Illustrative bars (Schunk &amp; Hanson, 1985).',
+  say:['Peer models beat the adult model and no model; adult-model children beat no-model children.']},
+ {c:['Fractions, a task the children had not been successful at before: peer coping or','peer mastery models?'],q:'Which worked better?',concept:'Coping models.',
+  o:[['Peer coping models',1],['Peer mastery models',0],['No difference',0]],
+  bars:[['Coping',78,'#2f8a57','better'],['Mastery',58,'#a8854a','']],barNote:'Illustrative bars (Schunk, Hanson &amp; Cox, 1987).',
+  say:['Coping models enhanced self-efficacy and achievement more, perhaps because learners who have','struggled see themselves in a model who also struggles.']},
+ {c:['Children are videotaped solving problems and then watch their own tapes before','practising.'],q:'Compared with taped children who did not watch?',concept:'Self-modeling.',
+  o:[['Higher self-efficacy, motivation and strategy use',1],['Lower self-efficacy: they saw their mistakes',0],['No difference',0]],
+  bars:[['Watched own tape',78,'#2f8a57','higher'],['Taped, did not watch',50,'#c9cfd9','']],barNote:'Illustrative bars (Schunk &amp; Hanson, 1989).',
+  say:['Self-modeling raised self-efficacy, motivation and self-regulated strategy use.']}],
+ end:['Similar models work: peers, coping models, several models, and yourself.','Coping > mastery > no model for writing revision (Zimmerman &amp; Kitsantas, 2002).']});
+
 
 /* ---------- step 8b · self-talk ---------- */
 (function(){
@@ -368,71 +335,45 @@ SEQ('vbScene','vbOut',{title:'Talking yourself through it',hook:'Hook: own words
 })();
 
 /* ---------- step 9a · SRSD ---------- */
-(function(){
-const SG=[{k:'bk',ic:'📚',q:['learn the','tools'],nm:['1 · Develop','background','knowledge']},{k:'di',ic:'💬',q:['talk','about it'],nm:['2 · Discuss','it']},{k:'mo',ic:'🎬',q:['watch it','done'],nm:['3 · Model','it']},{k:'su',ic:'🤝',q:['do it','together'],nm:['4 · Support','it']},{k:'ip',ic:'🏁',q:['do it','alone'],nm:['5 · Independent','performance']}];
-SG.forEach((t,i)=>{t.x=12+i*124;t.y=56;t.w=118;t.h=104;t.c='#2f8a57';t.f='#e2f1e6'});
-const R=[
- {k:'s1',ic:'📚',c:['The teacher explains the two mnemonics, the students explain them','back and say why they matter, and they pick the seven parts out of','stories the teacher reads aloud.'],pick:'bk',say:`<b>1 · Develop background knowledge.</b> Students are introduced to the planning and story-writing mnemonics; the instructor reads stories aloud and has students pick out the seven parts.`},
- {k:'s2',ic:'💬',c:['Students keep picking out story parts, analyse their own stories','for all seven parts, and chart the number of parts and words.'],pick:'di',say:`<b>2 · Discuss it.</b> Students analyse stories, including their own, and complete charts graphing the number of parts and number of words.`},
- {k:'s3',ic:'🎬',c:['The teacher demonstrates: she thinks aloud ("What is my goal?") while','she writes a story on a planning sheet, taking ideas from the class.','Then the students make up their own self-statements.'],pick:'mo',say:`<b>3 · Model it.</b> The teacher explains and demonstrates POW and the seven-part strategy, verbalizing self-statements for problem definition, planning, self-evaluation, self-reinforcement and coping; students then create their own.`},
- {k:'s4',ic:'🤝',c:['Teacher and students write a story together with the mnemonics and','organizers, check all seven parts, and talk about how the strategies','helped.'],pick:'su',say:`<b>4 · Support it.</b> A collaborative writing experience. To develop beliefs about the importance of strategy use, the teacher asks students how the strategies helped them write better stories.`},
- {k:'s5',ic:'🏁',c:['A student writes a story alone from a prompt, then graphs her','story parts and words.'],pick:'ip',say:`<b>5 · Independent performance.</b> Students write independently and graph their own results: self-monitoring made concrete.`},
- {k:'s6',ic:'💬',c:['A student says to herself while writing: "I\'m almost done!"'],q:'Which type of self-statement is this?',o:[['Coping'],['Self-','reinforcement'],['Planning']],say:`<b>Coping.</b> The teacher modeled five types: problem definition ("What is my goal?"), planning ("What is my next step?"), self-evaluation ("Does that make sense?"), self-reinforcement ("I like that part!") and coping ("I'm almost done!").`},
- {k:'s7',ic:'🗓️',c:['Maintenance tests 3 and 6 weeks after the last stage.'],q:'What did they show?',o:[['The gains in story parts','and words were maintained'],['The gains had','disappeared'],['They were not','measured']],say:`<b>Maintained.</b> Students gained significantly in the number of story parts and words, and the gains held at 3 and 6 weeks. SRSD supports maintenance and generalization beyond the original setting.`}];
-SEQ('srsdScene','srsdOut',{title:'Self-Regulated Strategy Development: story writing',hook:'Hook: learn · discuss · watch · together · alone',unit:'Moment',
- draw(S){const op=openSet(S,R);let s=SG.map(t=>TILE(S,op.has(t.k)||S.end,t,{ty:52,icy:28,fs:11.2,lh:13.5})).join('');
-  s+=BX(12,172,400,80,'#fbf4e6','#c9a96e',1.6,14)+`<text x="24" y="192" font-weight="700" font-size="11.5" fill="#a8854a">✍️ WWW, What = 2, How = 2 · the seven parts</text>`+TL(24,210,['Who? Where? When? · What do they want to do?','What happens next? · How does it end? · How do they feel?'],'class="t-t" font-size="11.2"',17);
-  s+=BX(420,172,208,80,'#e3ecf7','#34466b',1.6,14)+`<text x="432" y="192" font-weight="700" font-size="11.5" fill="#34466b">📝 POW · planning</text>`+TL(432,210,['Pick my ideas','Organize my notes','Write and say more'],'class="t-t" font-size="11.2"',14);
-  return s},
- rounds:R,end:['From explaining and modeling to writing together to writing alone:','responsibility moves from the teacher to the student.'],
- endOut:`<b>🏁 SRSD</b> (Harris, Graham &amp; Mason, 2006) combines teacher modeling, collaborative practice and independent practice with faded scaffolding. In Reid and Lienemann (2006) the students had ADHD; sessions of 30 minutes continued until each could write a seven-part story alone.`,
- extras:[['🪜 And the four levels?',`Nobody has measured SRSD students against Zimmerman's four levels. Still, the descriptions show observation, emulation and self-control built in, and the results hint that many students may have reached the self-regulation level.`]]});
-})();
+ORD('srsdScene',{title:'Build an SRSD writing unit',hook:'Hook: five stages, from teacher to student',
+ R:[{q:'Order the stages of Self-Regulated Strategy Development for story writing',concept:'SRSD.',items:[
+   ['1 · Develop background knowledge','mnemonics introduced, story parts picked out','First, students learn the mnemonics and story parts.'],
+   ['2 · Discuss it','analyse stories, chart parts and words','Then they analyse stories, including their own.'],
+   ['3 · Model it','the teacher thinks aloud while writing','The teacher models after the discussion.'],
+   ['4 · Support it','write a story together','Collaborative writing follows modeling.'],
+   ['5 · Independent performance','write alone, graph own results','Independence comes last.']],
+  say:['Background → discuss → model → support → independent performance. Gains in story parts and','words were maintained at 3 and 6 weeks.']}],
+ end:['SRSD moves from teacher support to independent performance.','Self-statements: problem definition, planning, self-evaluation, self-reinforcement, coping.']});
+
 
 /* ---------- step 9b · self-reflection in mathematics ---------- */
-(function(){
-const F=[['🎚️','Compare your confidence','with your result'],['🔍','Explain the strategy','that did not work'],['🔧','Choose a more','effective strategy'],['💪','How sure are you for','a similar problem?']];
-const RS=[['x1','Instructor exams','trained > control'],['x2','Over-estimation bias','trained < control'],['x3','Gateway exam pass rate','+25 percentage points'],['x4','High vs low reflectors','high: better, less bias']];
-const R=[
- {k:'q1',ic:'🎓',c:['At-risk undergraduates in mathematics, mostly from minority groups,','often born abroad. Many say they are sure they can solve a problem,','and then get it wrong.'],q:'What is the problem the programme targets?',o:[['Poor calibration: over-','confident self-efficacy'],['Low self-efficacy:','they lack confidence'],['Low interest in','mathematics']],say:`<b>Over-confidence.</b> Many reported overly confident self-efficacy, which can hinder adaptive responses to feedback. The calibration of self-efficacy with actual performance is a particular problem among students who struggle academically (Pajares &amp; Kranzler, 1995).`},
- {k:'q2',ic:'🎲',c:['How were students placed in the self-reflection classes or in','traditional classes?'],q:'The design:',o:[['Random assignment:','a true experiment'],['Students chose','their classes'],['Only the best students','got the training']],say:`<b>A randomized controlled design.</b> Students were randomly assigned to classes, so the effects can be interpreted causally. The programme combined instructor modeling of error correction, self-reflection forms after quizzes, and extra quiz points for completing the forms.`},
- {k:'x1',ic:'📝',c:['After a semester: the self-reflection classes versus the control','classes on the instructors\' mathematics exams.'],q:'Prediction:',o:[['The trained students','scored higher'],['No difference'],['The control students','scored higher']],say:`<b>Higher.</b> Students in the self-reflection training group outperformed the control group on instructor-developed mathematics examinations.`},
- {k:'x2',ic:'🎚️',c:['And their confidence before solving, and their self-evaluations after?'],q:'Prediction:',o:[['Less over-estimation,','before and after'],['More over-','estimation'],['No change in','their bias']],say:`<b>Less bias.</b> The trained students displayed less over-estimation in their task-specific self-efficacy before solving problems and in their self-evaluations after solving them.`},
- {k:'x3',ic:'🚪',c:['A national gateway examination in mathematics.'],q:'How much higher was the pass rate of the trained students?',o:[['25 percentage','points'],['5 percentage','points'],['It was','lower']],say:`<b>+25 percentage points</b> compared with the control group: the self-reflection training increased students' pass rate on the national gateway examination by 25 percentage points.`},
- {k:'x4',ic:'🧾',c:['Within the trained classes, students used the forms very','differently: some reflected a lot, others little.'],q:'What did high self-reflectors show?',o:[['Higher exam scores, less','over-estimation'],['No difference from','low self-reflectors'],['More over-estimation:','they doubted less']],say:`<b>As hypothesized.</b> Students who used the forms a lot did better on the periodic and final exams than students who used them little, and over-estimated themselves less.`},
- {k:'q3',ic:'📏',c:['How large were the effects of the training on achievement?'],q:'The chapter reports them as:',o:[['Statistically large','or near large'],['Small but','reliable'],['Not statistically','significant']],say:`<b>Large or near large</b> (Cohen, 1988). Self-regulation instructors produced significantly higher mathematics achievement than conventional instructors, and because students were randomly assigned, these are causal effects.`}];
-SEQ('refScene','refOut',{title:'Errors as a start, not an end',hook:'Hook: compare · explain · choose better · how sure now?',unit:'Question',
- draw(S){const g=S.got;let s=BX(12,56,300,196,'#fff','#c9cfd9',1.4,14)+`<text x="162" y="76" ${mid} class="t-b" font-size="12">🧾 THE QUIZ REFLECTION FORM</text>`;
-  F.forEach((f,j)=>{const y=86+j*41;s+=BX(24,y,276,35,'#f6eedd','#e2d3b1',1,10)+`<text x="44" y="${y+23}" ${mid} font-size="16">${f[0]}</text><text x="64" y="${y+15}" font-size="11" font-weight="700" fill="#34466b">${f[1]}</text><text x="64" y="${y+29}" font-size="10.5" fill="#6b7280">${f[2]}</text>`});
-  s+=BX(322,56,306,196,'#fff','#c9cfd9',1.4,14)+`<text x="475" y="76" ${mid} class="t-b" font-size="12">📊 THE RESULTS</text>`;
-  RS.forEach((r,j)=>{const y=86+j*41,on=g[r[0]]||S.end;s+=BX(334,y,282,35,on?'#e2f1e6':'#f7f5f0',on?'#2f8a57':'#e3e0d8',on?1.6:1,10)+`<text x="346" y="${y+15}" font-size="11" font-weight="700" fill="#34466b">${r[1]}</text><text x="346" y="${y+29}" font-size="10.5" font-weight="${on?700:400}" fill="${on?'#2f8a57':'#b0b6bf'}">${on?r[2]:'?'}</text>`});
-  return s},
- rounds:R,end:['Hold your confidence against your result, explain the error, choose a','better strategy: a randomized experiment with large effects.'],
- endOut:`<b>🏁 Self-reflection training</b> (Zimmerman, Moylan, Hudesman, White &amp; Flugman, 2011) targeted the self-reflection phase of the cycle and taught students to see errors as opportunities for further learning. Because students were randomly assigned, the chapter interprets its effects as causal.`,
- extras:[]});
-})();
+PRED('refScene',{title:'Predict the self-reflection training results',hook:'Hook: errors as a start, not an end',role:'Zimmerman et al. (2011)',
+ R:[{c:['At-risk undergraduates are randomly assigned to self-reflection classes or','traditional classes in mathematics.'],q:'Who scored higher on the instructors\' exams?',concept:'A randomized experiment.',
+  o:[['The self-reflection classes',1],['The traditional classes',0],['No difference',0]],
+  bars:[['Self-reflection classes',75,'#2f8a57','higher'],['Traditional classes',55,'#c9cfd9','']],barNote:'Illustrative bars: effects were large or near large.',
+  say:['The trained students outperformed the control group; because of random assignment, the effect','can be interpreted causally.']},
+ {c:['Same study: the national gateway examination in mathematics.'],q:'How much higher was the trained students\' pass rate?',concept:'The gateway exam.',
+  o:[['25 percentage points',1],['2 percentage points',0],['No difference',0]],
+  bars:[['Pass-rate gain',25,'#2f8a57','+25 points']],max:40,barNote:'As reported in the chapter.',
+  say:['The self-reflection training increased the pass rate by 25 percentage points.']},
+ {c:['Their confidence before solving problems, and their self-evaluations after.'],q:'Predict.',concept:'Calibration.',
+  o:[['Less over-estimation, before and after',1],['More over-confidence',0],['No change',0]],
+  bars:[['Over-estimation: control',65,'#c0392b',''],['Over-estimation: trained',40,'#2f8a57','less']],barNote:'Illustrative bars.',
+  say:['The trained students over-estimated themselves less before and after solving; high','self-reflectors also scored higher on exams.']}],
+ end:['Self-reflection training improved achievement and calibration.','Errors became a start for learning, not an end.']});
+
 
 /* ---------- step 10 · shown or still open ---------- */
-(function(){
-const SH=['o','s'];const OP=[['Shown by research','in this chapter'],['Still an','open question']];
-const C=[['c1','s','Self-monitoring alone can improve behaviour'],['c2','o','Teach strategies directly, or let children construct them?'],['c3','s','Process goals + progress feedback beat product goals'],['c4','o','Self-regulation works the same in every culture?'],['c5','o','Which strategies help most when learning online?'],['c6','s','Self-reflection training raised at-risk students\' achievement'],['c7','o','How parents shape self-regulation over the years'],['c8','o','Is self-reinforcement better than teacher reinforcement?']];
-const R=C.map(c=>({k:c[0],ic:c[1]==='s'?'📗':'🔭',c:[/[?]$/.test(c[2])?c[2]:c[2]+'.'],q:'Shown by the research in this chapter, or still open?',o:c[1]==='s'?[OP[0],OP[1]]:[OP[1],OP[0]],say:({
- c1:`<b>Shown.</b> Self-monitoring can, by itself, lead to behavioural improvements (Belfiore &amp; Hornyak, 1998); in Sagotsky et al. (1978) it raised time on task and achievement.`,
- c2:`<b>Open.</b> The authors ask whether children are better off being taught self-regulation strategies or being helped to build their own. The authors propose comparing direct and constructivist teaching, with peers as teachers in the direct approach to control for the type of model.`,
- c3:`<b>Shown</b> in Schunk and Swartz (1993): process goal plus progress feedback was the most effective condition, with gains maintained after 6 weeks.`,
- c4:`<b>Open, and the assumption is unwarranted.</b> Earliest studies were Western; people in different cultures may not hold the same meanings for the elements of self-regulated learning. Chinese and Japanese students, for example, do well in structured situations but may not display high self-regulation in less structured ones.`,
- c5:`<b>Open.</b> Computer-based environments lack the external controls of classrooms. Researchers must determine which self-regulation strategies help, how to teach them and how to raise students' motivation to use them.`,
- c6:`<b>Shown</b> by a randomized experiment (Zimmerman et al., 2011), with large or near large effects.`,
- c7:`<b>Open.</b> Parents vary widely in how much they use and teach self-regulatory skills; longitudinal research is needed on how they stress, encourage and reward self-regulation as children develop.`,
- c8:`<b>Unclear, so open.</b> It is unclear whether self-reinforcement is more effective than externally administered reinforcement; the reinforcement may be more important than its agent (step 3).`})[c[0]]}));
-SEQ('fdScene','fdOut',{title:'Shown, or still open?',hook:'Hook: a good chapter also says what it does not know',unit:'Claim',
- draw(S){const g=S.got;let s=BX(12,56,304,196,'#e2f1e6','#2f8a57',1.6,14)+`<text x="164" y="78" ${mid} class="t-ok" font-size="12.5">📗 SHOWN IN THIS CHAPTER</text>`+BX(324,56,304,196,'#f6eedd','#c9a96e',1.6,14)+`<text x="476" y="78" ${mid} class="t-g" font-size="12.5">🔭 STILL OPEN</text>`;
-  const n={s:0,o:0};C.forEach(c=>{if(!(g[c[0]]||S.end))return;const i=n[c[1]]++,x=c[1]==='s'?22:334,y=88+i*32;s+=BX(x,y,284,29,'#fff',c[1]==='s'?'#2f8a57':'#c9a96e',1,9)+TL(x+10,y+12,wrap(c[2],48),'font-size="10.5" fill="#2f3542"',12)});return s},
- rounds:R,end:['Shown: monitoring, goals with feedback, models, and two programmes that work.','Open: teach or construct, the home, the curriculum, culture, technology.'],
- endOut:`<b>🏁 The conclusion.</b> Self-regulation is now a central topic in research on how people learn; each theoretical perspective has implications for research and practice, and the authors expect more intervention studies to show how best to improve self-regulatory skills.`,
- extras:[]});
-function wrap(t,n){const w=t.split(' '),out=[''];w.forEach(x=>{if((out[out.length-1]+' '+x).trim().length>n)out.push(x);else out[out.length-1]=(out[out.length-1]+' '+x).trim()});return out.slice(0,2)}
-})();
+JUDGE('fdScene',{title:'Shown, or still open?',hook:'Hook: know what the research has settled',role:'The chapter\'s future directions',q:'What is the status of this claim?',
+ cats:[['study','🔬 Shown by research in this chapter','#2f8a57','#e2f1e6'],['theory','❓ Still an open question','#a8854a','#f6eedd'],['wrong','✗ Not what the chapter says','#c0392b','#fbecea']],
+ R:[{claim:['Self-monitoring alone can improve behaviour.'],a:'study',concept:'Self-monitoring.',why:['Belfiore and Hornyak (1998); in Sagotsky et al. (1978) it raised time on task and achievement.']},
+ {claim:['Teaching strategies directly is better than letting','children construct their own.'],a:'theory',concept:'Open.',why:['The authors ask which is better and propose comparing direct and constructive approaches.']},
+ {claim:['Self-reflection training raised at-risk students\'','achievement.'],a:'study',concept:'Zimmerman et al. (2011).',why:['A randomized experiment with large or near large effects.']},
+ {claim:['Self-regulation works the same way in every culture.'],a:'wrong',concept:'Unwarranted.',why:['The authors call this assumption unwarranted; which strategies each culture uses still','needs research.']},
+ {claim:['Self-reinforcement has been shown to beat','teacher reinforcement.'],a:'wrong',concept:'Unclear.',why:['It is unclear whether self-reinforcement is more effective; the reward may matter more than','who gives it.']},
+ {claim:['Which self-regulation strategies help most','when learning online.'],a:'theory',concept:'Open.',why:['Online environments lack classroom controls; researchers must still find which strategies help.']}],
+ end:['Shown: self-monitoring, process goals with feedback, self-reflection training.','Open: direct vs constructed strategies, culture, online learning, parents.']});
+
 
 /* ---------- teaching extras per step ---------- */
 Object.assign(TT,{
