@@ -30,7 +30,7 @@ ttcode=ttcode.replace(a1,"if(d.fit)st.querySelectorAll('.vq').forEach(vq=>{if(vq
 assert "if(!anchor)return;" in ttcode and "wrap.innerHTML=h;anchor.after(wrap)" in ttcode
 ttcode=ttcode.replace("if(!anchor)return;","").replace("wrap.innerHTML=h;anchor.after(wrap)","wrap.innerHTML=h;if(anchor)anchor.after(wrap);else{const g=st.querySelector(':scope>.gotrow')||st.querySelector(':scope>.snav');if(g)g.before(wrap);else st.appendChild(wrap)}")
 helpers=L(405,445)
-scenes=open('scenes.js',encoding='utf-8').read()+'\n'+open('scenes2.js',encoding='utf-8').read()+(('\n'+open('scenes3.js',encoding='utf-8').read()) if os.path.exists('scenes3.js') else '')+'\n'+open('scenes4.js',encoding='utf-8').read()
+scenes=open('act.js',encoding='utf-8').read()+'\n'+open('scenes.js',encoding='utf-8').read()+'\n'+open('scenes2.js',encoding='utf-8').read()+(('\n'+open('scenes3.js',encoding='utf-8').read()) if os.path.exists('scenes3.js') else '')+'\n'+open('scenes4.js',encoding='utf-8').read()
 side=L(1423,1431)
 gl=between(full,"let gpop=document.getElementById('gpop')","/* ---------- From zero")
 zero=between(full,"$$('.walk').forEach(w=>{const id=w.id.slice(2);$$('.step',w).forEach((st,i)=>{const z=ZERO[","/* ---------- My notebook").replace("t.closest('#w-r-craft,#w-r-play')","t.closest('#w-r-mot,#w-r-prac')")
