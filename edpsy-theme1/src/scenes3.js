@@ -1,22 +1,21 @@
 /* ================= THEME 1 · READING 3 · DISTRIBUTED PRACTICE (Gerbier & Toppino, 2015) ================= */
 
 /* ---------- step 1 · massed or spaced ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📅',c:['Lucas studies his history lesson for 3 hours the evening before','the test. Sofia studies 1 hour on three days of the same week (our case).'],q:'Which is spaced (distributed) practice?',o:[['Sofia\'s plan'],['Lucas\'s plan'],['Both: they study','equally long']],say:`<b>Sofia:</b> same total time, but repeated after gaps. Lucas's plan is massed.`},
- {k:'b',ic:'🏫',c:['High-school vocabulary: one 30-minute session versus three','10-minute sessions over 3 days. Test after four days.'],q:'Predict the result.',o:[['35% better retention','after spacing'],['No difference: same','total time'],['Better after one','long session']],say:`<b>35% better</b> after spacing (Bloom &amp; Shuell, 1981): the effect holds in real school tasks.`},
- {k:'c',ic:'👶',c:['Has the spacing effect been found in children?'],q:'Choose.',o:[['From infancy (5 months)','through school age'],['Only from secondary','school onwards'],['Only in adults']],say:`<b>Across the lifespan:</b> infants, preschool, elementary and middle school, and the elderly.`},
- {k:'d',ic:'🐝',c:['Fruit flies, sea slugs, bees and rodents also show it.','What do the authors conclude?'],q:'Choose.',o:[['It reflects a fundamental','principle of memory'],['It is a trick of','human study habits'],['Animal results do not','apply to memory']],say:`<b>A fundamental principle,</b> probably shaped by evolution, which needs a very general explanation.`},
- {k:'e',ic:'⚖️',c:['Two spaced presentations versus two massed ones: how','much more effective can spacing be?'],q:'Choose.',o:[['Can be twice as','effective'],['About 5% more'],['Ten times more']],say:`<b>Can be twice as effective</b> (p. 50), for words, pictures, texts, motor skills, grammar, maths and more.`}];
-SEQ('dpQScene','dpQOut',{title:'Cram it, or spread it?',hook:'Hook: same time, different schedule',unit:'Finding',
- draw(S){let s='';const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];D.forEach((d,i)=>{s+=`<text x="${150+i*66}" y="62" ${mid} font-size="10.5" font-weight="700" fill="#6b7280">${d}</text>`});
-  const lane=(y,lab,cells,col,bg)=>{let t=`<text x="20" y="${y+20}" font-weight="700" font-size="11.5" fill="${col}">${lab}</text>`;D.forEach((d,i)=>{const n=cells[i];t+=BX(122+i*66,y,56,30,n?bg:'#fff',n?col:'#e8e1d3',1.2,8)+(n?`<text x="${150+i*66}" y="${y+20}" ${mid} font-size="11" font-weight="700" fill="${col}">${n}</text>`:'')});return t};
-  s+=lane(70,'📕 Lucas',[0,0,0,0,0,'3 h',0],'#c0392b','#fbecea')+lane(110,'📗 Sofia',['1 h',0,'1 h',0,'1 h',0,0],'#2f8a57','#e2f1e6');
-  [['b','🏫 +35% (Bloom & Shuell)'],['c','👶 infants to elderly'],['d','🐝 a fundamental principle'],['e','⚖️ can be ×2']].forEach((r,i)=>{s+=PIL(14+(i%2)*312,158+Math.floor(i/2)*34,300,DONE(S,r[0])?r[1]:'?',DONE(S,r[0])?'#34466b':'#b0b6bf',DONE(S,r[0])?'#e3ecf7':'#fff')});
-  return s+`<text x="320" y="250" ${mid} class="t-s">Our week planner · findings from pp. 49–50</text>`},
- rounds:R,end:['Spacing beats massing for almost every material, age and species,','with the same total study time.'],
- endOut:`<b>🏁 Distributed practice:</b> short sessions repeated after gaps, instead of the same time in one block.`,extras:[]});
-})();
+PRED('dpQScene',{title:'Cram it, or spread it? Predict',hook:'Hook: same time, different schedule',role:'Gerbier & Toppino (2015)',
+ R:[{c:['High-school vocabulary: one 30-minute session vs three 10-minute sessions over','3 days. Test after four days (Bloom &amp; Shuell, 1981).'],q:'Predict the result.',concept:'Spacing in school.',
+  o:[['35% better retention after spacing',1],['No difference: same total time',0],['Better after the single session',0]],
+  bars:[['Gain from spacing',35,'#2f8a57','35% better']],max:50,barNote:'As reported.',
+  say:['35% better retention after spacing: the effect holds in real school tasks.']},
+ {c:['Two spaced presentations versus two massed ones.'],q:'How much more effective can spacing be?',concept:'Size.',
+  o:[['It can be twice as effective',1],['At most 5% better',0],['It is usually worse',0]],
+  bars:[['Massed',40,'#c9cfd9',''],['Spaced',80,'#2f8a57','up to twice as effective']],barNote:'Illustrative bars (p. 50).',
+  say:['Spacing can be twice as effective; the effect holds for words, pictures, texts, motor skills,','grammar, maths and more (p. 50).']},
+ {c:['Fruit flies, sea slugs, bees and rodents also show the spacing effect; so do','infants (e.g., at 5 months).'],q:'What do the authors conclude?',concept:'A fundamental principle.',
+  o:[['It reflects a fundamental principle of memory',1],['It is a classroom artefact',0],['It only works for adults',0]],
+  bars:[['Species and ages showing it',90,'#2f8a57','very many']],barNote:'Illustrative bar.',
+  say:['A fundamental principle, probably shaped by evolution, which needs a very general explanation.']}],
+ end:['Same total time, spread out: much better retention.','The spacing effect appears across species and the lifespan.']});
+
 
 /* ---------- step 2 · deficient processing ---------- */
 (function(){
@@ -71,23 +70,15 @@ SEQ('dpDaysScene','dpDaysOut',{title:'Minutes or days: what changes?',hook:'Hook
 })();
 
 /* ---------- step 5 · inverted U (Fig. 2 inspired) ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📆',c:['Test 168 days after the second session; gaps of 0, 1, 7,','28, 84 or 168 days (Cepeda et al., 2009, Exp. 2).'],q:'Which gap was best?',o:[['28 days'],['168 days'],['0 days']],say:`<b>28 days:</b> more spacing helped up to a point, then memory declined. An inverted U.`},
- {k:'b',ic:'7️⃣',c:['Test 7 days later (Cepeda et al., 2008).'],q:'Which gap is best?',o:[['1 day'],['21 days'],['0 days']],say:`<b>1 day</b> for a 7-day retention interval.`},
- {k:'c',ic:'🗓️',c:['Test 350 days later (Cepeda et al., 2008).'],q:'Which gap is best?',o:[['21 days'],['1 day'],['105 days']],say:`<b>21 days:</b> the peak moves right when you need to remember longer.`},
- {k:'d',ic:'⚠️',c:['Which mistake costs more: a gap too short or a gap too long?'],q:'Choose.',o:[['Too short'],['Too long'],['They cost the same']],say:`<b>Too short:</b> longer-than-optimal gaps are less harmful than spacing too little.`},
- {k:'e',ic:'🎒',c:['A student only cares about a test tomorrow morning.'],q:'What fits the evidence?',o:[['Short intervals can work','for a very short test delay'],['Wait 21 days before','reviewing'],['Spacing always wins,','whatever the test date']],say:`<b>Short gaps for short retention:</b> cramming can serve tomorrow's grade, not long-term memory.`}];
-const curve=(peak,top,c,lab,on,wl,wr,base,baseR)=>{const x0=60,x1=600,pts=[];for(let i=0;i<=54;i++){const x=x0+(x1-x0)*i/54,w=x<peak?wl:wr,g=Math.exp(-Math.pow((x-peak)/w,2));const b=x<peak?base:baseR;pts.push(`${x.toFixed(1)},${(b-(b-top)*g).toFixed(1)}`)}return `<polyline points="${pts.join(' ')}" fill="none" stroke="${on?c:'#d9d4c8'}" stroke-width="${on?3:1.5}" stroke-dasharray="${on?'':'4 4'}"/>`+(on?`<circle cx="${peak}" cy="${top}" r="6" fill="${c}"/><text x="${peak+10}" y="${top+(peak>200?22:-8)}" font-size="10.5" font-weight="700" fill="${c}">${lab}</text>`:'')};
-SEQ('dpLagScene','dpLagOut',{title:'Find the best gap',hook:'Hook: needed longer, space wider',unit:'Question',
- draw(S){let s=`<line x1="60" y1="200" x2="600" y2="200" stroke="#9aa1ad"/><line x1="60" y1="60" x2="60" y2="200" stroke="#9aa1ad"/><text x="330" y="218" ${mid} font-size="10.5" fill="#6b7280">gap between study sessions →</text><text x="22" y="130" ${mid} font-size="10.5" fill="#6b7280" transform="rotate(-90 22 130)">% recalled</text>`;
-  s+=curve(110,78,'#2f8a57','7-day test: best gap 1 day',DONE(S,'b')||S.end,40,280,175,138);
-  s+=curve(300,122,'#34466b','350-day test: best gap 21 days',DONE(S,'c')||S.end,150,330,192,178);
-  if(DONE(S,'d'))s+=`<text x="70" y="194" font-size="10.5" fill="#c0392b" font-weight="700">too short: steep loss</text><text x="590" y="194" text-anchor="end" font-size="10.5" fill="#a8854a" font-weight="700">too long: gentler loss</text>`;
-  return s+PIL(14,232,300,DONE(S,'a')?'📆 168-day test: best gap 28 days':'Cepeda 2009: ?',DONE(S,'a')?'#6d5a9e':'#b0b6bf',DONE(S,'a')?'#efeaf7':'#fff')+PIL(326,232,300,DONE(S,'e')?'🎒 cramming: only for a test very soon':'cramming: ?',DONE(S,'e')?'#a8854a':'#b0b6bf',DONE(S,'e')?'#f6eedd':'#fff')},top:270,
- rounds:R,end:['There is a best gap, it grows with how long you need to remember,','and spacing too little costs more than spacing too much.'],
- endOut:`<b>🏁 Inspired by Fig. 2 (p. 53):</b> curve shapes are illustrative (our drawing, x-axis not to scale); the best gaps (1 and 21 days) are those reported.`,extras:[]});
-})();
+GRAPH('dpLagScene',{title:'Find the best gap',hook:'Hook: an inverted U that moves right',
+ R:[{c:['Cepeda et al. (2009, Exp. 2): test 168 days after the second session; gaps of 0, 1,','7, 28, 84 or 168 days between sessions. Bars: final recall.'],q:'Which graph fits their finding?',a:2,concept:'An inverted U.',
+   g:[{bars:[['0',75,'#34466b'],['1',65,'#34466b'],['7',55,'#34466b'],['28',45,'#34466b'],['84',35,'#34466b'],['168',25,'#34466b']]},{bars:[['0',20,'#34466b'],['1',30,'#34466b'],['7',40,'#34466b'],['28',50,'#34466b'],['84',60,'#34466b'],['168',70,'#34466b']]},{bars:[['0',25,'#34466b'],['1',40,'#34466b'],['7',55,'#34466b'],['28',70,'#2f8a57','best'],['84',62,'#34466b'],['168',55,'#34466b']]}],
+   say:['28 days was best: more spacing helped up to a point, then memory declined, an inverted U.','Too short a gap costs more than too long a gap.'],note:'Illustrative heights; the best gap (28 days) is as reported.'},
+  {c:['Cepeda et al. (2008): the best gap for a test after 7 days vs after 350 days.','Bars: best gap in days.'],q:'Which graph fits?',a:0,concept:'The peak moves right.',
+   g:[{max:25,bars:[['7-day test',1,'#34466b','1 day'],['350-day test',21,'#2f8a57','21 days']]},{max:25,bars:[['7-day test',21,'#34466b','21 days'],['350-day test',1,'#2f8a57','1 day']]},{max:25,bars:[['7-day test',7,'#34466b','7 days'],['350-day test',7,'#2f8a57','7 days']]}],
+   say:['1 day for a 7-day retention interval, 21 days for 350 days: the longer you must remember,','the longer the best gap.'],note:'Values as reported.'}],
+ end:['The best gap grows with how long you need to remember.','When unsure, err on the long side: too short costs more.']});
+
 
 /* ---------- step 6 · which theory ---------- */
 (function(){
@@ -121,18 +112,14 @@ SEQ('dpReconScene','dpReconOut',{title:'Does remembering change a memory?',hook:
 })();
 
 /* ---------- step 8 · education ---------- */
-(function(){
-const R=[
- {k:'a',ic:'👩‍🏫',c:['A teacher reviews all material once, in the last week of the','semester (our case).'],q:'Judge it.',o:[['Weak: recent material is reviewed','after a short gap, all of it rarely'],['Ideal: one big review','at the end'],['Fine: reviews do','not matter']],say:`<b>Weak:</b> better several review periods spread over the course, at the longest workable gaps.`},
- {k:'b',ic:'❓',c:['A teacher starts each lesson with a short quiz on last lesson,','then summarizes it (our case).'],q:'Judge it.',o:[['Strong: spacing plus','effortful retrieval'],['Weak: quizzes only','measure knowledge'],['Weak: summaries','should come first']],say:`<b>Strong:</b> a quiz before the summary adds retrieval; questions help even when answers are wrong, if followed by the answer.`},
- {k:'c',ic:'📚',c:['A teacher gives cumulative quizzes and homework that mixes','old and new material (our case).'],q:'Judge it.',o:[['Strong: it schedules','spaced practice'],['Weak: old material','distracts'],['Weak: tests cause','cramming']],say:`<b>Strong:</b> rare tests invite cramming; cumulative ones keep older material coming back.`},
- {k:'d',ic:'🧑‍🎓',c:['A student tests herself straight after studying, scores 100%,','and stops reviewing (our case).'],q:'Judge it.',o:[['Two traps: tested too soon, and','perfect is not permanent'],['Good: 100% means','learned'],['Good: self-testing','is always optimal']],say:`<b>Two traps:</b> self-test after a delay, and keep reviewing even after learning seems complete.`},
- {k:'e',ic:'📈',c:['A young learner forgets fast. Which schedule fits (our case)?'],q:'Choose.',o:[['Expanding: short first','gaps, then longer'],['One long gap from','the start'],['Massed practice only']],say:`<b>Expanding schedule:</b> secure retrieval first, then bridge longer gaps; useful when forgetting is fast or ability is limited.`}];
-SEQ('dpEduScene','dpEduOut',{title:'Does this plan follow the evidence?',hook:'Hook: schedule it, test it, come back',unit:'Plan',
- draw(S){return ROWS(S,[['a','👩‍🏫 One big review','spread several reviews instead','#c0392b','#fbecea',190,'verdict: ?'],['b','❓ Quiz, then summary','spacing plus effortful retrieval','#2f8a57','#e2f1e6',190,'verdict: ?'],['c','📚 Cumulative tests','keep older material returning','#2f8a57','#e2f1e6',190,'verdict: ?'],['d','🧑‍🎓 Test once, stop','delay the test; keep reviewing','#c0392b','#fbecea',190,'verdict: ?'],['e','📈 Fast forgetting','expanding schedule','#34466b','#e3ecf7',190,'schedule: ?']],56,32,6)+`<text x="320" y="252" ${mid} class="t-s">Our cases · recommendations pp. 56–57</text>`},
- rounds:R,end:['Avoid massing, space widely, test with effort, and keep coming back;','start with shorter gaps when forgetting is fast.'],
- endOut:`<b>🏁 Three recommendations:</b> avoid massed practice; make gaps as long as possible; include practice tests.`,extras:[]});
-})();
+JUDGE('dpEduScene',{title:'Does this plan follow the evidence?',hook:'Hook: spacing plus retrieval, at workable gaps',role:'Gerbier & Toppino (2015)',q:'How does this plan fit the evidence?',
+ cats:[['study','✅ Follows the evidence','#2f8a57','#e2f1e6'],['theory','⚠ Weak: against the evidence','#c0392b','#fbecea'],['wrong','✗ Not covered by the reading','#6b7280','#f1f2f4']],
+ R:[{claim:['A teacher reviews all material once, in the last','week of the semester.'],a:'theory',concept:'Weak.',why:['Recent material gets a short gap and all of it is reviewed rarely; better several spread reviews.']},
+ {claim:['Each lesson starts with a short quiz on the last','lesson, then a summary.'],a:'study',concept:'Strong.',why:['Spacing plus effortful retrieval; questions help even when answers are wrong, if followed by','the answer.']},
+ {claim:['Cumulative quizzes and homework that mix old','and new material.'],a:'study',concept:'Strong.',why:['Cumulative tests keep older material coming back; rare tests invite cramming.']},
+ {claim:['A student tests herself right after studying,','scores 100% and stops reviewing.'],a:'theory',concept:'Two traps.',why:['Self-test after a delay, and keep reviewing even after learning seems complete.']},
+ {claim:['For a learner who forgets fast: short first gaps,','then longer ones.'],a:'study',concept:'Expanding schedule.',why:['Secure retrieval first, then bridge longer gaps; useful when forgetting is fast.']}],
+ end:['Spread reviews, quiz before summarising, keep it cumulative.','Self-test after a delay; perfect today is not permanent.']});
 
 Object.assign(TT,{
 'dp-1':{fit:'The theme asks how to study effectively. This reading adds when to study.',

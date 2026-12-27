@@ -70,21 +70,21 @@ SEQ('icapChainScene','icapChainOut',{title:'Table 2: from mode to outcome',hook:
 })();
 
 /* ---------- step 5 · evidence order ---------- */
-(function(){
-const BARS=[['a',['read','highlight','graph','graph + peer'],[1,2,3,4],'Menekse et al. 2013'],['b',['listen','summarize','explain'],[1,2,3],'Coleman et al. (1997)'],['c',['read','summarize','draw diagram'],[1,2,3],'Gobert & Clement (1999)']];
-const R=[
- {k:'a',ic:'🔬',c:['Materials science: read a text / read and highlight /','interpret a graph / interpret the graph with a peer.'],q:'Which learned most?',o:[['Interpreting the','graph with a peer'],['Reading and','highlighting'],['Interpreting the','graph alone']],say:`<b>Interactive won,</b> then constructive, active and passive, with gains rising about 8 to 10% per mode (Figure 2).`},
- {k:'b',ic:'🧬',c:['Evolution, groups of three rotating roles: listen to a','peer / summarize / explain the material.'],q:'Which role learned most?',o:[['Explaining'],['Summarizing'],['Listening']],say:`<b>Explaining (constructive)</b> beat summarizing (active, many summaries did not go beyond the text), which beat listening (passive), on near and far transfer (Figure 3).`},
- {k:'c',ic:'🌋',c:['Plate tectonics: only read the text / write a summary /','draw diagrams from the text.'],q:'What order did the results show?',o:[['Draw > summarize','> read'],['Summarize > draw','> read'],['All three equal']],say:`<b>Draw &gt; summarize &gt; read,</b> on spatial and causal knowledge (Gobert &amp; Clement, 1999).`},
- {k:'d',ic:'🧐',c:['How were the conditions of most of these studies','assigned to ICAP modes?'],q:'Choose.',o:[['The conditions were classified','into modes afterwards'],['The results cannot','be used at all'],['They prove the','knowledge processes']],say:`<b>Reinterpreted:</b> the authors classify existing conditions into modes ("can be interpreted"). The order fits ICAP; the processes stay hypothetical.`}];
-SEQ('icapEvidScene','icapEvidOut',{title:'Does learning climb from P to I?',hook:'Hook: predict the winner',unit:'Study',
- draw(S){let s='';BARS.forEach((b,i)=>{const on=DONE(S,b[0]),x=14+i*206,w=196,n=b[1].length,bw=(w-24)/n-6;s+=BX(x,52,w,170,'#fff',on?'#34466b':'#c9cfd9',1.3,12)+`<text x="${x+w/2}" y="70" ${mid} font-weight="700" font-size="10" fill="#34466b">${b[3]}</text>`;
-  b[1].forEach((l,j)=>{const bx=x+12+j*(bw+6),h=on?24+b[2][j]*28:14,col=MODES[n===4?j:j][3];s+=BX(bx,196-h,bw,h,on?col:'#f3f1ec','none',0,4)+`<text x="${bx+bw/2}" y="212" ${mid} font-size="9.5" fill="#6b7280">${l}</text>`})});
-  s+=PIL(14,226,612,DONE(S,'d')?'🧐 mostly reinterpreted studies: support for the order, not the processes':'what kind of evidence: ?',DONE(S,'d')?'#a8854a':'#b0b6bf',DONE(S,'d')?'#f6eedd':'#fff');
-  return s+`<text x="320" y="264" ${mid} class="t-s">Order from Figures 2 and 3 (p. 230) and p. 229 · bar heights illustrative</text>`},
- rounds:R,end:['Three studies, three topics, one order: the higher the mode,','the more students learned.'],
- endOut:`<b>🏁 The evidence:</b> one four-mode study and two three-mode studies support I &gt; C &gt; A &gt; P.`,extras:[]});
-})();
+PRED('icapEvidScene',{title:'Does learning climb from P to I? Predict the studies',hook:'Hook: passive < active < constructive < interactive',role:'Chi & Wylie (2014)',
+ R:[{c:['Materials science: read a text / read and highlight / interpret a graph / interpret','the graph with a peer.'],q:'Which condition learned most?',concept:'Figure 2.',
+  o:[['Interpreting the graph with a peer',1],['Reading and highlighting',0],['Reading the text',0]],
+  bars:[['Read (P)',40,'#c9cfd9',''],['Highlight (A)',49,'#a8854a',''],['Interpret (C)',58,'#6d5a9e',''],['With a peer (I)',67,'#2f8a57','most']],barNote:'Illustrative bars: gains rose about 8 to 10% per mode (Figure 2).',
+  say:['Interactive won, then constructive, active and passive, with gains rising about 8 to 10% per','mode.']},
+ {c:['Evolution, groups of three rotating roles: listen to a peer / summarise / explain','the material.'],q:'Which role learned most?',concept:'Explaining.',
+  o:[['Explaining',1],['Summarising',0],['Listening',0]],
+  bars:[['Explain (C)',70,'#6d5a9e','most'],['Summarise (A)',52,'#a8854a',''],['Listen (P)',40,'#c9cfd9','']],barNote:'Illustrative bars.',
+  say:['Explaining (constructive) beat summarising (active; many summaries did not go beyond the text),','which beat listening (passive).']},
+ {c:['Plate tectonics: only read the text / write a summary / draw diagrams from the','text (Gobert &amp; Clement, 1999).'],q:'What order did the results show?',concept:'Drawing is constructive.',
+  o:[['Draw > summarise > read',1],['Read > summarise > draw',0],['No differences',0]],
+  bars:[['Draw',70,'#6d5a9e','best'],['Summarise',52,'#a8854a',''],['Read',40,'#c9cfd9','']],barNote:'Illustrative bars.',
+  say:['Draw &gt; summarise &gt; read, on spatial and causal knowledge. This study was reinterpreted into','ICAP modes afterwards; separately, the authors note the processes are still unverified.']}],
+ end:['Across studies, the order fits ICAP: I > C > A > P.','The two three-mode studies were reinterpreted into modes afterwards.']});
+
 
 /* ---------- step 6 · pairwise ---------- */
 (function(){
@@ -116,22 +116,15 @@ SEQ('icapLimitsScene','icapLimitsOut',{title:'When may ICAP not hold?',hook:'Hoo
 })();
 
 /* ---------- step 8 · design ladder ---------- */
-(function(){
-const LAD=[['P','lecture on the water cycle; students listen'],['A','guided notes: fill in key terms'],['C','build a concept map of the cycle'],['I','pairs build one map together']];
-const R=[
- {k:'A',ic:'✍️',c:['Step 1: make the lecture active.'],q:'Which change?',o:[['Give a guided-notes','sheet to fill in'],['Ask students to listen','more carefully'],['Show a longer video']],say:`<b>Active:</b> guided notes make students manipulate the material (the authors' own example, p. 238).`},
- {k:'C',ic:'💡',c:['Step 2: make it constructive.'],q:'Which change?',o:[['Students build a concept','map of the cycle'],['Students highlight the','key terms on the sheet'],['Students copy the','teacher\'s map']],say:`<b>Constructive:</b> building a concept map produces new links beyond what was said. Copying a map is only active.`},
- {k:'I',ic:'💬',c:['Step 3: make it interactive.'],q:'Which change?',o:[['Pairs build one map,','each adding and challenging'],['Pairs sit together and','each builds their own map'],['One student builds, the','other watches']],say:`<b>Interactive:</b> both partners must generate and take turns. Sitting together, or one watching, is not enough.`},
- {k:'t',ic:'⚖️',c:['A researcher tests a new prompt (constructive). Which','control condition gives the most stringent test?'],q:'Choose.',o:[['Another constructive','prompt'],['Reading academic','advice (passive)'],['No activity at all']],say:`<b>Same-mode control:</b> only then does a win show something special about the prompt, not just more engagement.`},
- {k:'b',ic:'📐',c:['"First decide whether students must remember, apply or','create; then align teaching and tests with that."'],q:'Which framework is this?',o:[['Bloom\'s taxonomy','(the ends)'],['ICAP','(the means)'],['Cognitive load','theory']],say:`<b>Bloom:</b> classifies objectives and aligns assessment (ends); ICAP describes the engagement activities that reach them (means). Complementary.`},
- {k:'l',ic:'🧠',c:['"Reduce the load on working memory so students learn','more." Does ICAP agree?'],q:'Choose.',o:[['Not always: higher modes are','more effortful and teach more'],['Yes: ICAP also says','less effort is better'],['ICAP says nothing','about effort']],say:`<b>Possibly opposite predictions:</b> in McEldoon (2014), the constructive condition reported more load and, in one lesson, learned more. They agree when the load is germane.`}];
-SEQ('icapDesignScene','icapDesignOut',{title:'Climb the ladder: redesign the lesson',hook:'Hook: change what students must produce',unit:'Decision',
- draw(S){let s='';LAD.forEach((l,i)=>{const on=i===0||DONE(S,l[0]),m=MODES[i],y=196-i*44,x=14+i*36;s+=BX(x,y,612-i*72,38,on?m[4]:'#fff',on?m[3]:'#c9cfd9',1.6,10)+`<text x="${x+14}" y="${y+24}" font-weight="700" font-size="11.5" fill="${m[3]}">${m[1]}</text><text x="${x+138}" y="${y+24}" font-size="11.5" fill="#2f3542">${on?l[1]:'?'}</text>`});
-  s+=PIL(14,238,198,DONE(S,'t')?'⚖️ same-mode control':'control: ?',DONE(S,'t')?'#34466b':'#b0b6bf',DONE(S,'t')?'#e3ecf7':'#fff')+PIL(221,238,198,DONE(S,'b')?'📐 Bloom = ends':'Bloom: ?',DONE(S,'b')?'#a8854a':'#b0b6bf',DONE(S,'b')?'#f6eedd':'#fff')+PIL(428,238,198,DONE(S,'l')?'🧠 CLT: effort can help':'load: ?',DONE(S,'l')?'#2f8a57':'#b0b6bf',DONE(S,'l')?'#e2f1e6':'#fff');
-  return s},top:262,
- rounds:R,end:['Lecture → guided notes → concept map → concept map in true pairs;','compare with a same-mode control; ICAP is the means, Bloom the ends.'],
- endOut:`<b>🏁 ICAP as a tool:</b> explain discrepant findings, choose same-mode controls, code outputs, and design lessons one mode higher.`,extras:[]});
-})();
+ORD('icapDesignScene',{title:'Climb the ladder: redesign the lesson',hook:'Hook: from listening to co-creating',
+ R:[{q:'A lecture on the water cycle. Order the redesigns from passive to interactive',concept:'The ICAP ladder.',items:[
+   ['👂 Passive','students listen to the lecture','The starting point: receiving information.'],
+   ['✍️ Active','fill in a guided-notes sheet (p. 238)','Manipulating the material comes next.'],
+   ['🧩 Constructive','students build their own concept map','Generating new links beyond what was said.'],
+   ['🤝 Interactive','pairs build one map, adding and challenging','Both partners generate and take turns.']],
+  say:['Guided notes are the authors\' own example of active learning; copying a map is only active;','sitting together without co-generating is not interactive.']}],
+ end:['P → A → C → I: each step asks more generation from the learner.','Test a new prompt against a same-mode control for a stringent test.']});
+
 
 Object.assign(TT,{
 'icap-1':{fit:'The theme asks why some studying sticks. ICAP answers the first part: what students do with the material.',

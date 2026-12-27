@@ -1,19 +1,19 @@
 /* ================= THEME 1 · READING 2 · GENERATIVE LEARNING BY AGE (Brod, 2021) ================= */
 
 /* ---------- step 1 · is it generative? ---------- */
-(function(){
-const R=[
- {k:'a',ic:'🧪',lab:'self-quiz on flashcards',c:['Lucas covers the answers on his flashcards and tries to','recall each one, sometimes wrongly.'],pick:'y',cue:'Tap: generative, or not generative?',say:`<b>Generative:</b> generating answers (practice testing) counts, even when the answer is wrong.`},
- {k:'b',ic:'🖍️',lab:'highlights key terms',c:['Mia highlights the key terms in her biology chapter.'],pick:'n',cue:'Tap: generative, or not generative?',say:`<b>Not generative:</b> highlighting requires activity but produces nothing new (an active strategy in ICAP terms).`},
- {k:'c',ic:'🔮',lab:'guesses before reading',c:['Before reading about volcanoes, Ali writes what he thinks','will happen when two plates collide.'],pick:'y',cue:'Tap: generative, or not generative?',say:`<b>Generative:</b> a prediction is produced from prior knowledge before the information is given.`},
- {k:'d',ic:'📝',lab:'shortens the text',c:['Sara condenses each paragraph into one sentence, using the','text\'s own words.'],pick:'n',cue:'Tap: generative, or not generative?',say:`<b>Not generative here:</b> summarizing that only condenses or paraphrases adds nothing new. (Brod leaves summarizing out because it is so often like this.)`},
- {k:'e',ic:'✏️',lab:'draws the water cycle',c:['After reading about the water cycle, Adam draws it with','arrows showing what happens where.'],pick:'y',cue:'Tap: generative, or not generative?',say:`<b>Generative:</b> translating the text into a picture of spatial relations goes beyond the words given.`},
- {k:'f',ic:'🗣️',lab:'reads the text aloud',c:['Emma reads the whole chapter aloud to herself.'],pick:'n',cue:'Tap: generative, or not generative?',say:`<b>Not generative:</b> nothing is produced beyond the text itself.`}];
-SEQ('glsDefScene','glsDefOut',{title:'Does the learner produce something new?',hook:'Hook: beyond the information given',unit:'Activity',
- draw(S){return BIN2(S,R,['y','n'],['💡 Generative','📄 Not generative'],['produces something meaningful and new','active or passive, nothing new'],['#2f8a57','#7d8799'],['#e2f1e6','#f1f2f4'],56,180)+`<text x="320" y="256" ${mid} class="t-s">Our examples · definition on p. 1296</text>`},
- rounds:R,end:['A generative strategy produces something meaningful beyond what was','given: an answer, a prediction, a map, an explanation, a question, a drawing.'],
- endOut:`<b>🏁 The six strategies reviewed:</b> concept maps, explanations, predictions, questions, answers (practice testing) and drawings.`,extras:[]});
-})();
+SPOT('glsDefScene',{title:'Does the learner produce something new?',hook:'Hook: generative = producing beyond the given',
+ R:[{ic:'📚',c:['Four students prepare for a biology test. (our examples, after Brod, 2021)'],q:'Which moment is GENERATIVE?',concept:'Generative learning.',parts:[
+   [['Mia highlights the key terms in','her chapter.'],0,['Active but produces nothing new.']],
+   [['Lucas covers his flashcard answers and','tries to recall them, sometimes wrongly.'],1,['Generating answers (practice testing) counts, even when the answer is wrong.']],
+   [['Sara condenses each paragraph using','the text\'s own words.'],0,['Summarising that only condenses adds nothing new.']],
+   [['Emma reads the whole chapter','aloud.'],0,['Nothing is produced beyond the text.']]]},
+ {ic:'🌋',c:['Another four moments. (our examples)'],q:'Which moment is NOT generative?',concept:'Not generative.',parts:[
+   [['Ali writes what he thinks happens when','two plates collide, before reading.'],0,['Predicting from prior knowledge is generative.']],
+   [['Adam draws the water cycle with','arrows showing what happens where.'],0,['Drawing translates text into spatial relations: generative.']],
+   [['Noor copies the textbook diagram','line by line.'],1,['Copying reproduces the given; nothing new is generated.']],
+   [['Yara explains to herself why each','step follows.'],0,['Self-explanation is generative.']]]}],
+ end:['Generative strategies produce something beyond the given: predicting, testing, drawing, explaining.','Highlighting, rereading and copying are not.']});
+
 
 /* ---------- step 2 · deficiencies and prerequisites ---------- */
 (function(){
@@ -48,33 +48,32 @@ SEQ('glsMapScene','glsMapOut',{title:'Concept maps: which version for whom?',hoo
 })();
 
 /* ---------- step 4 · explaining ---------- */
-(function(){
-const R=[
- {k:'b',ic:'📊',c:['Bisra et al. (2018): self-explanation versus no instruction to','explain. Then only studies that equated time on task.'],q:'What happens to the effect?',o:[['It drops: 0.55 to','0.41 SDs'],['It rises: 0.41 to','0.55 SDs'],['It disappears']],say:`<b>0.55 overall, 0.41 time-equated:</b> part of the gain may come from simply spending longer.`},
- {k:'a',ic:'🎒',c:['Bisra et al.: elementary 0.48, high school 0.43, university','0.61 SDs. Why are these probably too high?'],q:'Choose.',o:[['Most of these studies did','not equate time on task'],['The children were too','young to be tested'],['The studies used','standardized tests only']],say:`<b>Time on task:</b> most studies in this comparison did not control it, so the effects are overestimated.`},
- {k:'r',ic:'➗',c:['Maths self-explanation prompts (Rittle-Johnson et al., 2017):','did elementary-school studies show lasting benefits?'],q:'Choose.',o:[['No, none of them did'],['Yes, all of them did'],['Yes, but only for','fifth graders']],say:`<b>None</b> of the elementary-school studies showed lasting effects on conceptual knowledge (short-term effect overall 0.33).`},
- {k:'m',ic:'⚖️',c:['Grades 2–4: self-explaining versus solving extra problems','in the same time (McEldoon et al., 2013).'],q:'Predict.',o:[['No difference'],['Self-explaining clearly','better'],['Extra problems','clearly better']],say:`<b>No difference</b> against the time-equated control, which is itself generative. Against fewer problems, explaining won.`},
- {k:'g',ic:'🔍',c:['Around which age can children consistently draw inferences','from deep structural similarity?'],q:'Choose.',o:[['Around age 9'],['Around age 5'],['Around age 14']],say:`<b>Around age 9</b> (Gentner &amp; Toupin, 1986), which should limit explanations based on underlying properties.`}];
-SEQ('glsExplScene','glsExplOut',{title:'Explaining: who benefits?',hook:'Hook: watch the time on task',unit:'Study',
- draw(S){return ROWS(S,[['b','📊 Meta-analysis','0.55 SDs; 0.41 with equal time','#34466b','#e3ecf7',170,'effect: ?'],['a','🎒 By age','0.48 · 0.43 · 0.61, likely overestimated','#a8854a','#f6eedd',170,'why too high: ?'],['r','➗ Maths','0.33 short-term; no lasting effect in elementary','#c0392b','#fbecea',170,'lasting: ?'],['m','⚖️ Grades 2–4','= extra problems in equal time','#7d8799','#f1f2f4',170,'result: ?'],['g','🔍 Reasoning','deep analogies from about age 9','#6d5a9e','#efeaf7',170,'age: ?']],56,32,6)+`<text x="320" y="252" ${mid} class="t-s">Studies as reported on pp. 1302–1303</text>`},
- rounds:R,end:['Explaining helps on average, but less clearly for young children; the','benefit likely grows with reasoning and accessible knowledge.'],
- endOut:`<b>🏁 Table 1 row:</b> favorable at university and secondary school, mixed in grades 4–5 and below.`,extras:[]});
-})();
+GRAPH('glsExplScene',{title:'Read the self-explanation data',hook:'Hook: who benefits, and how much?',
+ R:[{c:['Bisra et al. (2018): self-explanation vs no instruction to explain, in standard','deviations (SDs): all studies, then only studies that equated time on task.'],q:'Which graph shows their result?',a:1,concept:'Time on task.',
+   g:[{max:0.7,bars:[['All',0.41,'#34466b','0.41'],['Time-equated',0.55,'#34466b','0.55']]},{max:0.7,bars:[['All',0.55,'#34466b','0.55'],['Time-equated',0.41,'#34466b','0.41']]},{max:0.7,bars:[['All',0.48,'#34466b','0.48'],['Time-equated',0.48,'#34466b','0.48']]}],
+   say:['0.55 overall, 0.41 time-equated: part of the gain may come from simply spending longer.'],note:'Effect sizes as reported.'},
+  {c:['Bisra et al. by school level (SDs). Most of these studies did not equate time on task.'],q:'Which graph shows the reported values?',a:0,concept:'By age.',
+   g:[{max:0.7,bars:[['Elem.',0.48,'#6d5a9e','0.48'],['High sch.',0.43,'#6d5a9e','0.43'],['Univ.',0.61,'#6d5a9e','0.61']]},{max:0.7,bars:[['Elem.',0.61,'#6d5a9e','0.61'],['High sch.',0.48,'#6d5a9e','0.48'],['Univ.',0.43,'#6d5a9e','0.43']]},{max:0.7,bars:[['Elem.',0.2,'#6d5a9e','0.2'],['High sch.',0.4,'#6d5a9e','0.4'],['Univ.',0.6,'#6d5a9e','0.6']]}],
+   say:['Elementary 0.48, high school 0.43, university 0.61; probably overestimated, because most','studies did not equate time on task.'],note:'Effect sizes as reported.'}],
+ end:['Self-explanation helps, but part of the effect is extra time.','Explanations based on deep structure are likely hampered before about age 9.']});
+
 
 /* ---------- step 5 · predicting and testing ---------- */
-(function(){
-const R=[
- {k:'p',ic:'🔮',c:['Second graders guess an answer before seeing the correct','fact, or just see the fact (Marsh et al., 2012).'],q:'Predict.',o:[['Guessing first improved','memory'],['Seeing it directly was','better'],['No difference at','this age']],say:`<b>Guessing first helped:</b> predicting works already in lower elementary school.`},
- {k:'e',ic:'🧒',c:['Grades 4–5 and university students generate a prediction','or an example before seeing a fact.'],q:'Who learned more after predicting than after an example?',o:[['The children'],['The university students'],['Both groups equally']],say:`<b>The children:</b> students learned equally in both conditions; children gained more from predicting (Breitwieser &amp; Brod, 2020).`},
- {k:'f',ic:'🔁',c:['Guessing the second word of a pair helped more with age','(preschool to grade 3). Why?'],q:'Choose.',o:[['Older children could better use','feedback and inhibit wrong guesses'],['Older children made more','correct guesses'],['Older children studied','for longer']],say:`<b>Feedback processing:</b> with age, children used corrective feedback better and suffered less interference (Carneiro et al., 2018).`},
- {k:'t',ic:'🧪',c:['Practice testing versus restudying (Rowland, 2014).'],q:'Predict the effect size.',o:[['About 0.50 SDs'],['About 0.10 SDs'],['About 1.50 SDs']],say:`<b>0.50 SDs</b> against restudying; 0.60 to 0.70 when no-activity controls are included (Adesope &amp; Trevisan, 2017).`},
- {k:'g',ic:'🎒',c:['Does the testing effect differ between elementary, secondary','and post-secondary students?'],q:'Choose.',o:[['Negligibly'],['Strongly: only adults','benefit'],['Strongly: children','benefit most']],say:`<b>Negligible differences,</b> and independent of prior knowledge: testing works at all ages.`},
- {k:'w',ic:'➡️',c:['Forward testing effect: does testing earlier material help','learn new material in lower-elementary children?'],q:'Choose.',o:[['No, only in older children','and adults'],['Yes, as in adults'],['Yes, even more','than in adults']],say:`<b>Not in lower elementary:</b> young children struggle to block interference from earlier material (Aslan &amp; Bäuml, 2016).`}];
-SEQ('glsEarlyScene','glsEarlyOut',{title:'Guess first, retrieve often',hook:'Hook: the strategies that work early',unit:'Study',
- draw(S){return ROWS(S,[['p','🔮 Predict','works from grade 2 (Marsh et al.)','#2f8a57','#e2f1e6',150,'grade 2: ?'],['e','🧒 Predict','children gain more than from examples','#2f8a57','#e2f1e6',150,'who gains: ?'],['f','🔁 Feedback','using feedback improves with age','#a8854a','#f6eedd',150,'why: ?'],['t','🧪 Test','0.50 vs restudy; 0.60–0.70 overall','#34466b','#e3ecf7',150,'effect: ?'],['g','🎒 Test','works at all ages, any prior knowledge','#34466b','#e3ecf7',150,'ages: ?'],['w','➡️ Forward','only older children and adults','#c0392b','#fbecea',150,'young: ?']],52,28,5)+`<text x="320" y="262" ${mid} class="t-s">Studies as reported on pp. 1303–1308</text>`},
- rounds:R,end:['Predicting and testing work early because they mainly need retrieving','what you know; using feedback improves with age.'],
- endOut:`<b>🏁 Table 1:</b> predicting and testing are favorable in all four age groups.`,extras:[]});
-})();
+PRED('glsEarlyScene',{title:'Guess first, retrieve often: predict the studies',hook:'Hook: predicting and testing work early',role:'Brod (2021)',
+ R:[{c:['Second graders guess an answer before seeing the correct fact, or just see the','fact (Marsh et al., 2012).'],q:'What happened to memory?',concept:'Predicting.',
+  o:[['Guessing first improved memory',1],['Guessing first confused them',0],['No difference',0]],
+  bars:[['Guess first',70,'#2f8a57','better memory'],['Just see the fact',50,'#c9cfd9','']],barNote:'Illustrative bars.',
+  say:['Guessing first helped: predicting works already in lower elementary school.']},
+ {c:['Practice testing versus restudying (Rowland, 2014).'],q:'Predict the effect size.',concept:'The testing effect.',
+  o:[['About 0.50 SDs',1],['About 0.05 SDs',0],['About 1.50 SDs',0]],
+  bars:[['Testing vs restudying',0.50,'#2f8a57','0.50'],['Incl. no-activity controls',0.65,'#2f8a57','0.60–0.70']],max:1,barNote:'As reported (Adesope &amp; Trevisan, 2017, for the second bar, approximate midpoint).',
+  say:['0.50 SDs against restudying; 0.60 to 0.70 with no-activity controls; negligible differences','between school levels.']},
+ {c:['Forward testing effect: does testing earlier material help lower-elementary','children learn new material?'],q:'Predict.',concept:'Interference.',
+  o:[['No: only in older children and adults',1],['Yes, strongly',0],['Yes, only in young children',0]],
+  bars:[['Young children',10,'#c9cfd9','no benefit'],['Older children and adults',60,'#2f8a57','benefit']],barNote:'Illustrative bars (Aslan &amp; Bäuml, 2016).',
+  say:['Not in lower elementary: young children struggle to block interference from earlier material.']}],
+ end:['Predicting and practice testing seem to work from lower elementary school on.','Some benefits (forward testing) need older learners.']});
+
 
 /* ---------- step 6 · questioning and drawing ---------- */
 (function(){
@@ -115,22 +114,22 @@ SEQ('glsTableScene','glsTableOut',{title:'Table 1: which strategy for what age?'
 })();
 
 /* ---------- step 8 · support ---------- */
-(function(){
-const R=[
- {k:'a',ic:'🗺️',c:['A grade 4 class struggles to build concept maps about','plants (our case).'],q:'What fits the review best?',o:[['Give a map with some links','missing to fill in'],['Give the complete map','to study'],['Drop concept maps','entirely']],say:`<b>Partial map:</b> support frees capacity but keeps the generation. A complete map is no longer generative.`},
- {k:'b',ic:'✏️',c:['Sixth graders draw a diagram of the heart from a text (our','case, after Van Meter et al., 2006).'],q:'Which support fits?',o:[['Prompt them to compare their','drawing with a given illustration'],['Give them the finished','drawing instead'],['Let them draw','without any prompt']],say:`<b>A metacognitive prompt:</b> comparing with an illustration compensated for weaker monitoring and gave the largest gains.`},
- {k:'c',ic:'❓',c:['A teacher gives third graders full question sheets to fill','in, so they no longer think of questions at all (our case).'],q:'What is the problem?',o:[['It is no longer generative'],['It is too generative'],['Nothing: more support','is always better']],say:`<b>Too much support:</b> if learners need not retrieve or generate anything, the strategy stops being generative and is unlikely to help.`},
- {k:'d',ic:'👧',c:['Two 8-year-olds: one has strong reasoning and rich','knowledge, the other does not (our case).'],q:'What does Brod suggest?',o:[['Choose strategies on each','learner\'s prerequisites'],['Use the same strategy,','since they are the same age'],['Wait until both','are 10']],say:`<b>Individualized selection:</b> age is only a crude proxy for knowledge, cognitive and metacognitive capacities.`},
- {k:'e',ic:'📱',c:['Your study app is for 8-year-olds (our case).'],q:'Which two strategies are the safest core?',o:[['Practice testing and','predicting'],['Questioning and','drawing'],['Concept maps built','from scratch']],say:`<b>Testing and predicting</b> are favorable at every age; the others need older users or heavy support.`}];
-SEQ('glsSupScene','glsSupOut',{title:'Turn the support dial',hook:'Hook: support, but keep it generative',unit:'Case',
- draw(S){let s=BX(40,96,150,18,'#fbecea','none',0,9)+BX(190,96,260,18,'#e2f1e6','none',0,0)+BX(450,96,150,18,'#fbecea','none',0,9);
-  s+=`<text x="40" y="140" font-size="10.5" fill="#c0392b">too little support: child cannot do it</text><text x="600" y="140" text-anchor="end" font-size="10.5" fill="#c0392b">too much: nothing left to generate</text><text x="320" y="70" ${mid} font-size="11" font-weight="700" fill="#2f8a57">the sweet spot: support + the key generation left</text>`;
-  if(DONE(S,'a')||DONE(S,'b')||S.end)s+=`<path d="M320 84 L320 124" stroke="#2f8a57" stroke-width="4" stroke-linecap="round"/><circle cx="320" cy="105" r="9" fill="#2f8a57"/>`;
-  [['a','🗺️ partial map'],['b','✏️ compare prompt'],['c','❓ full sheets: not generative'],['d','👧 by prerequisites, not age'],['e','📱 testing + predicting']].forEach((r,i)=>{s+=PIL(14+(i%3)*206,166+Math.floor(i/3)*34,198,DONE(S,r[0])?r[1]:'?',DONE(S,r[0])?(r[0]==='c'?'#c0392b':'#2f8a57'):'#b0b6bf',DONE(S,r[0])?(r[0]==='c'?'#fbecea':'#e2f1e6'):'#fff')});
-  return s+`<text x="320" y="252" ${mid} class="t-s">Our cases · support and limits from pp. 1312–1313</text>`},
- rounds:R,end:['Give younger learners part of the material or a metacognitive prompt,','but leave them something to generate; choose by prerequisites, not age.'],
- endOut:`<b>🏁 Brod's conclusion:</b> knowing each strategy's prerequisites helps educators pick the best strategy and support for each student.`,extras:[]});
-})();
+ACT('glsSupScene',{title:'Turn the support dial',hook:'Hook: enough support to generate, not so much that nothing is generated',role:'👩‍🏫 You adapt generative strategies to your pupils.',unit:'Case',
+ meters:[['gen','🧩 Still generative','#6d5a9e'],['ok','✅ Pupils can do it','#2f8a57']],start:{gen:50,ok:35},
+ R:[{ic:'🗺',c:['A grade 4 class struggles to build concept maps about plants. (our case)'],q:'What do you do?',concept:'Partial maps.',o:[
+  [['Give a map with some links missing to fill in'],{ok:20,gen:5},['Support frees capacity but keeps the generation.'],1],
+  [['Give the complete map to study'],{ok:10,gen:-25},['A complete map is no longer generative.'],0],
+  [['Drop maps for this age forever'],{gen:-10},['Support can make it workable.'],0]]},
+ {ic:'❤️',c:['Sixth graders draw a diagram of the heart from a text. (after Van Meter et al., 2006)'],q:'Which support do you add?',concept:'Metacognitive prompts.',o:[
+  [['Prompt them to compare their drawing with a given illustration'],{ok:15,gen:5},['A metacognitive prompt likely compensated for weaker monitoring and gave the largest gains.'],1],
+  [['Let them trace the illustration'],{gen:-20},['Tracing is not generative.'],0],
+  [['No support at all'],{ok:-10},['Younger learners need help monitoring.'],0]]},
+ {ic:'📱',c:['Your study app is for 8-year-olds. (our case)'],q:'Which two strategies are the safest core?',concept:'Age-proof strategies.',o:[
+  [['Practice testing and predicting'],{ok:15,gen:10},['Testing and predicting seem effective already in lower elementary school; the others','need older users or heavy support.'],1],
+  [['Self-explanation and concept maps'],{ok:-10},['These need older learners or heavy support.'],0],
+  [['Highlighting and rereading'],{gen:-15},['Not generative.'],0]]}],
+ end:['Support should free capacity, not remove the generating.','Choose by each learner\'s prerequisites; age is only a crude proxy.']});
+
 
 Object.assign(TT,{
 'gls-1':{fit:'The theme asks which studying works. Brod adds: for whom, at which age.',
