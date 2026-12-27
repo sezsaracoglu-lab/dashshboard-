@@ -5,123 +5,179 @@ const ZB=(S,k,x,y,w,h,on,c,f,r=12)=>`<g ${S.z(k)}>`+BX(x,y,w,h,on?f:'#fff',on?c:
 const TX=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
 const TB=(x,y,t,c='#2f3542',sz=11.5,w=700)=>`<text x="${x}" y="${y}" ${mid} font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
 
-/* ---------- step 1 · Abby or John? ---------- */
-(function(){
-const R=[
- {k:'a',ic:'🔍',lab:'see each student\'s errors',c:['Ms Lopez wants to see exactly which steps each student gets','wrong when dividing fractions. (our example)'],pick:'ab',cue:'Tap the assessment that gives this teacher what she or he needs',say:`<b>Abby's task:</b> open problems scored with a rubric show students' thinking and errors; this is one of Abby's main arguments (p. 2).`},
- {k:'b',ic:'📊',lab:'compare with the state test',c:['Mr Okafor wants scores he can compare across classes and that','look like the end-of-year state test. (our example)'],pick:'jo',cue:'Tap the assessment that gives this teacher what she or he needs',say:`<b>John's test:</b> standardised, reliable, quickly analysed, and good practice for the high-stakes test (p. 2).`},
- {k:'c',ic:'💪',lab:'keep students motivated',c:['Ms Chen wants students to stay engaged, choose problems and','get credit for effort. (our example)'],pick:'ab',cue:'Tap the assessment that gives this teacher what she or he needs',say:`<b>Abby's task:</b> choice, real-life pizza problems and a rubric that rewards effort are her motivation arguments.`},
- {k:'d',ic:'⚡',lab:'fast data for remediation',c:['Mr Petrov wants results within a day, item by item, to plan','which pupils need remediation. (our example)'],pick:'jo',cue:'Tap the assessment that gives this teacher what she or he needs',say:`<b>John's test:</b> the computerised test gives fast data analysis to drive immediate remediation (p. 2).`},
- {k:'e',ic:'🤝',c:['John proposes: Abby gives the computerised test at the end, and','builds her own assessment ideas into the unit.'],q:'What does the compromise do?',o:[['Lets assessment during the unit guide','teaching; the test documents the end'],['Replaces the test with','the pizza task at the end'],['Makes both tasks count','equally for the final grade']],say:`Part of the assessment now happens during teaching, where it can guide instruction; the test still documents learning at the end (p. 3).`},
- {k:'f',ic:'🤸',c:['Ryann\'s gymnastics team improved strongly after coaches gave','specific corrections instead of constant "good" (p. 3).'],q:'What kind of evidence is this story?',o:[['An anecdote that','illustrates the point'],['A case study that','proves the point'],['A correlational','finding']],say:`It is an anecdote. McMillan uses it to illustrate that assessment and feedback integrated with instruction can change learning, not to prove it.`}];
-SEQ('abScene','abOut',{title:'Abby\'s task or John\'s test?',hook:'Hook: each assessment does a different job',unit:'Need',
- draw(S){let s='';
-  [['ab','🍕 Abby\'s task','8 of 10 pizza problems + 2 own; rubric','#2f8a57','#e2f1e6'],['jo','💻 John\'s test','30 computerised items, like the state test','#34466b','#e3ecf7']].forEach((b,i)=>{const x=14+i*312,it=R.filter(r=>r.pick===b[0]&&DONE(S,r.k));
-   s+=ZB(S,b[0],x,54,300,150,it.length>0,b[3],b[4])+TB(x+150,80,b[1],b[3],14)+TX(x+150,98,b[2],`${mid} class="t-s"`)+it.map((r,j)=>TB(x+150,128+j*20,'✓ '+r.lab,'#2f3542',11.5,600)).join('')+'</g>'});
-  s+=BX(14,214,612,34,DONE(S,'e')?'#f6eedd':'#fbf8f1',DONE(S,'e')?'#c9a96e':'#e8e1d3',1.3,10)+TB(320,236,DONE(S,'e')?'Compromise: Abby\'s ideas during the unit, John\'s test at the end':'Compromise: ?',DONE(S,'e')?'#a8854a':'#9aa3ad',11.5);
-  return s},
- rounds:R,end:['Each assessment serves a different purpose: seeing','thinking and motivating, or documenting and comparing.'],
- endOut:`<b>🏁 The opening lesson:</b> the question is not "which test is best?" but "what is this assessment for?". Assessment woven into teaching can change learning; the stories illustrate this, they do not prove it.`,extras:[]});
-})();
+/* ================= ACT: you decide, the classroom reacts, then the concept (Theme 7 v2 games) ================= */
+function ACT(id,C){const svg=document.getElementById(id);if(!svg)return;
+ const T=(x,y,t,c='#2f3542',sz=12,w=700,anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ let S;const reset=()=>{S={i:0,m:Object.assign({},C.start),pick:null,best:0,anim:1,prev:null,ord:C.R.map(r=>shuf(r.o.map((_,j)=>j)))}};reset();
+ function draw(){let s=HH(C.title,C.hook);const end=S.i>=C.R.length;
+  s+=T(320,60,C.role,'#a8854a',12);
+  const mw=C.meters.length,bw=(612-10*(mw-1))/mw;
+  C.meters.forEach((m,k)=>{const x=14+k*(bw+10),v=Math.max(0,Math.min(100,S.prev?S.prev[m[0]]+(S.m[m[0]]-S.prev[m[0]])*S.anim:S.m[m[0]]));
+   s+=BX(x,68,bw,46,'#fff','#e8e1d3',1.2,10)+T(x+10,85,m[1],m[2],11,700,'start')+`<rect x="${x+10}" y="94" width="${bw-20}" height="11" rx="5.5" fill="#eef0f3"/><rect x="${x+10}" y="94" width="${(bw-20)*v/100}" height="11" rx="5.5" fill="${m[2]}"/>`;
+   if(S.pick!==null&&!end){const d=(C.R[S.i].o[S.pick][1]||{})[m[0]]||0;if(d)s+=T(x+bw-10,85,(d>0?'+':'')+d,d>0?'#2f8a57':'#c0392b',11.5,800,'end')}});
+  if(end){const n=C.R.length;s+=BX(30,130,580,300,'#f6eedd','#c9a96e',2,18)+T(320,172,'🏁 '+S.best+' of '+n+' strongest choices',`#a8854a`,19);
+   C.end.forEach((l,j)=>s+=T(320,212+j*22,l,j===C.end.length-1?'#34466b':'#2f3542',13,j===C.end.length-1?700:500));
+   s+=T(320,412,'The meters are our illustration of the reading\'s ideas, not data.','#6b7280',10.5,500);
+   s+=`<g data-a="again" style="cursor:pointer">`+BX(230,446,180,40,'#34466b','#34466b',2,20)+T(320,471,'↻ Play again','#fff',13)+'</g>';svg.innerHTML=s;return}
+  const r=C.R[S.i];
+  s+=BX(14,122,612,70,'#fbf8f1','#c9a96e',1.5,12)+`<text x="34" y="166" font-size="26">${r.ic}</text>`+T(70,140,(C.unit||'Moment')+' '+(S.i+1)+' of '+C.R.length,'#a8854a',10.5,700,'start')+T(70,159,r.c[0],'#2f3542',12.5,600,'start')+T(70,177,r.c[1]||'','#2f3542',12.5,600,'start');
+  s+=T(320,212,r.q,'#34466b',12.5);
+  S.ord[S.i].forEach((j,k)=>{const o=r.o[j],y=222+k*50,chosen=S.pick===j,shown=S.pick!==null,best=o[3];
+   const st=shown?(best?'#2f8a57':chosen?'#c0392b':'#c9cfd9'):'#34466b',fill=shown?(best?'#e2f1e6':chosen?'#fbecea':'#fff'):'#fff';
+   s+=`<g ${shown?'':'data-o="'+j+'"'} style="cursor:${shown?'default':'pointer'}">`+BX(14,y,612,42,fill,st,shown?1.6:2,12,shown?'':'filter="drop-shadow(0 2px 2px rgba(0,0,0,.10))"')+
+    T(34,y+18,(shown?(best?'✓ ':chosen?'✗ ':''):'👆 ')+o[0][0],shown&&!best&&!chosen?'#9aa3ad':'#2f3542',12,700,'start')+T(34,y+34,o[0][1]||'',shown&&!best&&!chosen?'#9aa3ad':'#4b5563',11,500,'start')+'</g>'});
+  if(S.pick!==null){const o=r.o[S.pick];s+=BX(14,370,612,100,o[3]?'#e2f1e6':'#f6eedd',o[3]?'#2f8a57':'#c9a96e',1.6,12);
+   const L=o[2];s+=T(30,390,(o[3]?'✅ Strong choice. ':'⚖️ Not the strongest choice. ')+(r.concept||''),o[3]?'#2f8a57':'#a8854a',12.5,800,'start');
+   if(o[3])L.forEach((l,j)=>s+=T(30,411+j*17,l,'#2f3542',11.3,500,'start'));else{const bo=r.o.find(x=>x[3]);s+=T(30,409,L[0],'#6b7280',11.3,500,'start')+T(30,427,'Stronger: '+bo[0][0],'#2f8a57',11.3,700,'start')+bo[2].map((l,j)=>T(30,444+j*15,l,'#2f3542',11,500,'start')).join('')}
+   s+=`<g data-a="next" style="cursor:pointer">`+BX(440,474,186,30,'#2f8a57','#2f8a57',2,15)+T(533,494,S.i<C.R.length-1?'Next ▶':'See the result ▶','#fff',12.5)+'</g>'}
+  else s+=T(320,400,'👆 Choose what you would do. The meters react, then you see the idea behind it.','#9aa3ad',11.5,600);
+  svg.innerHTML=s}
+ function anim(){S.anim=Math.min(1,S.anim+.1);draw();if(S.anim<1)requestAnimationFrame(anim)}
+ svg.addEventListener('click',e=>{const g=e.target.closest('[data-o],[data-a]');if(!g)return;
+  if(g.dataset.o!=null&&S.pick===null){const j=+g.dataset.o,o=C.R[S.i].o[j];S.prev=Object.assign({},S.m);S.pick=j;if(o[3])S.best++;for(const k in (o[1]||{}))S.m[k]=Math.max(0,Math.min(100,S.m[k]+o[1][k]));S.anim=0;requestAnimationFrame(anim);return}
+  if(g.dataset.a==='next'){S.i++;S.pick=null;S.prev=null}
+  if(g.dataset.a==='again')reset();
+  draw()});
+ draw()}
 
-/* ---------- step 2 · six factors ---------- */
-(function(){
-const F=[{k:'skl',nm:['21st-century','skills'],ic:'🌐'},{k:'tec',nm:['Technology'],ic:'💻'},{k:'lrn',nm:['Learning and','motivation'],ic:'🧠'},{k:'std',nm:['Standards-based','education'],ic:'📏'},{k:'hst',nm:['High-stakes','testing'],ic:'🎯'},{k:'dat',nm:['Data','literacy'],ic:'📈'}];
-const R=[
- {k:'a',ic:'🏢',c:['Employers say graduates cannot solve problems, work in teams','or show perseverance. (our example)'],pick:'skl',say:`<b>21st-century knowledge, skills and dispositions:</b> problem solving, collaboration and dispositions such as perseverance (p. 4).`},
- {k:'b',ic:'🖥️',c:['A school buys a test system that picks harder or easier items','depending on each answer. (our example)'],pick:'tec',say:`<b>Technology:</b> an adaptive test adjusts item difficulty to the student's level (Bennett, 2015).`},
- {k:'c',ic:'🧩',c:['Research shows students build new knowledge on what they','already know and learn best with specific feedback.'],pick:'lrn',say:`<b>Cognitive and sociocultural learning and motivation:</b> the factor where theory meets practice (pp. 6–7).`},
- {k:'d',ic:'📋',c:['The state publishes a list of what every grade 5 pupil should','know and be able to do in maths. (our example)'],pick:'std',say:`<b>Standards-based education:</b> commonly accepted objectives that frame what is taught and assessed (p. 7).`},
- {k:'e',ic:'🏫',c:['A school may lose its accreditation if too few pupils score','proficient on the annual state test. (our example)'],pick:'hst',say:`<b>High-stakes testing:</b> a test with important consequences for students, schools or teachers (p. 9).`},
- {k:'f',ic:'🗂️',c:['Teachers are asked to combine test scores, attendance and','behaviour records to plan support. (our example)'],pick:'dat',say:`<b>Data literacy:</b> using multiple sources of data, broader than assessment literacy (pp. 10–11).`}];
-SEQ('fxScene','fxOut',{title:'Which force is pushing on this teacher\'s assessment?',hook:'Hook: Figure 1.1, six forces around one circle',unit:'Event',cue:'Tap the factor in the picture this event comes from',
- draw(S){const op=openSet(S,R);let s=`<circle cx="320" cy="150" r="44" fill="#34466b"/>`+TB(320,146,'CLASSROOM','#fff',10.5)+TB(320,161,'ASSESSMENT','#fff',10.5);
-  const P=[[320,74],[512,112],[512,196],[320,226],[128,196],[128,112]];
-  F.forEach((f,i)=>{const [cx,cy]=P[i];s+=`<line x1="320" y1="150" x2="${cx}" y2="${cy}" stroke="#e8dcc4" stroke-width="2"/>`});
-  s+=`<circle cx="320" cy="150" r="44" fill="#34466b"/>`+TB(320,146,'CLASSROOM','#fff',10.5)+TB(320,161,'ASSESSMENT','#fff',10.5);
-  F.forEach((f,i)=>{const [cx,cy]=P[i],on=op.has(f.k);s+=TILE(S,on,{k:f.k,x:cx-72,y:cy-27,w:144,h:54,f:'#f6eedd',c:'#a8854a',ic:f.ic,nm:f.nm,q:f.nm},{ty:36,icy:20,ics:16,fs:10.8,lh:12,qs:12})});
-  return s},
- rounds:R,end:['Six factors shape classroom assessment;','alignment means assessment fits all of them.'],
- endOut:`<b>🏁 Figure 1.1 complete:</b> 21st-century skills, technology, learning and motivation principles, standards, high-stakes testing and data literacy. Ask of any assessment: is it aligned with them?`,extras:[],top:262});
-})();
+/* ---------- step 1 · Abby or John: plan the unit's assessment ---------- */
+ACT('abScene',{title:'Plan the assessment for a fractions unit',hook:'Hook: each assessment does a different job',role:'👩‍🏫 You teach maths with Abby and John. Every choice changes your class.',unit:'Decision',
+ meters:[['ins','🔍 Insight into thinking','#34466b'],['mot','🔥 Motivation','#a8854a'],['cmp','📊 Comparable data','#6d5a9e']],start:{ins:40,mot:45,cmp:40},
+ R:[{ic:'🍕',c:['You want to see exactly which steps each student gets wrong','when dividing fractions. (our example)'],q:'What do you use?',concept:'Abby\'s view.',o:[
+  [['An open task: students solve a real problem and explain each step,','scored with a rubric'],{ins:20,mot:10},['Abby\'s choice: she believes an authentic task with a rubric shows students\' thinking','and keeps them motivated (our note: its scores are harder to compare).'],1],
+  [['A standard computerised multiple-choice test'],{cmp:15,ins:-5},['Gives reliable, comparable scores (John\'s view), but shows little of','the reasoning behind a wrong answer.'],0],
+  [['Ask the class "any questions?" and move on'],{ins:-10},['You learn almost nothing about individual thinking.'],0]]},
+ {ic:'📋',c:['The principal wants scores she can compare across classes, in the','format of the end-of-year state test. (our example)'],q:'What do you use?',concept:'John\'s view.',o:[
+  [['The standard computerised test'],{cmp:20},['John\'s choice: reliable data, and practice in the format of the','high-stakes test.'],1],
+  [['Your own open project with a home-made rubric'],{ins:10,cmp:-5},['Rich, but not comparable across classes or like the state test.'],0],
+  [['Let students mark each other\'s work'],{cmp:-10},['Useful for learning, but not for comparable data.'],0]]},
+ {ic:'🤝',c:['Abby and John have to agree on one plan for the unit.'],q:'Which plan do you back?',concept:'John\'s compromise.',o:[
+  [['The standard test at the end, AND Abby\'s tasks built into the unit'],{ins:10,mot:10,cmp:10},['John\'s suggestion, and one defensible plan; the chapter leaves the case open.','One test documents learning, Abby\'s ideas guide teaching during the unit.'],1],
+  [['Only the computerised test'],{ins:-10,mot:-5},['Comparable, but you lose insight into thinking and some motivation.'],0],
+  [['Only Abby\'s open project'],{cmp:-10},['Rich insight, but no comparable data for the school.'],0]]},
+ {ic:'🤸',c:['A coach says "good" after almost every routine. Ryann\'s gym was','like this before new coaches arrived (p. 3).'],q:'What should the coach change?',concept:'The family stories.',o:[
+  [['Give specific corrections on each routine'],{ins:15,mot:10},['With detailed corrections and suggestions, Ryann\'s team became the best','in the state (p. 3): the kind of assessment can change how much is learned.'],1],
+  [['Praise even more enthusiastically'],{mot:-5},['Constant general praise gives no information about what to improve.'],0],
+  [['Stop giving feedback altogether'],{ins:-10,mot:-10},['Without feedback, nobody knows what to change.'],0]]}],
+ end:['Different assessments do different jobs: Abby\'s open task shows','thinking and motivates, John\'s test gives comparable data.','One test need not do every job, and the kind of assessment can','change how much students learn.']});
 
-/* ---------- step 3 · principles and Table 1.1 ---------- */
-(function(){
-const P=[['cog','Cognitive theory','assess prior knowledge; application'],['dif','Differentiation','choice, time, retesting'],['gol','Goal setting','standards and examples first'],['srg','Self-regulation','self-assessment, during teaching'],['eff','Self-efficacy','feedback linking effort to success']];
-const R=[
- {k:'a',ic:'📝',c:['Before the unit, Ms Ito gives a short task to find out what','students already know about ratios. (our example)'],pick:'cog',say:`<b>Cognitive theory:</b> learning builds on prior knowledge, so assess current knowledge to target teaching (Table 1.1).`},
- {k:'b',ic:'🔁',c:['Mr Silva gives slower pupils extra time and lets anyone retake','the test after revising. (our example)'],pick:'dif',say:`<b>Differentiation:</b> students vary, so offer choice, enough time, revision and retesting (Table 1.1).`},
- {k:'c',ic:'🎯',c:['Before teaching, Ms Haddad shows a weak, a good and an excellent','essay and explains the standard. (our example)'],pick:'gol',say:`<b>Goal setting:</b> make standards explicit before teaching and show examples at different levels (Table 1.1).`},
- {k:'d',ic:'🪞',c:['Each week students fill in a progress-monitoring chart on a real-life','problem and decide their own next step. (our example)'],pick:'srg',say:`<b>Self-regulation:</b> self-assessment and assessment during instruction help students monitor and manage their learning (Table 1.1).`},
- {k:'e',ic:'💬',c:['Mr Novak writes: "Your extra practice paid off: your graphs are','now labelled correctly." (our example)'],pick:'eff',say:`<b>Self-efficacy:</b> individual feedback linking effort and performance, encouraging internal attributions such as effort (Table 1.1).`},
- {k:'f',ic:'⚠️',c:['A teacher replaces all project work with weekly multiple-choice','quizzes, marked only right or wrong. (our example)'],q:'Which Table 1.1 advice does this go against most?',o:[['Limit objectively scored tests;','give progress-monitoring feedback'],['Show examples at','different levels'],['Allow revision','and retesting']],say:`For self-regulation, Table 1.1 advises limiting objectively scored assessments and giving progress-monitoring feedback. Right-or-wrong marks give no specific feedback.`},
- {k:'g',ic:'🧭',c:['McMillan summarises 20 years of research in two findings (p. 7).'],q:'Which is one of them?',o:[['Assessment influences learning,','not only documents it'],['Formal tests are the most','accurate evidence teachers have'],['Feedback matters mainly','for low achievers']],say:`Good teachers assess continually and adjust, and assessment influences learning: assessment that enhances learning matters as much as assessment that documents it.`}];
-SEQ('prScene','prOut',{title:'Which principle is this teacher using?',hook:'Hook: Table 1.1, from learning theory to assessment',unit:'Move',cue:'Tap the principle in the table this move puts into practice',
- draw(S){const op=openSet(S,R);let s=TB(320,63,'Table 1.1 (p. 8): principle → what it means for assessment','#34466b',11.5);
-  P.forEach((p,i)=>{const y=72+i*37,on=op.has(p[0]);s+=ZB(S,p[0],14,y,612,32,on,'#2f8a57','#e2f1e6',10)+TX(30,y+21,p[1],'font-weight="700" font-size="12" fill="#34466b"')+TX(200,y+21,on?'→ '+p[2]:'→ ?',`font-size="11.5" fill="${on?'#2f8a57':'#9aa3ad'}" font-weight="${on?600:400}"`)+'</g>'});
-  return s},
- rounds:R,end:['Assess during teaching, use self-assessment, and give','individual, specific feedback: motivation depends on it.'],
- endOut:`<b>🏁 Table 1.1 filled in:</b> each principle of how students learn has a consequence for assessment. The thread: assessment that enhances learning is as important as assessment that documents it.`,extras:[],top:262});
-})();
+/* ---------- step 2 · alignment and the forces ---------- */
+ACT('fxScene',{title:'Outside forces push on your tests',hook:'Hook: alignment, Figure 1.1',role:'👩‍🏫 You review your classroom assessment. Keep it aligned.',unit:'Situation',
+ meters:[['ali','🧭 Alignment','#34466b'],['lrn','🧠 Learning','#2f8a57']],start:{ali:40,lrn:45},
+ R:[{ic:'🎯',c:['Your goal: students explain their reasoning. Your test: 30 recall','items with one-word answers. (our example)'],q:'What do you do?',concept:'Alignment.',o:[
+  [['Rewrite the test so students must explain their reasoning'],{ali:20,lrn:10},['Alignment: goals, teaching and assessment reinforce each other and pull','in the same direction.'],1],
+  [['Keep the test; it is quick to mark'],{ali:-10},['Goal and test pull in different directions: the test does not show the goal.'],0],
+  [['Change the goal to recall, so it fits the test'],{ali:5,lrn:-10},['Aligned on paper, but you gave up the learning you wanted.'],0]]},
+ {ic:'🌐',c:['Employers say graduates cannot solve problems, work in teams or','persevere. Your tests only check facts. (our example)'],q:'What do you add?',concept:'21st-century knowledge, skills and dispositions.',o:[
+  [['Tasks that assess problem solving, collaboration and persistence'],{ali:15,lrn:10},['Schools must prepare students for a connected, information-based world, so','assessment has to cover thinking skills and dispositions too.'],1],
+  [['More factual items, to be thorough'],{ali:-10},['More of the same; the skills the world asks for stay unassessed.'],0],
+  [['Nothing: skills cannot be assessed'],{ali:-10},['McMillan argues assessment must cover them.'],0]]},
+ {ic:'💻',c:['Your school buys a test system that picks easier or harder items','after each answer. (our example)'],q:'How do you use it?',concept:'Technology.',o:[
+  [['For quick, item-level diagnosis, alongside tasks that show thinking'],{ali:10,lrn:10},['Technology offers item banks, adaptive tests, new item types (simulations)','and automated scoring (pp. 5–6). Using it alongside other tasks is our advice.'],1],
+  [['Replace all other assessment with it'],{ali:-5,lrn:-5},['Efficient, but one tool cannot do every assessment job (our advice).'],0],
+  [['Refuse to use it'],{ali:-5},['You miss useful tools, and students\' comfort with technology.'],0]]},
+ {ic:'🧠',c:['Research shows students build on what they already know and learn','best with specific feedback.'],q:'Which force is this?',concept:'Learning and motivation.',o:[
+  [['Cognitive and sociocultural theories of learning and motivation'],{ali:10,lrn:10},['How students learn and stay motivated is one of the six factors; step 3','looks at it closely.'],1],
+  [['Standards-based education'],{},['Standards say what to learn, not how learning works.'],0],
+  [['Data literacy'],{},['Data literacy is about using many data sources.'],0]]}],
+ end:['Classroom assessment sits inside six forces: 21st-century skills,','technology, learning and motivation, standards, high-stakes testing','and data literacy. Good assessment is aligned with all of them.']});
 
-/* ---------- step 4 · standards, high-stakes testing, data ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📜',c:['2002: the No Child Left Behind Act (NCLB) is passed in the US.'],q:'What did it require?',o:[['Annual tests and rising','% proficient (AYP)'],['National standards and','testing in major subjects'],['More state flexibility','in testing']],say:`NCLB required annual reading and maths tests (grades 3–8, once in 10–12) by 2005–2006, science from 2008–2009, and adequate yearly progress (AYP): rising percentages of proficient students (p. 9). National standards were Race to the Top (2009); flexibility came with ESSA (2015).`},
- {k:'b',ic:'🏁',c:['2015: Congress passes the Every Student Succeeds Act (ESSA).'],q:'What did ESSA change?',o:[['More flexibility for states,','with new testing demands'],['Stricter yearly targets','for every school'],['A national test','for all states']],say:`ESSA gave states more flexibility in testing and standards (p. 9).`},
- {k:'c',ic:'🏫',c:['A school\'s rating depends on its state test results. What do','teachers do with their own classroom tests? (our example)'],q:'Predict the most likely effect.',o:[['Copy the state test format;','more test prep'],['More open, authentic','tasks like Abby\'s'],['Fewer tests, more','informal observation']],say:`McMillan describes more items from online databases, more test preparation, teaching to the test and copying the state test formats (p. 10).`},
- {k:'d',ic:'🌤️',c:['A principal asks: if we focus on assessment that promotes','learning, will our state scores drop?'],q:'What would McMillan answer?',o:[['No: it also raises','accountability scores'],['Yes, unless items mirror','the state test format'],['Scores stay the same;','only motivation rises']],say:`His silver lining (p. 10): assessments chosen to promote learning also lead to higher accountability test results. This is his claim; no study is given here.`},
- {k:'e',ic:'📈',c:['A teacher combines test scores, attendance, behaviour and family','information to plan support. (our example)'],q:'Which skill is this?',o:[['Data literacy'],['Assessment literacy'],['Standards-based','education']],say:`Data literacy is broader than assessment literacy: it includes data on climate, attendance, behaviour and family (p. 11).`}];
-const M=[['a',2002,'NCLB','annual tests, AYP'],['',2009,'Race to the Top','national standards'],['b',2015,'ESSA','more flexibility']];
-SEQ('hsScene','hsOut',{title:'High stakes: what happens to classroom tests?',hook:'Hook: more testing, then some flexibility',unit:'Card',
- draw(S){let s=`<line x1="80" y1="84" x2="560" y2="84" stroke="#c9cfd9" stroke-width="4" stroke-linecap="round"/>`;
-  M.forEach((m,i)=>{const x=120+i*200,on=m[0]===''?DONE(S,'a'):DONE(S,m[0]);s+=`<circle cx="${x}" cy="84" r="9" fill="${on?'#2f8a57':'#fff'}" stroke="${on?'#2f8a57':'#34466b'}" stroke-width="2"/>`+TB(x,66,m[1],'#34466b',12.5);
-   s+=on?TB(x,108,m[2],'#2f3542',11.5)+TX(x,124,m[3],`${mid} class="t-s"`):TX(x,108,'?',`${mid} font-size="12" fill="#9aa3ad"`)});
-  const c=DONE(S,'c'),d=DONE(S,'d');
-  s+=BX(14,146,300,100,c?'#fbecea':'#fff',c?'#c0392b':'#c9cfd9',1.5,12)+TB(164,168,'Effect on classrooms','#c0392b',12)+(c?TL(164,190,['database items, test prep,','teaching to the test,','copying the state format'],`${mid} font-size="11" fill="#2f3542"`,15):TB(164,200,'?','#9aa3ad',13,400));
-  s+=BX(326,146,300,100,d?'#e2f1e6':'#fff',d?'#2f8a57':'#c9cfd9',1.5,12)+TB(476,168,'🌤️ Silver lining (claim)','#2f8a57',12)+(d?TL(476,190,['assessment that promotes','learning also raises','accountability scores'],`${mid} font-size="11" fill="#2f3542"`,15):TB(476,200,'?','#9aa3ad',13,400));
-  return s},
- rounds:R,end:['High stakes push classroom tests towards the state format;','McMillan argues learning-focused assessment pays off anyway.'],
- endOut:`<b>🏁 Two pulls:</b> accountability pulls towards test-like assessment, learning theory towards assessment during teaching. McMillan's silver lining says the second also raises scores, but present it as his argument.`,extras:[],top:262});
-})();
+/* ---------- step 3 · learning principles: redesign the unit ---------- */
+ACT('prScene',{title:'Redesign a unit with learning theory',hook:'Hook: Table 1.1, principles and their assessment practices',role:'👩‍🏫 You rebuild your ratio unit. Watch three things grow.',unit:'Decision',
+ meters:[['lrn','🧠 Learning','#2f8a57'],['eff','💪 Self-efficacy','#a8854a'],['srg','🧭 Self-regulation','#6d5a9e']],start:{lrn:40,eff:40,srg:35},
+ R:[{ic:'🧩',c:['The first lesson of the ratio unit is tomorrow.'],q:'How do you start?',concept:'Cognitive theory: build on prior knowledge.',o:[
+  [['A short task to find out what students already know about ratios'],{lrn:15},['Learning builds on prior knowledge, so assess it first (Table 1.1).'],1],
+  [['Start with chapter 1 straight away'],{lrn:-5},['You may teach what they know already, or skip what they lack.'],0],
+  [['Give the final test on day one'],{eff:-10},['Too early, and discouraging; it is not designed to show prior knowledge.'],0]]},
+ {ic:'⏳',c:['Some students need more time than others to master ratios.'],q:'What do you do?',concept:'Differentiation.',o:[
+  [['Extra time, and a chance to retake the test after revising'],{lrn:10,eff:10},['Differentiation: choice, time and retesting (Table 1.1).'],1],
+  [['Same time for everyone, no retakes'],{eff:-10},['Students who need more time are judged before they could master it.'],0],
+  [['Quietly give slower students an easier test'],{lrn:-5},['Lowers the standard instead of supporting them to reach it.'],0]]},
+ {ic:'📑',c:['Students will write a ratio-problem report next week.'],q:'What do you do first?',concept:'Goal setting.',o:[
+  [['Show a weak, a good and an excellent report, and explain the standard'],{lrn:10,srg:10},['Goal setting: share standards and examples before students start (Table 1.1).'],1],
+  [['Just say "do your best"'],{srg:-5},['Students do not know what good work looks like.'],0],
+  [['Hand out the criteria after grading'],{srg:-10},['Too late to steer the work.'],0]]},
+ {ic:'📈',c:['You want students to steer their own learning during the unit.'],q:'What do you add?',concept:'Self-regulation.',o:[
+  [['Weekly self-assessment: students chart progress and choose their next step'],{srg:20},['Self-regulation: self-assessment during teaching (Table 1.1).'],1],
+  [['You track everyone\'s progress privately'],{srg:-5},['Useful for you, but students do not learn to monitor themselves.'],0],
+  [['No tracking until the final test'],{srg:-10,lrn:-5},['No chance to adjust along the way.'],0]]},
+ {ic:'💬',c:['A student\'s graphs are finally labelled correctly after extra practice.'],q:'What do you write?',concept:'Self-efficacy.',o:[
+  [['"Your extra practice paid off: your graphs are now labelled correctly."'],{eff:20},['Self-efficacy: feedback that links effort to success, individual and specific','(Table 1.1).'],1],
+  [['"7 out of 10."'],{eff:-5},['A score alone says nothing about what worked or what to do next.'],0],
+  [['"Good."'],{},['Friendly, but not specific, and it does not link effort to success.'],0]]}],
+ end:['How students learn decides how to assess: build on prior knowledge,','differentiate, share goals, let students self-assess, and give','feedback that links effort to success. Three practices recur:','assess during teaching, self-assessment, specific feedback.']});
 
-/* ---------- step 5 · Doyle's five features ---------- */
-(function(){
-const D=[{k:'mul',nm:['Multi-','dimensionality'],ic:'🧺'},{k:'sim',nm:['Simultaneity'],ic:'🤹'},{k:'imm',nm:['Immediacy'],ic:'⏱️'},{k:'unp',nm:['Unpredict-','ability'],ic:'🎲'},{k:'his',nm:['History'],ic:'📚'}];
-const R=[
- {k:'a',ic:'🙋',c:['Michelle waits for Lucy to answer, while the rest of the group','grows restless and loses interest. (our example)'],pick:'mul',say:`<b>Multidimensionality:</b> many students and tasks compete for limited time; waiting for one student can hurt another's motivation (p. 13).`},
- {k:'b',ic:'👀',c:['While helping one reading group, Michelle keeps an eye on two','other groups and a pupil at the computer. (our example)'],pick:'sim',say:`<b>Simultaneity:</b> many things happen at once, and teachers monitor several activities at the same time.`},
- {k:'c',ic:'⚡',c:['Answers come one after another, and Michelle must decide within','seconds whether to probe or move on. (our example)'],pick:'imm',say:`<b>Immediacy:</b> the fast pace leaves little time to reflect before deciding.`},
- {k:'d',ic:'🚒',c:['A fire drill and a pupil feeling sick upset the planned','assessment activity. (our example)'],pick:'unp',say:`<b>Unpredictability:</b> events take unexpected turns and distractions are frequent.`},
- {k:'e',ic:'🗓️',c:['By October, pupils expect a quiz every Friday and know how','Michelle reacts to mistakes. (our example)'],pick:'his',say:`<b>History:</b> after a few weeks, routines and norms for behaviour are set; McMillan asks what expectations for assessment the teacher communicates (p. 14).`},
- {k:'f',ic:'🔢',c:['Research cited in the chapter estimates how many interactions a','teacher has with students each day (p. 13).'],q:'About how many?',o:[['1,000 to 1,500'],['200 to 300'],['3,000 to 5,000']],say:`1,000 to 1,500 interactions a day (Billups &amp; Rauth, 1987; Jackson, 1990), often with incomplete or inaccurate information.`}];
-SEQ('dyScene','dyOut',{title:'Why is this classroom decision hard?',hook:'Hook: Doyle\'s five features of classrooms',unit:'Moment',cue:'Tap the feature that makes this moment hard',
- draw(S){const op=openSet(S,R);let s='';
-  D.forEach((d,i)=>{const on=op.has(d.k);s+=TILE(S,on,{k:d.k,x:14+i*124,y:60,w:116,h:96,f:'#e3ecf7',c:'#34466b',ic:d.ic,nm:d.nm,q:d.nm},{ty:60,icy:30,ics:22,fs:11,lh:13})});
-  s+=BX(14,170,612,76,'#f6eedd','#c9a96e',1.3,12)+TB(320,194,'👩‍🏫 Michelle Barrow, 21 first graders (pp. 11–13)','#a8854a',12)+TB(320,216,DONE(S,'f')?'≈ 1,000 to 1,500 interactions a day':'How many interactions a day? ?',DONE(S,'f')?'#2f3542':'#9aa3ad',12)+TX(320,236,'every action is a decision; every decision needs evidence',`${mid} class="t-s"`);
-  return s},
- rounds:R,end:['Five features make decisions hard, so teachers need','accurate assessment all day long.'],
- endOut:`<b>🏁 Doyle's five features:</b> multidimensionality, simultaneity, immediacy, unpredictability and history. In this setting, good decisions depend on accurate assessment, reasoning and experience.`,extras:[],top:262});
-})();
+/* ---------- step 4 · standards, high stakes, data ---------- */
+ACT('hsScene',{title:'Accountability pressure: what do you do?',hook:'Hook: standards, high-stakes tests and data',role:'🏫 Your school is judged on its state test results.',unit:'Situation',
+ meters:[['scr','🎯 Test scores','#6d5a9e'],['lrn','🧠 Deep learning','#2f8a57'],['evd','📈 Use of evidence','#34466b']],start:{scr:45,lrn:45,evd:40},
+ R:[{ic:'📏',c:['The state publishes what every grade 5 pupil should know and be','able to do in maths. (our example)'],q:'What do you do with your unit?',concept:'Standards-based education.',o:[
+  [['Align your goals and tests with the standards'],{scr:10,lrn:5,evd:5},['Standards are agreed statements of what students should know and be','able to do; they frame what is taught and assessed.'],1],
+  [['Keep teaching your favourite topics'],{scr:-10},['Your tests no longer match what students are expected to learn.'],0],
+  [['Teach only the items likely to be on the test'],{scr:5,lrn:-10},['Narrows learning to the test.'],0]]},
+ {ic:'⚠️',c:['If too few pupils score proficient, the school may lose its','accreditation. Colleagues start copying the test format. (our example)'],q:'What do you do in your own class?',concept:'High-stakes testing, and McMillan\'s silver lining.',o:[
+  [['Choose classroom assessment that promotes learning'],{scr:10,lrn:15},['McMillan argues assessment chosen to promote learning, not only to show','performance, also leads to higher accountability scores.'],1],
+  [['Copy the state test format into every test, with lots of test prep'],{scr:5,lrn:-10},['What high-stakes testing pushes teachers towards: test-like items and','teaching to the test.'],0],
+  [['Drop classroom tests to save time for the state test'],{evd:-15,lrn:-5},['You lose the evidence you need to teach well.'],0]]},
+ {ic:'📜',c:['It is 2016, and your state gets more freedom to shape its own','testing approach.'],q:'Which law made this possible?',concept:'The laws behind high stakes.',o:[
+  [['ESSA, the Every Student Succeeds Act (2015)'],{evd:5},['ESSA gave states more flexibility, after NCLB (2002) made annual testing','and yearly progress targets the rule.'],1],
+  [['NCLB, No Child Left Behind (2002)'],{},['NCLB introduced annual testing and adequate yearly progress, the','opposite of more freedom.'],0],
+  [['Race to the Top (2009)'],{},['Race to the Top pushed towards national standards.'],0]]},
+ {ic:'🗂️',c:['You must plan support for pupils who are falling behind.'],q:'What do you base it on?',concept:'Data literacy.',o:[
+  [['Test scores, attendance, behaviour and family information together'],{evd:20},['Data literacy: using multiple sources of data, strongly promoted for all','educators (p. 10) and broader than assessment literacy (p. 11).'],1],
+  [['The state test score only'],{evd:-5},['One number misses most of the picture.'],0],
+  [['Your gut feeling'],{evd:-15},['Decisions without evidence.'],0]]}],
+ end:['Standards say what to assess, high-stakes tests push towards','test-like assessment, and data literacy asks teachers to combine','many sources. McMillan\'s claim: assessment that promotes','learning also raises test scores.']});
 
-/* ---------- step 6 · before, during, after ---------- */
-(function(){
-const R=[
- {k:'a',ic:'🎯',lab:'sets the unit\'s goals',c:['Ms Ruiz decides what students should be able to do by the end','of the unit. (our example)'],pick:'bef',say:`<b>Before instruction:</b> setting learning goals, choosing activities and preparing materials (p. 14).`},
- {k:'b',ic:'🐢',lab:'slows the pace',c:['Seeing puzzled faces, Ms Ruiz slows down and explains the step','again with a drawing. (our example)'],pick:'dur',say:`<b>During instruction:</b> decisions about delivery and pace, attention and adjustments to the plan.`},
- {k:'c',ic:'📝',lab:'grades, evaluates activities',c:['After the unit, she grades the projects and evaluates which','activities worked. (our example)'],pick:'aft',say:`<b>After instruction:</b> evaluating learning, the activities and herself; grading; deciding what to teach next.`},
- {k:'d',ic:'🧰',lab:'prepares materials',c:['She picks the worksheets and examples she will use on Monday.','(our example)'],pick:'bef',say:`<b>Before instruction:</b> preparing materials and choosing activities.`},
- {k:'e',ic:'👂',c:['Ms Ruiz listens to a pupil explain a sum and realises he has','misunderstood carrying. (our example)'],q:'Which use of assessment is this?',o:[['Diagnosing','misunderstandings'],['Monitoring effort','and progress'],['Documenting','learning']],say:`Diagnosing strengths, weaknesses, misunderstandings and errors is the first of McMillan's seven uses (p. 14).`},
- {k:'f',ic:'☂️',c:['A colleague says: "Assessment just means the tests we give."'],q:'What would McMillan reply?',o:[['It is an umbrella concept,','much more than testing'],['Yes, but only if the','tests are standardised'],['It means tests plus','the grades they lead to']],say:`Classroom assessment is gathering, interpreting and using evidence of learning to support decisions; an umbrella concept covering many techniques and uses (p. 14).`}];
-const C=[['bef','Before','goals, activities, materials','#34466b','#e3ecf7'],['dur','During','pace, attention, adjust','#a8854a','#f6eedd'],['aft','After','evaluate, grade, plan next','#2f8a57','#e2f1e6']];
-SEQ('baScene','baOut',{title:'Gather, interpret, use: when does the teacher decide?',hook:'Hook: assessment supports decisions before, during and after teaching',unit:'Action',cue:'Tap when this decision happens',
- draw(S){let s='';
-  C.forEach((c,i)=>{const x=14+i*208,it=R.filter(r=>r.pick===c[0]&&DONE(S,r.k));s+=ZB(S,c[0],x,54,196,140,it.length>0,c[3],c[4])+TB(x+98,78,c[1]+' instruction',c[3],13)+TX(x+98,96,c[2],`${mid} class="t-s"`)+it.map((r,j)=>TB(x+98,124+j*20,'✓ '+r.lab,'#2f3542',11,600)).join('')+'</g>';if(i<2)s+=TB(x+202,128,'▶','#c9a96e',14)});
-  s+=BX(14,204,612,44,'#fff','#e8e1d3',1.2,12)+TB(320,224,'Classroom assessment = gathering, interpreting and using evidence of learning','#34466b',11.5)+TX(320,240,'to support teacher decisions (p. 14)',`${mid} class="t-s"`);
-  return s},
- rounds:R,end:['Assessment supports decisions before, during and after','teaching, and is much more than testing.'],
- endOut:`<b>🏁 The definition in action:</b> gather evidence, interpret it, use it, at every moment of teaching. That is why McMillan calls assessment an umbrella concept.`,extras:[],top:262});
-})();
+/* ---------- step 5 · a day as Michelle ---------- */
+ACT('dyScene',{title:'A day as Michelle: decide in seconds',hook:'Hook: Doyle\'s five features of classrooms',role:'👩‍🏫 You are Michelle, with 21 first graders (pp. 11–13).',unit:'Moment',
+ meters:[['eng','🙌 Class engagement','#a8854a'],['inf','🔍 Quality of your information','#34466b']],start:{eng:55,inf:45},
+ R:[{ic:'🙋',c:['Sarah struggles with a higher-level question, and the rest of the','group grows restless. (our example)'],q:'What do you do?',concept:'Multidimensionality.',o:[
+  [['Give Sarah a quick hint, note her difficulty, and involve the group'],{eng:10,inf:10},['Many students and tasks compete for limited time: waiting for one','student can hurt another\'s motivation (p. 13).'],1],
+  [['Wait as long as Sarah needs'],{eng:-15,inf:5},['Fair to Sarah, but the others lose interest.'],0],
+  [['Skip Sarah without comment'],{inf:-10},['You lose information about what Sarah does not understand.'],0]]},
+ {ic:'👀',c:['You help one reading group while two other groups work, and a','pupil is at the computer. (our example)'],q:'What do you do?',concept:'Simultaneity.',o:[
+  [['Scan the room regularly while you help the group'],{eng:10,inf:10},['Many things happen at once, so good teachers monitor several activities','at the same time.'],1],
+  [['Focus only on your group'],{eng:-10,inf:-5},['The rest of the class drifts and you do not notice.'],0],
+  [['Stop all groups to supervise one at a time'],{eng:-10},['Learning stops for everyone else.'],0]]},
+ {ic:'⚡',c:['Answers come one after another, and you have seconds to decide','whether to probe or move on. (our example)'],q:'What helps most?',concept:'Immediacy.',o:[
+  [['Clear goals and a quick sign you planned to check understanding'],{inf:15},['The pace is rapid, leaving little time for reflection (p. 14); knowing','in advance what to look for helps (our advice).'],1],
+  [['Take every decision slowly'],{eng:-10},['The pace of a classroom does not allow it.'],0],
+  [['Never probe; keep moving'],{inf:-10},['Quick, but you miss misunderstandings.'],0]]},
+ {ic:'🚒',c:['A fire drill and a pupil feeling sick upset your planned','assessment activity. (our example)'],q:'What do you do?',concept:'Unpredictability.',o:[
+  [['Move the activity and use a short check later in the day'],{eng:5,inf:10},['Events take unanticipated turns and distractions are frequent (p. 14);','a flexible plan helps (our advice).'],1],
+  [['Cancel the assessment for good'],{inf:-10},['You lose the evidence you needed.'],0],
+  [['Rush through it in five minutes'],{inf:-5,eng:-5},['Rushed evidence is poor evidence.'],0]]},
+ {ic:'🗓️',c:['It is October. Pupils expect a quiz every Friday and know how you','react to mistakes. (our example)'],q:'Which feature is this?',concept:'History.',o:[
+  [['History: routines and expectations are set after a few weeks'],{inf:10},['McMillan asks what expectations for assessment the teacher communicates','in those first weeks (p. 14).'],1],
+  [['Immediacy'],{},['Immediacy is about the fast pace of decisions.'],0],
+  [['Simultaneity'],{},['Simultaneity is about many things happening at once.'],0]]}],
+ end:['A teacher may have as many as 1,000 or even 1,500 interactions a day,','often with incomplete or inaccurate information (p. 13). Doyle\'s five features make','decisions hard: multidimensionality, simultaneity, immediacy,','unpredictability and history. Accurate assessment makes them better.']});
+
+/* ---------- step 6 · before, during, after: one unit ---------- */
+ACT('baScene',{title:'Gather, interpret, use: one unit, many decisions',hook:'Hook: classroom assessment supports decisions before, during and after',role:'👩‍🏫 You are Ms Ruiz, teaching a unit on adding big numbers. (our example)',unit:'Decision',
+ meters:[['bef','Before','#34466b'],['dur','During','#a8854a'],['aft','After','#2f8a57']],start:{bef:20,dur:20,aft:20},
+ R:[{ic:'🎯',c:['Before the unit starts.'],q:'Which decision belongs here?',concept:'Before instruction.',o:[
+  [['Decide what students should be able to do, and choose activities'],{bef:30},['Before instruction: setting goals, choosing activities and preparing','materials (p. 14).'],1],
+  [['Slow down because faces look puzzled'],{},['That is a decision during instruction.'],0],
+  [['Grade the projects'],{},['That is a decision after instruction.'],0]]},
+ {ic:'🤔',c:['Mid-lesson, many pupils look puzzled at the carrying step.'],q:'What do you do?',concept:'During instruction.',o:[
+  [['Slow down and explain the step again with a drawing'],{dur:30},['During instruction: decisions about pace, attention and adjusting the plan.'],1],
+  [['Continue as planned; the test will show it'],{dur:-5},['The evidence is in front of you; using it now is assessment too.'],0],
+  [['Give a surprise grade'],{},['Grading belongs after instruction, and does not help them now.'],0]]},
+ {ic:'👂',c:['A pupil explains a sum aloud, and you realise he has','misunderstood carrying.'],q:'Which use of assessment is this?',concept:'Diagnosing.',o:[
+  [['Diagnosing misunderstandings and errors'],{dur:15},['Diagnosing strengths, weaknesses, misunderstandings and errors is the','first of McMillan\'s seven uses (p. 14).'],1],
+  [['Documenting learning for the report'],{},['Documenting records learning; here you found an error to fix.'],0],
+  [['Informing parents'],{},['Not yet: first you need to fix the misunderstanding.'],0]]},
+ {ic:'📝',c:['The unit is over.'],q:'What do you do now?',concept:'After instruction.',o:[
+  [['Grade, evaluate which activities worked, and plan what is next'],{aft:30},['After instruction: evaluating learning, activities and yourself, grading,','and deciding what to teach next.'],1],
+  [['Start the next unit without looking back'],{aft:-5},['You miss what this unit can teach you.'],0],
+  [['Only file the grades'],{aft:5},['Grades are one use; evaluating your teaching is another.'],0]]},
+ {ic:'☂️',c:['A colleague says: "Assessment just means the tests we give."'],q:'What do you answer?',concept:'An umbrella concept.',o:[
+  [['It is gathering, interpreting and using evidence to support decisions'],{bef:5,dur:5,aft:5},['McMillan\'s definition: an umbrella concept, far more than testing, with','seven uses (p. 14).'],1],
+  [['Yes, tests and the grades they lead to'],{},['Too narrow: observation, questions and self-assessment count too.'],0],
+  [['Only standardised tests count'],{},['Far too narrow.'],0]]}],
+ end:['Classroom assessment = gathering, interpreting and using evidence','of learning to support decisions, before, during and after','teaching: an umbrella concept with seven uses.']});
 
 Object.assign(TT,{
 'r-mc-1':{fit:'The theme asks how classroom assessment can improve learning and motivation, not only measure them. This step shows, through one case, that the choice of assessment matters.',
@@ -141,7 +197,7 @@ Object.assign(TT,{
  think:'A runner who only practises the exact race route may run that route well, but a runner who trains properly will usually run the race well too.',
  tip:'Present the silver lining as McMillan\'s argument, not a finding. Know that ESSA gave states more flexibility after NCLB.'},
 'r-mc-5':{fit:'The theme asks why assessment belongs inside teaching. This step shows that teaching is a stream of decisions that all need evidence.',
- key:'Teachers have about <b>1,000 to 1,500 interactions</b> a day, often with incomplete information. <b>Doyle\'s five features</b> (multidimensionality, simultaneity, immediacy, unpredictability, history) make decisions hard.',
+ key:'Teachers may have <b>as many as 1,000 or even 1,500 interactions</b> a day, often with incomplete or inaccurate information. <b>Doyle\'s five features</b> (multidimensionality, simultaneity, immediacy, unpredictability, history) make decisions hard.',
  think:'Like an air-traffic controller: many planes, all at once, no time to think, surprises, and fixed routines; every call needs a quick but accurate read of the screen.',
  tip:'The classic mix-up is simultaneity (many things at once) versus immediacy (no time to reflect). Multidimensionality is about many tasks and students competing for limited resources.'},
 'r-mc-6':{fit:'The theme asks what classroom assessment is. This step gives McMillan\'s definition and its uses.',

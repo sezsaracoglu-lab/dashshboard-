@@ -16,8 +16,8 @@ STEPS=[]
 STEPS.append(dict(t='Assessment can change learning',k='Who wrote it, the opening case, and two stories',
 h2='Two teachers, one test: what is assessment for?',
 vq='Why does McMillan say that the kind of assessment a teacher chooses can change how much students learn?',
-scene='abScene',cap='Our teacher needs, sorted with the arguments Abby and John give in the chapter\'s opening case (pp. 2–3).',
-guide=['Read what the teacher needs to find out.','<b>Decide</b> whether Abby\'s open pizza task or John\'s standard computerised test gives her that.','The last card asks what John\'s compromise shows, and what the family stories are evidence of.'],
+scene='abScene',cap='Our teacher needs, sorted with the arguments Abby and John give in the chapter\'s opening case (pp. 2–3). The meters show our illustration of the reading\'s ideas, not data.',
+guide=['Read the situation at the top: you are the teacher.','<b>Choose</b> what you would do from three real options.','Watch the meters react, then read why: the idea and the reading behind it.','At the end, see how many strongest choices you made, and play again for a new order.'],
 cards=[QS('If two teachers both "assess" a unit, can it still matter which assessment they choose?',
  'Themes 1 to 6 were about how students learn, stay motivated, regulate themselves and belong. Theme 7 asks how assessment fits into all of that. This first reading is the opening chapter of a textbook for future teachers; it sets the scene for the whole meeting before readings 2 and 3 zoom into formative assessment and self-regulation.',
  ['Who wrote it, and what kind of text it is','What Abby and John disagree about','What John\'s compromise tells us','What the two family stories are meant to show']),
@@ -47,8 +47,8 @@ trap=('The chapter shows that open tasks like Abby\'s are better than standard t
 STEPS.append(dict(t='Alignment and six forces',k='Why one teacher\'s test depends on the world outside the classroom',
 h2='Alignment: six forces that shape classroom assessment',
 vq='What does alignment mean, and which six contextual factors shape classroom assessment (Figure 1.1)?',
-scene='fxScene',cap='The six factors are McMillan\'s Figure 1.1 (p. 5), drawn by us. The events on the cards are our examples.',
-guide=['Read the news or classroom event on the card.','<b>Tap</b> the factor in the picture that it comes from.','When all six are found, the picture shows Figure 1.1 complete.'],
+scene='fxScene',cap='The six factors are McMillan\'s Figure 1.1 (p. 5), drawn by us. The events on the cards are our examples. The meters show our illustration of the reading\'s ideas, not data.',
+guide=['Read the situation at the top: you are the teacher.','<b>Choose</b> what you would do from three real options.','Watch the meters react, then read why: the idea and the reading behind it.','At the end, see how many strongest choices you made, and play again for a new order.'],
 cards=[QS('Why should one teacher\'s end-of-unit test depend on laws, technology and business?',
  'Step 1 showed that Abby and John disagree. Part of the reason is that each is responding to different pressures from outside the classroom. McMillan names those pressures, and he connects them with one idea he uses throughout the book: alignment.',
  ['What alignment means','The six factors in Figure 1.1','Why 21st-century skills change what we assess','How technology changes assessment']),
@@ -78,8 +78,8 @@ trap=('Alignment means making classroom tests look like the state test.','Alignm
 STEPS.append(dict(t='Learning, motivation and feedback',k='Factor 3, Table 1.1, and why feedback is the heart of it',
 h2='How students learn decides how we should assess',
 vq='Which learning and motivation principles does McMillan list, and what do they mean for assessment (Table 1.1)?',
-scene='prScene',cap='The principles and implications are McMillan\'s Table 1.1 (p. 8), shortened by us. The classroom moves on the cards are our examples.',
-guide=['Read what the teacher does.','<b>Decide</b> which principle from Table 1.1 the move puts into practice, or which one it ignores.','Each right answer fills in that row of the table.'],
+scene='prScene',cap='The principles and implications are McMillan\'s Table 1.1 (p. 8), shortened by us. The classroom moves on the cards are our examples. The meters show our illustration of the reading\'s ideas, not data.',
+guide=['Read the situation at the top: you are the teacher.','<b>Choose</b> what you would do from three real options.','Watch the meters react, then read why: the idea and the reading behind it.','At the end, see how many strongest choices you made, and play again for a new order.'],
 cards=[QS('If students build knowledge themselves, what does that mean for the way we test them?',
  'Step 2 named six factors. McMillan calls this third one the point where theory meets practice, because it says how children actually learn and what keeps them going. It is the core of the chapter, and it explains why feedback matters so much.',
  ['What the learning principles say','Why motivation depends on feedback','The two research findings to know','Table 1.1: what each principle means for assessment']),
@@ -110,8 +110,8 @@ trap=('Table 1.1 recommends more objectively scored tests so feedback can be fas
 STEPS.append(dict(t='Standards, high-stakes tests and data',k='Factors 4, 5 and 6, and McMillan\'s silver lining',
 h2='Standards, high-stakes testing and data literacy',
 vq='How do standards, high-stakes testing and data literacy shape classroom assessment, and what is the silver lining?',
-scene='hsScene',cap='The laws and dates are those in the chapter (pp. 7–10), on our timeline. The school events on the cards are our examples.',
-guide=['A law or a school event appears.','<b>Choose</b> what it did, or predict its effect on the classroom.','The last card asks what McMillan\'s silver lining says.'],
+scene='hsScene',cap='The laws and dates are those in the chapter (pp. 7–10), on our timeline. The school events on the cards are our examples. The meters show our illustration of the reading\'s ideas, not data.',
+guide=['Read the situation at the top: you are the teacher.','<b>Choose</b> what you would do from three real options.','Watch the meters react, then read why: the idea and the reading behind it.','At the end, see how many strongest choices you made, and play again for a new order.'],
 cards=[QS('When a lot depends on the state test, what happens to the tests teachers make themselves?',
  'Step 3 described assessment as it should be, based on how students learn. This step shows the pressure in the other direction: standards and accountability tests. It explains why John\'s test was so attractive, and why McMillan still sides with assessment that promotes learning.',
  ['What standards-based education is','What high-stakes tests are, and the US laws behind them','What they do to classroom assessment','McMillan\'s silver lining','What data literacy asks of teachers']),
@@ -147,11 +147,11 @@ cards=[QS('When a lot depends on the state test, what happens to the tests teach
 trap=('McMillan argues that teachers must choose between preparing for high-stakes tests and promoting learning.','His silver lining says assessment chosen to promote learning also leads to higher accountability scores, so the focus should be on learning and motivation.')))
 
 # ---------- 5 ----------
-STEPS.append(dict(t='A day of decisions',k='Michelle\'s day, 1,000 to 1,500 interactions, and Doyle\'s five features',
+STEPS.append(dict(t='A day of decisions',k='Michelle\'s day, up to 1,500 interactions, and Doyle\'s five features',
 h2='Teaching is a stream of decisions',
 vq='Why does a teacher need assessment all day long, and what makes classroom decisions so hard?',
-scene='dyScene',cap='Doyle\'s five features of classrooms (1986) as listed on pp. 13–14, drawn by us. The classroom moments are our examples.',
-guide=['A moment from a teacher\'s day appears.','<b>Tap</b> which of Doyle\'s five features makes that moment hard.','The end shows all five features with their meaning.'],
+scene='dyScene',cap='Doyle\'s five features of classrooms (1986) as listed on pp. 13–14, drawn by us. The classroom moments are our examples. The meters show our illustration of the reading\'s ideas, not data.',
+guide=['Read the situation at the top: you are the teacher.','<b>Choose</b> what you would do from three real options.','Watch the meters react, then read why: the idea and the reading behind it.','At the end, see how many strongest choices you made, and play again for a new order.'],
 cards=[QS('How many decisions does a teacher make in one day, and what are they based on?',
  'Steps 2 to 4 showed the forces around assessment. Now McMillan zooms into one classroom to show why assessment has to happen all the time: teaching is a long chain of quick decisions, and each decision needs some evidence about students.',
  ['A day with Michelle','How many interactions a teacher has','Doyle\'s five features of classrooms','What follows for assessment']),
@@ -160,8 +160,8 @@ cards=[QS('How many decisions does a teacher make in one day, and what are they 
  'Michelle Barrow teaches 21 first graders (pp. 11–13). Before school she reviews papers to see who grasped yesterday\'s concepts. In the morning she checks whether Dawn really reads the words or has memorised them, tells Lucy she has improved, notices that Kevin has poor fine-motor skills, sees that Sarah struggles with higher-level questions, and makes a mental note to split the gifted group. After school she grades, checks portfolios and calls parents.'+
  SO('assessment is not one event at the end; it is the evidence behind dozens of small judgments every day.')+BR('Next: how many interactions that adds up to.')+'</p>'),
 ('How many interactions does a teacher have?',
- '<p>'+A('Research cited in the chapter suggests 1,000 to 1,500 interactions with students per day, often with incomplete or inaccurate information.')+
- 'McMillan cites Billups and Rauth (1987) and Jackson (1990): a teacher may have 1,000 to 1,500 interactions with students every day, and many decisions are made with incomplete or inaccurate information (p. 13). <i>Our arithmetic:</i> over a five-hour teaching day, that is roughly one interaction every 12 to 18 seconds.'+
+ '<p>'+A('Research cited in the chapter suggests as many as 1,000 or even 1,500 interactions with students per day, often with incomplete or inaccurate information.')+
+ 'McMillan cites Billups and Rauth (1987) and Jackson (1990): a teacher may have as many as 1,000 or even 1,500 interactions with students every day, and many decisions are made with incomplete or inaccurate information (p. 13). <i>Our arithmetic:</i> over a five-hour teaching day, that is roughly one interaction every 12 to 18 seconds.'+
  SO('teachers cannot stop and run a test before every decision; they rely on quick, informal assessment, so it had better be accurate.')+BR('Next: why these decisions are so hard.')+'</p>'),
 ('What makes classroom decisions hard?',
  '<p>'+A('Doyle (1986) names five features of classrooms: multidimensionality, simultaneity, immediacy, unpredictability and history.')+
@@ -172,7 +172,7 @@ cards=[QS('How many decisions does a teacher make in one day, and what are they 
  'Because classrooms are complex and fast, good decisions need good evidence. McMillan concludes that an effective teacher makes decisions reflectively, drawing on evidence from assessment together with reasoning and experience (pp. 13–14). <i>Our example:</i> Michelle\'s quick check on Dawn\'s reading is only useful if it is accurate; a wrong judgment leads to the wrong book, the wrong group, the wrong help.'+
  SO('this is why the chapter treats assessment as part of teaching itself, which the definition in step 6 makes explicit.')+BR('Last card: what you can now answer.')+'</p>'),
 ('What can you now answer?',RECAP('Teaching is a stream of quick decisions in a complex classroom, so teachers need accurate assessment all day long.',
- [('Michelle\'s day?','Every action is a decision based on assessing students (pp. 11–13).'),('How many interactions?','1,000 to 1,500 per day, often with incomplete information (p. 13).'),('Doyle\'s five features?','Multidimensionality, simultaneity, immediacy, unpredictability, history.'),('What follows?','Decide reflectively, using evidence from assessment, reasoning and experience.')],
+ [('Michelle\'s day?','Every action is a decision based on assessing students (pp. 11–13).'),('How many interactions?','As many as 1,000 or even 1,500 a day, often with incomplete or inaccurate information (p. 13).'),('Doyle\'s five features?','Multidimensionality, simultaneity, immediacy, unpredictability, history.'),('What follows?','Decide reflectively, using evidence from assessment, reasoning and experience.')],
  'match a classroom moment to one of Doyle\'s features; choose why assessment is needed during teaching.',
  'Next step: ⑥ what classroom assessment is, and when teachers decide.'))],
 trap=('Immediacy means that many things happen in the classroom at the same time.','That is simultaneity. Immediacy means the pace is fast, so there is little time to reflect before deciding.')))
@@ -181,8 +181,8 @@ trap=('Immediacy means that many things happen in the classroom at the same time
 STEPS.append(dict(t='What classroom assessment is',k='The definition, seven uses, and decisions before, during and after teaching',
 h2='Classroom assessment: gathering, interpreting and using evidence',
 vq='How does McMillan define classroom assessment, what is it used for, and when do teachers make decisions?',
-scene='baScene',cap='The definition, the seven uses and the before/during/after decisions are McMillan\'s (p. 14), drawn by us. The teacher actions are our examples.',
-guide=['A teacher action appears.','<b>Tap</b> when it happens: before, during or after instruction.','The last two cards ask which use of assessment an action serves, and what assessment covers.'],
+scene='baScene',cap='The definition, the seven uses and the before/during/after decisions are McMillan\'s (p. 14), drawn by us. The teacher actions are our examples. The meters show our illustration of the reading\'s ideas, not data.',
+guide=['Read the situation at the top: you are the teacher.','<b>Choose</b> what you would do from three real options.','Watch the meters react, then read why: the idea and the reading behind it.','At the end, see how many strongest choices you made, and play again for a new order.'],
 cards=[QS('After all this, what exactly counts as classroom assessment?',
  'Step 5 showed that teachers decide all day long, based on evidence. McMillan now gives his definition, which follows directly from that idea, lists what assessment is used for, and starts to sort decisions by when they are made.',
  ['The definition of classroom assessment','Why it is an umbrella concept','The seven uses','Decisions before, during and after instruction']),
