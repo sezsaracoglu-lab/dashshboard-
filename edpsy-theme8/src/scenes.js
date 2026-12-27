@@ -37,19 +37,64 @@ COLSEQ('tyScene','tyOut',{title:'Which type of transfer is this?',hook:'Hook: ho
  end:['Near = similar contexts; far = remote contexts; negative =','earlier learning gets in the way.'],
  endOut:`<b>🏁 Two dimensions:</b> how far the new context is, and whether the old learning helps (positive) or hinders (negative). Research focuses on positive transfer, because negative transfer is mostly an early-stage problem.`});
 
-/* ---------- step 3 · low road or high road ---------- */
-COLSEQ('lhScene','lhOut',{title:'Low road or high road?',hook:'Hook: practise it until automatic, or understand the principle',unit:'Moment',cue:'Tap the road this moment uses',
- cols:[['lo','🛣️ Low road · hugging','practice, similarity, automatic','#a8854a','#f6eedd'],['hi','🧭 High road · bridging','mindful abstraction, connections','#6d5a9e','#efeaf7']],
- R:[{k:'a',ic:'🚚',lab:'truck feels like sedan',c:['Driving a small truck for the first time feels just like driving','a sedan.'],pick:'lo',say:`Reflexive, habitual response from long practice: <b>low road</b> (p. 96).`},
- {k:'b',ic:'💻',lab:'C++ → game project',c:['After a C++ course, a student deliberately looks for links between','what she learned and a new game-design project.'],pick:'hi',say:`A deliberate search for connections: <b>high road</b> (p. 96).`},
- {k:'c',ic:'🤝',lab:'mock interviews',c:['A job counsellor runs mock interviews instead of giving general','rules for interviews.'],pick:'lo',say:`<b>Hugging</b>: the learning looks like the target performance, for automatic transfer (p. 96).`},
- {k:'d',ic:'🧠',lab:'strategy from past exams',c:['An instructor asks students to build an exam strategy from their','previous exam experiences.'],pick:'hi',say:`<b>Bridging</b>: students abstract a general plan from their experiences (p. 96).`},
- {k:'e',ic:'✈️',lab:'Newton → model aircraft',c:['A student applies Newton\'s laws to building a model aircraft.'],pick:'hi',say:`Flexible adaptation of a principle to a new environment: <b>high road</b> (p. 96).`},
- {k:'f',ic:'📝',lab:'sample exam questions',c:['A teacher gives sample exam questions instead of only explaining','exam strategies.'],pick:'lo',say:`<b>Hugging</b> (p. 96).`},
- {k:'g',ic:'🏫',c:['Thorndike studied 8,564 high school students. What did maths,','physics, Latin and French do for their problem-solving?'],q:'Choose the finding',o:[['Very little','effect'],['A large','improvement'],['Only Latin','helped']],say:`They had very little effect on strategic thinking and problem-solving, so Thorndike stressed the link between school content and real-life demands (p. 95).`},
- {k:'h',ic:'💧',c:['Hendrickson and Schroeder (1941) criticised the theory of identical','elements. What helped transfer more than very similar tasks?'],q:'Choose the finding',o:[['Being able to formulate','the general principle'],['More repetition of the','same task'],['Longer training','sessions']],say:`Formulating the general principle (water refraction) was more effective than highly similar tasks (p. 102).`}],
- end:['Low road: practice makes similar tasks automatic (hugging).','High road: abstract the principle and connect (bridging).'],
- endOut:`<b>🏁 Two roads:</b> similarity and practice (identical elements, low road), or understanding and deliberate connection (high road). Teachers hug for the first and bridge for the second.`});
+/* ---------- step 3 · TRAINING LAB: design a training, predict, run, read the result ---------- */
+(function(){const svg=document.getElementById('lhScene');if(!svg)return;
+const M=[
+ {ic:'🎧',t:'Mission 1 · Call centre',d:['Next week, new staff handle standard customer calls','that follow exactly the script they will practise.'],need:{n:75},goal:'near test at least 75'},
+ {ic:'🛠️',t:'Mission 2 · New machine',d:['Engineers must fix faults in a new machine that nobody','has seen yet, so you cannot practise the real faults.'],need:{f:65},goal:'far test at least 65'},
+ {ic:'🩺',t:'Mission 3 · Junior doctors',d:['They must do routine checks quickly AND cope with','unusual cases nobody can predict.'],need:{n:60,f:50},goal:'near at least 60 and far at least 50'}];
+let S={m:0,h:1,b:1,pred:null,run:false,score:0,anim:0};
+const NEAR=(h,b)=>30+15*h+6*b, FAR=(h,b)=>15+4*h+16*b;
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const C=(x,y,t,c='#2f3542',sz=12,w=700,anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
+const BTN=(a,x,y,w,h,label,on,c='#34466b',f='#e3ecf7',sz=12)=>`<g data-a="${a}" style="cursor:pointer">`+BX(x,y,w,h,on?c:'#fff',c,2,h/2,'filter="drop-shadow(0 2px 2px rgba(0,0,0,.12))"')+C(x+w/2,y+h/2+4,label,on?'#fff':c,sz)+'</g>';
+function met(n,f){const q=M[S.m].need;return (q.n==null||n>=q.n)&&(q.f==null||f>=q.f)}
+function draw(){const m=M[S.m],end=S.m>=M.length;let s=HH('Training lab: design it, predict, then test it','Your choices are on the left; the two tests on the right');
+ if(end){s+=BX(40,90,560,300,'#f6eedd','#c9a96e',2,18)+C(320,140,'🏁 '+S.score+' of 3 missions met','#a8854a',20)+
+  C(320,185,'Copying the real task (hugging) builds automatic, low road transfer:','#2f3542',13,500)+C(320,205,'it wins when the new situation looks like the practice (near transfer).','#2f3542',13,500)+
+  C(320,240,'Prompts to find the principle (bridging) build high road transfer:','#2f3542',13,500)+C(320,260,'it wins when nobody can predict the new situation (far transfer).','#2f3542',13,500)+
+  C(320,300,'With limited time, the right mix depends on how far the new situation is.','#34466b',13,700)+
+  C(320,350,'The scores are our illustration of Perkins and Salomon\'s idea, not data from the reading.','#6b7280',11,500)+
+  BTN('again',230,410,180,40,'↻ Play again',true);svg.innerHTML=s;return}
+ s+=BX(14,52,612,62,'#fbf8f1','#c9a96e',1.5,12)+T(30,86,m.ic,'font-size="26"')+C(66,74,m.t,'#a8854a',13,700,'start')+C(66,92,m.d[0],'#2f3542',11.5,500,'start')+C(66,107,m.d[1],'#2f3542',11.5,500,'start');
+ // controls
+ s+=BX(14,124,300,176,'#fff','#e8e1d3',1.5,14)+C(164,144,'Your training · 4 blocks of time','#34466b',12.5);
+ const row=(y,k,lab1,lab2,val,c)=>{let r=C(30,y,lab1,c,12,700,'start')+C(30,y+15,lab2,'#6b7280',10.5,500,'start');
+  r+=S.run?'':BTN(k+'-',30,y+24,34,30,'−',false,c);
+  for(let i=0;i<4;i++)r+=`<circle cx="${92+i*30}" cy="${y+39}" r="11" fill="${i<val?c:'#fff'}" stroke="${c}" stroke-width="2"/>`;
+  r+=S.run?'':BTN(k+'+',218,y+24,34,30,'+',false,c);return r};
+ s+=row(166,'h','🛣️ Practise the real task (hugging)','e.g. mock calls, sample questions',S.h,'#a8854a');
+ s+=row(232,'b','🧭 Find the principle (bridging)','e.g. "why does this work? where else?"',S.b,'#6d5a9e');
+ const used=S.h+S.b;s+=C(164,296,used+' of 4 blocks used'+(used>=4?' · budget full':''),used>=4?'#c0392b':'#6b7280',11,600);
+ // results
+ s+=BX(326,124,300,176,'#fff','#e8e1d3',1.5,14)+C(476,144,'The two tests after training','#34466b',12.5);
+ const n=NEAR(S.h,S.b),f=FAR(S.h,S.b),k=S.run?Math.min(1,S.anim):0,base=280,H=110;
+ const bar=(x,lab,sub,v,c,need)=>{let r=BX(x,base-H,70,H,'#f6f7f9','#e8e1d3',1,8)+`<rect x="${x}" y="${base-H*v/100*k}" width="70" height="${H*v/100*k}" rx="8" fill="${c}"/>`;
+  if(need!=null)r+=`<line x1="${x-6}" x2="${x+76}" y1="${base-H*need/100}" y2="${base-H*need/100}" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>`+C(x+80,base-H*need/100+4,'goal '+need,'#c0392b',10,700,'start');
+  r+=C(x+35,base+14,lab,'#2f3542',11.5)+C(x+35,base+27,sub,'#6b7280',9.5,500);if(S.run&&k>=1)r+=C(x+35,base-H*v/100-6,Math.round(v),'#2f3542',13);return r};
+ const q=m.need;s+=bar(366,'Near test','same kind of task',n,'#a8854a',q.n)+bar(516,'Far test','a new situation',f,'#6d5a9e',q.f);
+ // prediction + run
+ if(!S.run){s+=C(320,332,'1. Before you run it: which test will go better with your training?','#34466b',12.5);
+  [['pn','Near test'],['pf','Far test'],['pe','About equal']].forEach((o,i)=>s+=BTN(o[0],86+i*164,344,140,34,o[1],S.pred===o[0]));
+  s+=C(320,404,'2. Then run the training','#34466b',12.5)+(S.pred&&used>0?BTN('run',220,414,200,40,'▶ Run the training',true,'#2f8a57'):C(320,438,S.pred?'Place at least one block':'Make your prediction first','#9aa3ad',11.5,600))}
+ else if(k>=1){const ok=met(n,f),pr=(n-f>8?'pn':f-n>8?'pf':'pe'),pok=S.pred===pr;
+  s+=BX(14,312,612,128,ok?'#e2f1e6':'#fbecea',ok?'#2f8a57':'#c0392b',1.8,14)+C(320,336,(ok?'✅ Mission met':'❌ Mission not met')+' · goal: '+m.goal,ok?'#2f8a57':'#c0392b',13.5);
+  s+=C(320,356,'Your prediction was '+(pok?'right':'off')+': the '+(pr==='pn'?'near test':pr==='pf'?'far test':'two tests came out about equal')+(pr==='pe'?'.':' came out higher.'),'#2f3542',11.5,600);
+  const L=S.h>S.b?['More hugging: practice that copies the task makes responses automatic (low road).','That lifts the near test most, but carries less to new situations.']:S.b>S.h?['More bridging: abstracting the principle is high road transfer (Perkins and Salomon).','That lifts the far test most; Hendrickson and Schroeder also found principles beat similar tasks.']:['A balance: hugging lifts the near test, bridging lifts the far test.','Each road supports a different kind of transfer.'];
+  s+=C(320,380,L[0],'#2f3542',11.5,500)+C(320,397,L[1],'#2f3542',11.5,500)+C(320,418,ok?'':'Try again: think about how far the new situation is from the practice.','#c0392b',11,600);
+  s+=(ok?BTN('next',420,448,200,36,S.m<2?'Next mission ▶':'See the summary ▶',true,'#2f8a57'):'')+BTN('retry',ok?20:220,448,200,36,'↺ Change my design',false,'#34466b')}
+ s+=C(320,502,'Scores are our illustration of the theory, not data from the reading.','#9aa3ad',9.5,500);
+ svg.innerHTML=s}
+function anim(){S.anim+=.08;draw();if(S.anim<1)requestAnimationFrame(anim)}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(!g)return;const a=g.dataset.a,used=S.h+S.b;
+ if(a==='h+'&&used<4&&S.h<4)S.h++;if(a==='h-'&&S.h>0)S.h--;if(a==='b+'&&used<4&&S.b<4)S.b++;if(a==='b-'&&S.b>0)S.b--;
+ if(a[0]==='p'&&a.length===2)S.pred=a;
+ if(a==='run'){S.run=true;S.anim=0;requestAnimationFrame(anim);return}
+ if(a==='retry'){S.run=false;S.pred=null}
+ if(a==='next'){if(met(NEAR(S.h,S.b),FAR(S.h,S.b)))S.score++;S.m++;S.run=false;S.pred=null;S.h=1;S.b=1}
+ if(a==='again'){S={m:0,h:1,b:1,pred:null,run:false,score:0,anim:0}}
+ draw()});
+draw()})();
 
 /* ---------- step 4 · the four components of analogy ---------- */
 COLSEQ('anScene','anOut',{title:'Solving by analogy: which component is this?',hook:'Hook: retrieve, map, transfer, generalise',unit:'Moment',cue:'Tap the component this moment shows',
