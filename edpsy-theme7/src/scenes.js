@@ -6,41 +6,6 @@ const TX=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
 const TB=(x,y,t,c='#2f3542',sz=11.5,w=700)=>`<text x="${x}" y="${y}" ${mid} font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
 
 /* ================= ACT: you decide, the classroom reacts, then the concept (Theme 7 v2 games) ================= */
-function ACT(id,C){const svg=document.getElementById(id);if(!svg)return;
- const T=(x,y,t,c='#2f3542',sz=12,w=700,anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
- const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- let S;const reset=()=>{S={i:0,m:Object.assign({},C.start),pick:null,best:0,anim:1,prev:null,ord:C.R.map(r=>shuf(r.o.map((_,j)=>j)))}};reset();
- function draw(){let s=HH(C.title,C.hook);const end=S.i>=C.R.length;
-  s+=T(320,60,C.role,'#a8854a',12);
-  const mw=C.meters.length,bw=(612-10*(mw-1))/mw;
-  C.meters.forEach((m,k)=>{const x=14+k*(bw+10),v=Math.max(0,Math.min(100,S.prev?S.prev[m[0]]+(S.m[m[0]]-S.prev[m[0]])*S.anim:S.m[m[0]]));
-   s+=BX(x,68,bw,46,'#fff','#e8e1d3',1.2,10)+T(x+10,85,m[1],m[2],11,700,'start')+`<rect x="${x+10}" y="94" width="${bw-20}" height="11" rx="5.5" fill="#eef0f3"/><rect x="${x+10}" y="94" width="${(bw-20)*v/100}" height="11" rx="5.5" fill="${m[2]}"/>`;
-   if(S.pick!==null&&!end){const d=(C.R[S.i].o[S.pick][1]||{})[m[0]]||0;if(d)s+=T(x+bw-10,85,(d>0?'+':'')+d,d>0?'#2f8a57':'#c0392b',11.5,800,'end')}});
-  if(end){const n=C.R.length;s+=BX(30,130,580,300,'#f6eedd','#c9a96e',2,18)+T(320,172,'🏁 '+S.best+' of '+n+' strongest choices',`#a8854a`,19);
-   C.end.forEach((l,j)=>s+=T(320,212+j*22,l,j===C.end.length-1?'#34466b':'#2f3542',13,j===C.end.length-1?700:500));
-   s+=T(320,412,'The meters are our illustration of the reading\'s ideas, not data.','#6b7280',10.5,500);
-   s+=`<g data-a="again" style="cursor:pointer">`+BX(230,446,180,40,'#34466b','#34466b',2,20)+T(320,471,'↻ Play again','#fff',13)+'</g>';svg.innerHTML=s;return}
-  const r=C.R[S.i];
-  s+=BX(14,122,612,70,'#fbf8f1','#c9a96e',1.5,12)+`<text x="34" y="166" font-size="26">${r.ic}</text>`+T(70,140,(C.unit||'Moment')+' '+(S.i+1)+' of '+C.R.length,'#a8854a',10.5,700,'start')+T(70,159,r.c[0],'#2f3542',12.5,600,'start')+T(70,177,r.c[1]||'','#2f3542',12.5,600,'start');
-  s+=T(320,212,r.q,'#34466b',12.5);
-  S.ord[S.i].forEach((j,k)=>{const o=r.o[j],y=222+k*50,chosen=S.pick===j,shown=S.pick!==null,best=o[3];
-   const st=shown?(best?'#2f8a57':chosen?'#c0392b':'#c9cfd9'):'#34466b',fill=shown?(best?'#e2f1e6':chosen?'#fbecea':'#fff'):'#fff';
-   s+=`<g ${shown?'':'data-o="'+j+'"'} style="cursor:${shown?'default':'pointer'}">`+BX(14,y,612,42,fill,st,shown?1.6:2,12,shown?'':'filter="drop-shadow(0 2px 2px rgba(0,0,0,.10))"')+
-    T(34,y+18,(shown?(best?'✓ ':chosen?'✗ ':''):'👆 ')+o[0][0],shown&&!best&&!chosen?'#9aa3ad':'#2f3542',12,700,'start')+T(34,y+34,o[0][1]||'',shown&&!best&&!chosen?'#9aa3ad':'#4b5563',11,500,'start')+'</g>'});
-  if(S.pick!==null){const o=r.o[S.pick];s+=BX(14,370,612,100,o[3]?'#e2f1e6':'#f6eedd',o[3]?'#2f8a57':'#c9a96e',1.6,12);
-   const L=o[2];s+=T(30,390,(o[3]?'✅ Strong choice. ':'⚖️ Not the strongest choice. ')+(r.concept||''),o[3]?'#2f8a57':'#a8854a',12.5,800,'start');
-   if(o[3])L.forEach((l,j)=>s+=T(30,411+j*17,l,'#2f3542',11.3,500,'start'));else{const bo=r.o.find(x=>x[3]);s+=T(30,409,L[0],'#6b7280',11.3,500,'start')+T(30,427,'Stronger: '+bo[0][0],'#2f8a57',11.3,700,'start')+bo[2].map((l,j)=>T(30,444+j*15,l,'#2f3542',11,500,'start')).join('')}
-   s+=`<g data-a="next" style="cursor:pointer">`+BX(440,474,186,30,'#2f8a57','#2f8a57',2,15)+T(533,494,S.i<C.R.length-1?'Next ▶':'See the result ▶','#fff',12.5)+'</g>'}
-  else s+=T(320,400,'👆 Choose what you would do. The meters react, then you see the idea behind it.','#9aa3ad',11.5,600);
-  svg.innerHTML=s}
- function anim(){S.anim=Math.min(1,S.anim+.1);draw();if(S.anim<1)requestAnimationFrame(anim)}
- svg.addEventListener('click',e=>{const g=e.target.closest('[data-o],[data-a]');if(!g)return;
-  if(g.dataset.o!=null&&S.pick===null){const j=+g.dataset.o,o=C.R[S.i].o[j];S.prev=Object.assign({},S.m);S.pick=j;if(o[3])S.best++;for(const k in (o[1]||{}))S.m[k]=Math.max(0,Math.min(100,S.m[k]+o[1][k]));S.anim=0;requestAnimationFrame(anim);return}
-  if(g.dataset.a==='next'){S.i++;S.pick=null;S.prev=null}
-  if(g.dataset.a==='again')reset();
-  draw()});
- draw()}
-
 /* ---------- step 1 · Abby or John: plan the unit's assessment ---------- */
 ACT('abScene',{title:'Plan the assessment for a fractions unit',hook:'Hook: each assessment does a different job',role:'👩‍🏫 You teach maths with Abby and John. Every choice changes your class.',unit:'Decision',
  meters:[['ins','🔍 Insight into thinking','#34466b'],['mot','🔥 Motivation','#a8854a'],['cmp','📊 Comparable data','#6d5a9e']],start:{ins:40,mot:45,cmp:40},
@@ -63,25 +28,23 @@ ACT('abScene',{title:'Plan the assessment for a fractions unit',hook:'Hook: each
  end:['Different assessments do different jobs: Abby\'s open task shows','thinking and motivates, John\'s test gives comparable data.','One test need not do every job, and the kind of assessment can','change how much students learn.']});
 
 /* ---------- step 2 · alignment and the forces ---------- */
-ACT('fxScene',{title:'Outside forces push on your tests',hook:'Hook: alignment, Figure 1.1',role:'👩‍🏫 You review your classroom assessment. Keep it aligned.',unit:'Situation',
- meters:[['ali','🧭 Alignment','#34466b'],['lrn','🧠 Learning','#2f8a57']],start:{ali:40,lrn:45},
- R:[{ic:'🎯',c:['Your goal: students explain their reasoning. Your test: 30 recall','items with one-word answers. (our example)'],q:'What do you do?',concept:'Alignment.',o:[
-  [['Rewrite the test so students must explain their reasoning'],{ali:20,lrn:10},['Alignment: goals, teaching and assessment reinforce each other and pull','in the same direction.'],1],
-  [['Keep the test; it is quick to mark'],{ali:-10},['Goal and test pull in different directions: the test does not show the goal.'],0],
-  [['Change the goal to recall, so it fits the test'],{ali:5,lrn:-10},['Aligned on paper, but you gave up the learning you wanted.'],0]]},
- {ic:'🌐',c:['Employers say graduates cannot solve problems, work in teams or','persevere. Your tests only check facts. (our example)'],q:'What do you add?',concept:'21st-century knowledge, skills and dispositions.',o:[
-  [['Tasks that assess problem solving, collaboration and persistence'],{ali:15,lrn:10},['Schools must prepare students for a connected, information-based world, so','assessment has to cover thinking skills and dispositions too.'],1],
-  [['More factual items, to be thorough'],{ali:-10},['More of the same; the skills the world asks for stay unassessed.'],0],
-  [['Nothing: skills cannot be assessed'],{ali:-10},['McMillan argues assessment must cover them.'],0]]},
- {ic:'💻',c:['Your school buys a test system that picks easier or harder items','after each answer. (our example)'],q:'How do you use it?',concept:'Technology.',o:[
-  [['For quick, item-level diagnosis, alongside tasks that show thinking'],{ali:10,lrn:10},['Technology offers item banks, adaptive tests, new item types (simulations)','and automated scoring (pp. 5–6). Using it alongside other tasks is our advice.'],1],
-  [['Replace all other assessment with it'],{ali:-5,lrn:-5},['Efficient, but one tool cannot do every assessment job (our advice).'],0],
-  [['Refuse to use it'],{ali:-5},['You miss useful tools, and students\' comfort with technology.'],0]]},
- {ic:'🧠',c:['Research shows students build on what they already know and learn','best with specific feedback.'],q:'Which force is this?',concept:'Learning and motivation.',o:[
-  [['Cognitive and sociocultural theories of learning and motivation'],{ali:10,lrn:10},['How students learn and stay motivated is one of the six factors; step 3','looks at it closely.'],1],
-  [['Standards-based education'],{},['Standards say what to learn, not how learning works.'],0],
-  [['Data literacy'],{},['Data literacy is about using many data sources.'],0]]}],
- end:['Classroom assessment sits inside six forces: 21st-century skills,','technology, learning and motivation, standards, high-stakes testing','and data literacy. Good assessment is aligned with all of them.']});
+SPOT('fxScene',{title:'Alignment check: which part pulls the other way?',hook:'Hook: alignment, Figure 1.1',
+ R:[{ic:'🎯',c:['Ms Ruiz plans a unit where students learn to explain their reasoning','in maths. (our example)'],q:'Which part is NOT aligned?',concept:'Alignment.',parts:[
+   [['Goal: students explain their','reasoning in maths.'],0,['The goal everything else should serve.']],
+   [['Lessons: students talk through','their solutions in pairs.'],0,['Teaching that reinforces the goal.']],
+   [['Test: 30 recall items with','one-word answers.'],1,['The test pulls the other way: it cannot show reasoning. Alignment means things are','configured so they reinforce and support each other (p. 4).']],
+   [['Feedback: comments on how','clear each explanation is.'],0,['Feedback that supports the goal.']]]},
+ {ic:'🌐',c:['A school wants students ready for a connected, information-based world.','(our example)'],q:'Which part ignores that force?',concept:'21st-century knowledge, skills and dispositions.',parts:[
+   [['Projects where teams solve a','real problem together.'],0,['Assesses problem solving and collaboration.']],
+   [['Every test checks only memorised','facts.'],1,['Assessment must also cover thinking skills and dispositions such as persistence','(McMillan, pp. 4–5).']],
+   [['Students reflect on how they','persevered on hard tasks.'],0,['Attends to dispositions.']],
+   [['Online research tasks with','sources to judge.'],0,['Fits an information-based world.']]]},
+ {ic:'💻',c:['A school buys an adaptive test system. (our example)'],q:'Which choice goes beyond what the chapter supports?',concept:'Technology.',parts:[
+   [['Use its item bank for quick','checks.'],0,['Item banks are one of the tools the chapter names (pp. 5–6).']],
+   [['Let it pick easier or harder','items after each answer.'],0,['Adaptive testing, named in the chapter.']],
+   [['Replace every other kind of','assessment with it.'],1,['One tool cannot do every assessment job (our advice); the chapter lists what technology','offers, not that it should replace all else.']],
+   [['Use simulations as new item','types.'],0,['New item types such as simulations (pp. 5–6).']]]}],
+ end:['Alignment = goals, teaching and assessment reinforce each other.','Classroom assessment must also fit six outside forces (Figure 1.1).']});
 
 /* ---------- step 3 · learning principles: redesign the unit ---------- */
 ACT('prScene',{title:'Redesign a unit with learning theory',hook:'Hook: Table 1.1, principles and their assessment practices',role:'👩‍🏫 You rebuild your ratio unit. Watch three things grow.',unit:'Decision',
@@ -109,25 +72,15 @@ ACT('prScene',{title:'Redesign a unit with learning theory',hook:'Hook: Table 1.
  end:['How students learn decides how to assess: build on prior knowledge,','differentiate, share goals, let students self-assess, and give','feedback that links effort to success. Three practices recur:','assess during teaching, self-assessment, specific feedback.']});
 
 /* ---------- step 4 · standards, high stakes, data ---------- */
-ACT('hsScene',{title:'Accountability pressure: what do you do?',hook:'Hook: standards, high-stakes tests and data',role:'🏫 Your school is judged on its state test results.',unit:'Situation',
- meters:[['scr','🎯 Test scores','#6d5a9e'],['lrn','🧠 Deep learning','#2f8a57'],['evd','📈 Use of evidence','#34466b']],start:{scr:45,lrn:45,evd:40},
- R:[{ic:'📏',c:['The state publishes what every grade 5 pupil should know and be','able to do in maths. (our example)'],q:'What do you do with your unit?',concept:'Standards-based education.',o:[
-  [['Align your goals and tests with the standards'],{scr:10,lrn:5,evd:5},['Standards are agreed statements of what students should know and be','able to do; they frame what is taught and assessed.'],1],
-  [['Keep teaching your favourite topics'],{scr:-10},['Your tests no longer match what students are expected to learn.'],0],
-  [['Teach only the items likely to be on the test'],{scr:5,lrn:-10},['Narrows learning to the test.'],0]]},
- {ic:'⚠️',c:['If too few pupils score proficient, the school may lose its','accreditation. Colleagues start copying the test format. (our example)'],q:'What do you do in your own class?',concept:'High-stakes testing, and McMillan\'s silver lining.',o:[
-  [['Choose classroom assessment that promotes learning'],{scr:10,lrn:15},['McMillan argues assessment chosen to promote learning, not only to show','performance, also leads to higher accountability scores.'],1],
-  [['Copy the state test format into every test, with lots of test prep'],{scr:5,lrn:-10},['What high-stakes testing pushes teachers towards: test-like items and','teaching to the test.'],0],
-  [['Drop classroom tests to save time for the state test'],{evd:-15,lrn:-5},['You lose the evidence you need to teach well.'],0]]},
- {ic:'📜',c:['It is 2016, and your state gets more freedom to shape its own','testing approach.'],q:'Which law made this possible?',concept:'The laws behind high stakes.',o:[
-  [['ESSA, the Every Student Succeeds Act (2015)'],{evd:5},['ESSA gave states more flexibility, after NCLB (2002) made annual testing','and yearly progress targets the rule.'],1],
-  [['NCLB, No Child Left Behind (2002)'],{},['NCLB introduced annual testing and adequate yearly progress, the','opposite of more freedom.'],0],
-  [['Race to the Top (2009)'],{},['Race to the Top pushed towards national standards.'],0]]},
- {ic:'🗂️',c:['You must plan support for pupils who are falling behind.'],q:'What do you base it on?',concept:'Data literacy.',o:[
-  [['Test scores, attendance, behaviour and family information together'],{evd:20},['Data literacy: using multiple sources of data, strongly promoted for all','educators (p. 10) and broader than assessment literacy (p. 11).'],1],
-  [['The state test score only'],{evd:-5},['One number misses most of the picture.'],0],
-  [['Your gut feeling'],{evd:-15},['Decisions without evidence.'],0]]}],
- end:['Standards say what to assess, high-stakes tests push towards','test-like assessment, and data literacy asks teachers to combine','many sources. McMillan\'s claim: assessment that promotes','learning also raises test scores.']});
+JUDGE('hsScene',{title:'Standards, high stakes and data: fact, argument, or wrong?',hook:'Hook: standards, high-stakes tests and data',role:'McMillan, pp. 7–11',q:'What is this statement?',
+ cats:[['study','📘 A fact the chapter reports','#2f8a57','#e2f1e6'],['theory','💭 McMillan\'s argument or claim','#6d5a9e','#efeaf7'],['wrong','🚫 Not what the chapter says','#c0392b','#fbecea']],
+ R:[{claim:['NCLB (2002) required annual testing and adequate yearly','progress towards "proficient" targets.'],a:'study',concept:'No Child Left Behind.',why:['The chapter describes NCLB\'s annual testing and adequate yearly progress (AYP) (p. 9).']},
+ {claim:['ESSA (2015) gave states more flexibility','in testing and standard-setting.'],a:'study',concept:'Every Student Succeeds Act.',why:['ESSA places much less emphasis on a one-size-fits-all federal process (p. 9).']},
+ {claim:['Classroom assessment chosen to promote learning','also leads to higher accountability test results.'],a:'theory',concept:'The silver lining.',why:['McMillan\'s claim ("it turns out that...") (p. 10); the chapter gives no study here.']},
+ {claim:['ESSA ended high-stakes testing, so teachers','no longer feel pressure.'],a:'wrong',concept:'Not ended.',why:['ESSA eases pressure in one sense but brings new testing demands; high stakes remain (p. 9).']},
+ {claim:['Data literacy means using one source: the','state test score.'],a:'wrong',concept:'Data literacy.',why:['Data literacy means using multiple sources of data, and it is broader than assessment','literacy (pp. 10–11).']},
+ {claim:['High-stakes tests push teachers towards test prep','and test-like item formats.'],a:'study',concept:'High-stakes testing.',why:['The chapter describes much emphasis on test prep, teaching to the test and using state','test formats in classroom tests (p. 10).']}],
+ end:['Standards say what to assess; high stakes push towards test-like assessment.','McMillan\'s claim: assessment that promotes learning also raises test scores.']});
 
 /* ---------- step 5 · a day as Michelle ---------- */
 ACT('dyScene',{title:'A day as Michelle: decide in seconds',hook:'Hook: Doyle\'s five features of classrooms',role:'👩‍🏫 You are Michelle, with 21 first graders (pp. 11–13).',unit:'Moment',
@@ -155,29 +108,19 @@ ACT('dyScene',{title:'A day as Michelle: decide in seconds',hook:'Hook: Doyle\'s
  end:['A teacher may have as many as 1,000 or even 1,500 interactions a day,','often with incomplete or inaccurate information (p. 13). Doyle\'s five features make','decisions hard: multidimensionality, simultaneity, immediacy,','unpredictability and history. Accurate assessment makes them better.']});
 
 /* ---------- step 6 · before, during, after: one unit ---------- */
-ACT('baScene',{title:'Gather, interpret, use: one unit, many decisions',hook:'Hook: classroom assessment supports decisions before, during and after',role:'👩‍🏫 You are Ms Ruiz, teaching a unit on adding big numbers. (our example)',unit:'Decision',
- meters:[['bef','Before','#34466b'],['dur','During','#a8854a'],['aft','After','#2f8a57']],start:{bef:20,dur:20,aft:20},
- R:[{ic:'🎯',c:['Before the unit starts.'],q:'Which decision belongs here?',concept:'Before instruction.',o:[
-  [['Decide what students should be able to do, and choose activities'],{bef:30},['Before instruction: setting goals, choosing activities and preparing','materials (p. 14).'],1],
-  [['Slow down because faces look puzzled'],{},['That is a decision during instruction.'],0],
-  [['Grade the projects'],{},['That is a decision after instruction.'],0]]},
- {ic:'🤔',c:['Mid-lesson, many pupils look puzzled at the carrying step.'],q:'What do you do?',concept:'During instruction.',o:[
-  [['Slow down and explain the step again with a drawing'],{dur:30},['During instruction: decisions about pace, attention and adjusting the plan.'],1],
-  [['Continue as planned; the test will show it'],{dur:-5},['The evidence is in front of you; using it now is assessment too.'],0],
-  [['Give a surprise grade'],{},['Grading belongs after instruction, and does not help them now.'],0]]},
- {ic:'👂',c:['A pupil explains a sum aloud, and you realise he has','misunderstood carrying.'],q:'Which use of assessment is this?',concept:'Diagnosing.',o:[
-  [['Diagnosing misunderstandings and errors'],{dur:15},['Diagnosing strengths, weaknesses, misunderstandings and errors is the','first of McMillan\'s seven uses (p. 14).'],1],
-  [['Documenting learning for the report'],{},['Documenting records learning; here you found an error to fix.'],0],
-  [['Informing parents'],{},['Not yet: first you need to fix the misunderstanding.'],0]]},
- {ic:'📝',c:['The unit is over.'],q:'What do you do now?',concept:'After instruction.',o:[
-  [['Grade, evaluate which activities worked, and plan what is next'],{aft:30},['After instruction: evaluating learning, activities and yourself, grading,','and deciding what to teach next.'],1],
-  [['Start the next unit without looking back'],{aft:-5},['You miss what this unit can teach you.'],0],
-  [['Only file the grades'],{aft:5},['Grades are one use; evaluating your teaching is another.'],0]]},
- {ic:'☂️',c:['A colleague says: "Assessment just means the tests we give."'],q:'What do you answer?',concept:'An umbrella concept.',o:[
-  [['It is gathering, interpreting and using evidence to support decisions'],{bef:5,dur:5,aft:5},['McMillan\'s definition: an umbrella concept, far more than testing, with','seven uses (p. 14).'],1],
-  [['Yes, tests and the grades they lead to'],{},['Too narrow: observation, questions and self-assessment count too.'],0],
-  [['Only standardised tests count'],{},['Far too narrow.'],0]]}],
- end:['Classroom assessment = gathering, interpreting and using evidence','of learning to support decisions, before, during and after','teaching: an umbrella concept with seven uses.']});
+ORD('baScene',{title:'Gather, interpret, use: build one unit',hook:'Hook: assessment supports decisions before, during and after',
+ R:[{q:'Ms Ruiz teaches adding big numbers. Order her decisions (our example)',concept:'Before, during, after (p. 14).',items:[
+   ['🎯 Set goals and choose activities','before the unit','Goals and activities are decided before instruction.'],
+   ['🤔 Slow down: puzzled faces at carrying','during a lesson','Adjusting pace happens during instruction.'],
+   ['👂 Diagnose a pupil\'s carrying error','during a lesson, from his explanation','Diagnosing errors happens while teaching, after you have seen the work.'],
+   ['📝 Grade and evaluate what worked','after the unit','Grading and evaluating come after instruction.']],
+  say:['Classroom assessment supports decisions before (goals, activities), during (pace, diagnosis)','and after instruction (grades, evaluating teaching, what comes next) (p. 14).']},
+ {q:'Order McMillan\'s definition of classroom assessment',concept:'An umbrella concept.',items:[
+   ['📥 Gather','evidence of student learning','First you collect evidence.'],
+   ['🔎 Interpret','what the evidence means','Evidence must be interpreted before it can be used.'],
+   ['🔧 Use','to support teachers\' decisions','The interpreted evidence is used for decisions.']],
+  say:['Assessment is gathering, interpreting and using evidence of learning to support decisions:','an umbrella concept, far more than testing, with seven uses (p. 14).']}],
+ end:['Gather, interpret, use: before, during and after teaching.','Assessment is an umbrella concept with seven uses.']});
 
 Object.assign(TT,{
 'r-mc-1':{fit:'The theme asks how classroom assessment can improve learning and motivation, not only measure them. This step shows, through one case, that the choice of assessment matters.',
@@ -244,142 +187,179 @@ function COLSEQ(id,outId,C){const R=C.R,K=C.cols.length,w=(612-8*(K-1))/K;
    return s},
   rounds:R,end:C.end,endOut:C.endOut,extras:[],top:262})}
 
-/* ---------- R2 step 1 · three components ---------- */
-COLSEQ('faScene','faOut',{title:'Is this formative assessment? What is missing?',hook:'Hook: evidence + feedback + a change',unit:'Moment',cue:'Tap the component that is missing',
- cols:[['ev','🔍 Evidence','of understanding','#34466b','#e3ecf7'],['fb','💬 Feedback','its nature matters','#a8854a','#f6eedd'],['ch','🔁 A change','in teaching or learning','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'📥',lab:'guesses from "bored" faces',c:['Ms Ito gives feedback and changes tomorrow\'s plan based on who "looks','bored", without checking anyone\'s understanding. (our example)'],pick:'ev',say:`Without <b>evidence</b> of understanding, the feedback and the change rest on guesswork.`},
- {k:'b',ic:'🙊',lab:'errors seen, nothing said',c:['Mr Silva sees that half the class confuses area and perimeter and re-plans','tomorrow, but never tells students what they got wrong. (our example)'],pick:'fb',say:`He has evidence, but students get no <b>feedback</b>, so they cannot correct their errors.`},
- {k:'c',ic:'➡️',lab:'feedback, same plan',c:['Ms Haddad tells students exactly what went wrong, then carries','on with tomorrow\'s plan exactly as written. (our example)'],pick:'ch',say:`Evidence and feedback, but no <b>instructional corrective</b> and no new learning tactic: the change is missing.`},
- {k:'d',ic:'📄',lab:'comments, then move on',c:['A test is marked with detailed comments on each error; then the next unit','starts as planned, with no chance to revise. (our example)'],pick:'ch',say:`Evidence and feedback, but nothing <b>changes</b> in teaching or learning.`},
- {k:'e',ic:'🔄',c:['Which list gives the four reasons why students learn more','from formative assessment (p. 2)?'],q:'Choose the four reasons',o:[['Frequent, immediate, specific,','constructivist'],['Formal, standardised,','reliable, comparable'],['Graded, public,','competitive, final']],say:`Frequent and ongoing, immediate, specific rather than global, and consistent with constructivist theories of learning and motivation.`}],
- band:S=>['The formative cycle: ?','The cycle (Figure 1): assessment → feedback → correctives → engagement, motivation at the centre',DONE(S,'e')],
- end:['Formative assessment needs all three: evidence,','feedback, and a change in teaching or learning.'],
- endOut:`<b>🏁 The definition in action:</b> if any of the three components is missing, it is not formative assessment in the full sense. The same test can be summative or formative; what decides it is what happens next.`});
+/* ---------- R2 step 1 · build the formative cycle ---------- */
+ORD('faScene',{title:'Build formative assessment',hook:'Hook: evidence + feedback + a change',
+ R:[{q:'Order the formative assessment cycle of Figure 1 (motivation sits in the centre)',concept:'Figure 1, p. 2.',items:[
+   ['🔍 Ongoing assessment','evidence of what students understand','The cycle starts with gathering evidence.'],
+   ['💬 Ongoing feedback','students learn what to correct','Feedback follows from the evidence.'],
+   ['🔁 Instructional correctives','by teachers and students','Correctives are the change that feedback leads to.'],
+   ['📈 Engagement, work and achievement','then assessed again','Student work and achievement come after the correctives, and feed the next assessment.']],
+  say:['Assessment → feedback → instructional correctives by teachers and students → ongoing','engagement, work and achievement, with student motivation in the centre (Figure 1, p. 2).']},
+ {q:'Ms Haddad marks a test. Order what makes it formative, not only summative (our example)',concept:'The three components (Popham, 2008).',items:[
+   ['📝 She finds what each student misunderstands','evidence of understanding','Evidence comes first: what do students understand?'],
+   ['🗣 She tells each student what to fix','the nature of the feedback','Feedback needs the evidence first.'],
+   ['🔄 She re-teaches, and students revise','a shift in teaching and learning','Only then does teaching or learning change.']],
+  say:['Formative assessment needs all three: evidence, feedback, and a change in the way students','learn or the teacher teaches (pp. 1–2). The same test can be summative or formative.']}],
+ end:['The cycle: assessment → feedback → correctives → engagement and achievement.','Students learn more: frequent, immediate, specific, constructivist (p. 2).']});
 
-/* ---------- R2 step 2 · low or high ---------- */
-COLSEQ('lhScene','lhOut',{title:'Low-level or high-level formative assessment?',hook:'Hook: Table 1, a dimmer not a switch',unit:'Practice',cue:'Tap the column this practice belongs to',
- cols:[['lo','🔅 Low-level','rudimentary, partly missing','#6b7280','#f1f2f4'],['hi','🔆 High-level','fully integrated','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'📋',lab:'formal test after the unit',c:['A planned, standardised test after the unit; the teacher','scores it alone. (our example)'],pick:'lo',say:`Mostly formal, planned, after instruction, by the teacher: the <b>low-level</b> column of Table 1.`},
- {k:'b',ic:'🗣️',lab:'spontaneous check in class',c:['Mid-lesson, the teacher asks two quick questions, hears a','misconception and re-explains on the spot. (our example)'],pick:'hi',say:`Informal, "at the moment", during instruction, flexible adjustment: <b>high-level</b>.`},
- {k:'c',ic:'🪞',lab:'students self-evaluate',c:['Students rate their draft against the rubric before the teacher','looks at it. (our example)'],pick:'hi',say:`Students as participants and self-evaluation as integral: <b>high-level</b>.`},
- {k:'d',ic:'🍀',lab:'"lucky" or "teacher helped"',c:['Students explain a good mark with "I was lucky" or "the teacher','made it easy". (our example)'],pick:'lo',say:`External attributions (teacher, luck) belong to the <b>low-level</b> column; high-level aims at internal, unstable causes such as moderate effort.`},
- {k:'e',ic:'⏱️',c:['A teacher gives her top students delayed feedback, and her','weakest students immediate, specific feedback.'],q:'What does Table 1 say about this?',o:[['It matches high-level','formative assessment'],['It is low-level: all students','need immediate feedback'],['Feedback timing is not','part of Table 1']],say:`Table 1: mostly immediate and specific for low achievers, delayed for high achievers (pp. 2–3). That is the surprising row.`},
- {k:'f',ic:'🤝',c:['A teacher uses every high-level practice, but students fear','being laughed at when they make mistakes.'],q:'Why may it still not work well?',o:[['A supportive, trusting','climate is missing'],['There are too few','formal tests'],['Feedback is too','specific']],say:`High-level formative assessment has the most positive effect when the classroom climate is supportive and trusting (p. 2).`}],
- end:['High-level: varied, informal, during instruction, students','involved, self-evaluation, effort attributions, trust.'],
- endOut:`<b>🏁 Table 1 in one line:</b> the more characteristics are built in, the higher the level, and the bigger the effect, in a trusting climate. Remember the feedback row: delayed for high achievers.`});
+/* ---------- R2 step 2 · spot the low-level move ---------- */
+SPOT('lhScene',{title:'A dimmer, not a switch: spot the low-level move',hook:'Hook: Table 1, low-level to high-level',
+ R:[{ic:'🔆',c:['Mr Ito tries to run high-level formative assessment in his science class.','(our example, built on Table 1, p. 2)'],q:'Which moment is still LOW-LEVEL?',concept:'Table 1.',parts:[
+   [['Mid-lesson he asks two quick','questions and re-explains on the spot.'],0,['Informal, "at the moment", during instruction: high-level.']],
+   [['Students rate their draft against','the rubric first.'],0,['Students as participants, self-evaluation: high-level.']],
+   [['He tells a student her good mark','means "you were lucky this time".'],1,['External attributions (luck, the teacher) are low-level; high-level aims at internal','causes such as moderate effort (Table 1).']],
+   [['He varies the ways of checking','understanding each week.'],0,['Varied assessment: high-level.']]]},
+ {ic:'⏱️',c:['Ms Okafor plans feedback timing for her class.','(our example)'],q:'Which moment goes AGAINST Table 1?',concept:'The feedback row.',parts:[
+   [['Weaker students get immediate,','specific feedback.'],0,['Table 1: mostly immediate and specific for low achievers.']],
+   [['Top students get their feedback','a little later.'],0,['Table 1: delayed for high achievers, the surprising row.']],
+   [['She gives every student only a','grade, a week later.'],1,['Delayed, global feedback for all is low-level; specific feedback lets students see how to','improve (p. 2).']],
+   [['Feedback names one concrete','next step.'],0,['Specific rather than global: high-level.']]]},
+ {ic:'🤝',c:['Mr Silva uses every high-level practice in his class.','(our example)'],q:'Which moment will weaken the effect most?',concept:'Climate.',parts:[
+   [['Classmates laugh when someone','makes a mistake.'],1,['High-level formative assessment has the most positive effect in a supportive, trusting','climate (p. 2).']],
+   [['Students explain their reasoning','aloud.'],0,['Fits high-level practice.']],
+   [['He adjusts tomorrow\'s lesson to','what he heard.'],0,['Flexible adjustment: high-level.']],
+   [['Students set their own next','goal.'],0,['Student involvement: high-level.']]]}],
+ end:['High-level: varied, informal, during instruction, students involved,','effort attributions, feedback timed to the learner, in a trusting climate.']});
 
-/* ---------- R2 step 3 · mastery or performance ---------- */
-COLSEQ('mgScene','mgOut',{title:'Which goal does this teacher move push students towards?',hook:'Hook: feedback tells students what "doing well" means',unit:'Move',cue:'Tap the goal this move promotes',
- cols:[['ma','🌱 Mastery goal','learn, improve, master','#2f8a57','#e2f1e6'],['pe','🏆 Performance goal','compare ability (ego)','#c0392b','#fbecea']],
- R:[{k:'a',ic:'📢',lab:'scores read aloud',c:['The teacher reads all test scores aloud, from highest to','lowest. (our example)'],pick:'pe',say:`Public evaluation and comparison promote <b>performance goals</b> (p. 3).`},
- {k:'b',ic:'📈',lab:'progress since last time',c:['The teacher writes: "You solved 3 more problem types than','last week." (our example)'],pick:'ma',say:`Evaluating progress towards individual goals promotes <b>mastery goals</b> (Ames, 1992).`},
- {k:'c',ic:'🧠',lab:'"you\'re a natural"',c:['The teacher explains a top mark with "you are just naturally','good at maths". (our example)'],pick:'pe',say:`Explaining performance by individual ability promotes <b>performance goals</b>.`},
- {k:'d',ic:'🔁',lab:'mistakes = chance to improve',c:['Students may redo an assignment after feedback; mistakes are','discussed as part of learning. (our example)'],pick:'ma',say:`Chances to improve and treating mistakes as part of learning promote <b>mastery goals</b>.`},
- {k:'e',ic:'🥇',lab:'prize for the top scorer',c:['A prize goes to the student who beats everyone else on the','weekly quiz. (our example)'],pick:'pe',say:`Rewarding those who outperform others promotes <b>performance goals</b>.`},
- {k:'f',ic:'🔬',c:['Which pattern does the article report for mastery-oriented','students (p. 3)?'],q:'Choose the reported pattern',o:[['Deeper strategies and more','persistence on hard tasks'],['More procrastination and','superficial strategies'],['Higher anxiety about how','others judge them']],say:`Mastery: deeper strategies, linking to prior knowledge, persistence (Anderman et al., 2002; Meece et al., 2006). The other two describe performance-oriented students. The article reports these as associations, without study designs.`}],
- end:['Private, progress-based feedback → mastery goals;','public, comparative, ability-based → performance goals.'],
- endOut:`<b>🏁 The engine:</b> feedback shapes the goals students adopt, and goals go with how deeply they learn. Formative assessment is built to promote mastery goals.`});
+/* ---------- R2 step 3 · judge the motivation claims ---------- */
+JUDGE('mgScene',{title:'Feedback and goals: what does the article report?',hook:'Hook: feedback tells students what "doing well" means',role:'Cauley & McMillan, p. 3',
+ cats:[['study','🔬 Reported from research in the article','#2f8a57','#e2f1e6'],['theory','💭 The authors\' advice or theory','#6d5a9e','#efeaf7'],['wrong','🚫 Not what the article says','#c0392b','#fbecea']],
+ R:[{claim:['Mastery-oriented students use deeper strategies','and persist longer on hard tasks.'],a:'study',concept:'Anderman et al. (2002); Meece et al. (2006).',why:['Reported from research as associations (p. 3); the article gives no study designs.']},
+ {claim:['Public evaluation and comparison of students','promote performance goals.'],a:'study',concept:'Ames (1992); Patrick et al. (2001).',why:['The article links public evaluation and rewarding those who outperform others','to performance goals, citing research (p. 3).']},
+ {claim:['Performance-oriented students are the ones who','use the deepest learning strategies.'],a:'wrong',concept:'The reverse.',why:['Deeper strategies and persistence go with mastery goals; performance orientation goes with','more superficial strategies (p. 3).']},
+ {claim:['Formative assessment is built to promote','mastery goals.'],a:'theory',concept:'The authors\' argument.',why:['This is the authors\' reasoning about why formative assessment motivates, built on the','goal research they cite (p. 3).']},
+ {claim:['Explaining a top mark by natural ability','promotes mastery goals.'],a:'wrong',concept:'Ability attributions.',why:['Explaining performance by ability promotes performance goals, not mastery goals (p. 3).']}],
+ end:['Private, progress-based feedback → mastery goals; public, comparative → performance goals.','The links are reported as associations.']});
 
-/* ---------- R2 step 4 · feedback that helps or backfires ---------- */
-COLSEQ('fbScene','fbOut',{title:'Does this feedback build motivation, or risk backfiring?',hook:'Hook: what the student hears is what counts',unit:'Response',cue:'Tap: builds motivation, or risks backfiring',
- cols:[['ok','✅ Builds motivation','targets, progress, effort','#2f8a57','#e2f1e6'],['risk','⚠ Risks backfiring','comparison, low-ability cues','#c0392b','#fbecea']],
- R:[{k:'a',ic:'📝',lab:'specific comment on essay',c:['"Your examples are strong; now find one more unusual example','for the second argument." (our example)'],pick:'ok',say:`A task-specific comment keeps attention on the work (Butler &amp; Nisan, 1986).`},
- {k:'b',ic:'😔',lab:'pity after failure',c:['After a failed test: "Oh, I\'m so sorry, don\'t worry, maths','just isn\'t for everyone." (our example)'],pick:'risk',say:`Pity after failure can signal low ability (Graham, 1990).`},
- {k:'c',ic:'🙋',lab:'unasked help',c:['The teacher takes over a student\'s calculation before he asked','for any help. (our example)'],pick:'risk',say:`Unsolicited help can signal "she thinks I can\'t do it" (Graham, 1990).`},
- {k:'d',ic:'💪',lab:'credit to extra effort',c:['"Your extra practice with the new strategy paid off: look at','question 4." (our example)'],pick:'ok',say:`Attributing success to effort, which the student controls (practice 3).`},
- {k:'e',ic:'📊',lab:'"below class average"',c:['"You scored below the class average again." (our example)'],pick:'risk',say:`Normative feedback compares students: it promotes performance goals and can lower expectations of success (p. 4).`},
- {k:'f',ic:'🔬',c:['Butler (1987): what happened when high- and low-achieving','students got grades and praise on their written work?'],q:'Choose what was reported',o:[['Ego-involved orientation','increased in both groups'],['Interest rose in high','achievers only'],['Praise cancelled the','effect of grades']],say:`Both groups showed more ego-involved (performance) orientation, contributing to extrinsic motivation; task-specific comments raised interest more than grades or praise (Butler &amp; Nisan, 1986).`},
- {k:'g',ic:'⭐',c:['A student gets the easiest question right and the teacher','praises her warmly in front of the class.'],q:'What might the student conclude?',o:[['"She thinks I\'m not','very capable"'],['"I am clearly','the best"'],['Nothing: praise','is always neutral']],say:`Praise for success on an easy task is one of Graham's (1990) three low-ability cues.`}],
- end:['Specific progress feedback and effort attributions build','motivation; comparison and low-ability cues backfire.'],
- endOut:`<b>🏁 Practices 2 and 3:</b> comment on the task and on progress, credit effort, and watch the hidden messages: pity, easy praise and unsolicited help.`});
+/* ---------- R2 step 4 · predict the feedback studies ---------- */
+PRED('fbScene',{title:'Predict the feedback studies',hook:'Hook: what the student hears is what counts',role:'Cauley & McMillan, pp. 3–4',
+ R:[{c:['Butler and Nisan (1986): students get task-specific comments, grades, or praise on','their work.'],q:'Which raised interest most?',concept:'Practice 2: progress feedback.',
+  o:[['Task-specific comments',1],['Grades',0],['Praise',0]],
+  bars:[['Task-specific comments',78,'#2f8a57','most interest'],['Grades',45,'#c9cfd9',''],['Praise',48,'#c9cfd9','']],barNote:'Illustrative bars: the article reports the direction, not numbers.',
+  say:['Task-specific comments raised interest more than grades or praise (Butler &amp; Nisan, 1986;','p. 4); our reading: they keep attention on the work.']},
+ {c:['Butler (1987): high- and low-achieving students receive grades and praise on','their written work.'],q:'What happened to their orientation?',concept:'Grades and praise.',
+  o:[['Ego-involved orientation increased in both groups',1],['Only low achievers became ego-involved',0],['Praise cancelled the effect of grades',0]],
+  bars:[['High achievers: ego-involvement',70,'#c0392b','increased'],['Low achievers: ego-involvement',70,'#c0392b','increased']],barNote:'Illustrative bars: the article reports the direction, not numbers.',
+  say:['Both groups showed more ego-involved (performance) orientation, contributing to extrinsic','motivation (Butler, 1987; p. 4).']},
+ {c:['Graham (1990): a teacher shows pity after failure, praises success on an easy','task, or offers help nobody asked for.'],q:'What can students conclude?',concept:'Practice 3: low-ability cues.',
+  o:[['"My teacher thinks I have low ability"',1],['"My teacher thinks I am the best"',0],['Nothing: these signals are neutral',0]],
+  bars:[['Pity after failure',70,'#c0392b','low-ability cue'],['Praise for easy success',70,'#c0392b','low-ability cue'],['Unasked help',70,'#c0392b','low-ability cue']],barNote:'Illustrative bars: three cues the article lists, not measured values.',
+  say:['All three can signal that the teacher thinks the student has low ability (Graham, 1990;','p. 4). Attribute success to effort the student controls instead.']}],
+ end:['Comment on the task and on progress; grades and praise push towards ego involvement.','Watch the hidden low-ability cues: pity, easy praise, unasked help.']});
 
-/* ---------- R2 step 5 · the chain ---------- */
-COLSEQ('chScene','chOut',{title:'Which practice is this? Build the chain',hook:'Hook: target → feedback → effort → self-assess → goal',unit:'Moment',cue:'Tap the practice this moment belongs to',
- cols:[['p1','🎯 1 Targets','clear, with examples','#34466b','#e3ecf7'],['p2','💬 2 Feedback','on progress','#a8854a','#f6eedd'],['p3','💪 3 Effort','attributions','#6d5a9e','#efeaf7'],['p4','🪞 4 Self-','assessment','#2f8a57','#e2f1e6'],['p5','🏁 5 Goals','attainable','#c0392b','#fbecea']],
- R:[{k:'a',ic:'📑',lab:'weak + strong examples',c:['Before writing, students compare a weak and a stellar','paragraph and list what makes the difference.'],pick:'p1',say:`<b>Practice 1:</b> clear targets, with examples of weak and stellar work (Sadler, 1989).`},
- {k:'b',ic:'🚶',lab:'quick-and-quiet',c:['Walking around, the teacher whispers a clue about the missing','borrowing step to one student.'],pick:'p2',say:`<b>Practice 2:</b> quick-and-quiet feedback on one aspect of the work (pp. 3–4).`},
- {k:'c',ic:'🧩',lab:'credit to extra effort',c:['"Your extra effort with the diagram strategy is what made the','difference." (our example)'],pick:'p3',say:`<b>Practice 3:</b> linking success to the student's effort and strategy.`},
- {k:'d',ic:'❓',lab:'compare with the rubric',c:['"How does your work compare with the rubric, and which strategy','worked best?" (prompt after McTighe &amp; O\'Connor, 2005)'],pick:'p4',say:`<b>Practice 4:</b> a self-assessment prompt: judge the work, find the gap, act.`},
- {k:'e',ic:'✍️',lab:'topic sentence + 3 details',c:['A student sets: "Next paragraph: a clear topic sentence and three','supporting details." (our example)'],pick:'p5',say:`<b>Practice 5:</b> an attainable goal tied to a specific standard (Schunk &amp; Swartz, 1993).`},
- {k:'f',ic:'📈',c:['Why do goals tied to specific standards raise self-efficacy','(Schunk &amp; Swartz, 1993)?'],q:'Choose the reason',o:[['Students can observe their','progress towards them'],['They are easier, so','students always succeed'],['They let students compare','themselves with others']],say:`Self-efficacy grows as students observe their progress towards the goal; progress signals a rising skill level.`}],
- end:['Targets → progress feedback → effort → self-assessment →','attainable goals: mastery goals and self-efficacy.'],
- endOut:`<b>🏁 The authors' chain:</b> formative assessment, especially feedback and instructional correctives, can powerfully support motivation and achievement (p. 5).`});
+/* ---------- R2 step 5 · run the chain ---------- */
+ACT('chScene',{title:'Run the five practices in one writing unit',hook:'Hook: target → feedback → effort → self-assess → goal',role:'✍️ You teach paragraph writing. Each choice shapes motivation.',unit:'Moment',
+ meters:[['mas','🌱 Mastery goals','#2f8a57'],['eff','💪 Self-efficacy','#6d5a9e'],['ach','📈 Achievement','#34466b']],start:{mas:40,eff:40,ach:40},
+ R:[{ic:'🎯',c:['Before writing, students do not know what a good paragraph looks like.'],q:'What do you do?',concept:'Practice 1: clear targets.',o:[
+  [['Show a weak and a stellar paragraph and let students list the differences'],{mas:10,ach:10},['Clear learning targets with examples of weak and strong work (Sadler, 1989; p. 3).'],1],
+  [['Say "just do your best"'],{ach:-5},['Students cannot aim at a target they cannot see.'],0],
+  [['Show only the best paragraph of the class'],{eff:-5},['Without contrast, students do not see what makes the difference.'],0]]},
+ {ic:'🚶',c:['While they write, you see one student skip a supporting detail.'],q:'What do you do?',concept:'Practice 2: feedback on progress.',o:[
+  [['Quietly point out the missing detail and one way to add it'],{mas:10,ach:10},['Quick-and-quiet feedback on one aspect of the work (pp. 3–4).'],1],
+  [['Announce her mistake to the class as an example'],{mas:-10,eff:-10},['Public evaluation promotes performance goals and can hurt.'],0],
+  [['Wait and give a grade at the end'],{ach:-5},['A late grade gives no chance to improve now.'],0]]},
+ {ic:'💪',c:['A student\'s second paragraph is much better than her first.'],q:'What do you say?',concept:'Practice 3: effort attributions.',o:[
+  [['"Your extra work on the outline is what made the difference."'],{eff:15,mas:5},['Attribute success to effort and strategy, which students control (p. 4).'],1],
+  [['"You are a natural writer."'],{mas:-10},['Ability attributions promote performance goals.'],0],
+  [['"That one was easy, well done!"'],{eff:-10},['Praise for an easy task can signal low ability (Graham, 1990).'],0]]},
+ {ic:'🪞',c:['Students finish a draft.'],q:'What do you ask them to do?',concept:'Practice 4: self-assessment.',o:[
+  [['Compare the draft with the rubric and decide which strategy worked best'],{mas:10,eff:10},['A self-assessment prompt: judge the work, find the gap, act (after McTighe &amp;','O\'Connor, 2005; p. 5).'],1],
+  [['Hand it in and wait for your mark'],{mas:-5},['No self-assessment, so no ownership of the gap.'],0],
+  [['Compare their mark with a classmate\'s'],{mas:-10},['Comparison promotes performance goals.'],0]]},
+ {ic:'🏁',c:['Students set a goal for the next paragraph.'],q:'Which goal do you encourage?',concept:'Practice 5: attainable goals.',o:[
+  [['"A clear topic sentence and three supporting details."'],{eff:15,ach:10},['A specific, attainable goal lets students see progress, which raises self-efficacy','(Schunk &amp; Swartz, 1993; p. 5).'],1],
+  [['"Be the best writer in the class."'],{mas:-10},['A comparative goal promotes performance goals.'],0],
+  [['"Write better."'],{eff:-5},['Too vague to observe progress.'],0]]}],
+ end:['Targets → progress feedback → effort → self-assessment → attainable goals.','The authors: formative assessment can powerfully support motivation and achievement (p. 5).']});
 
-/* ---------- R3 step 1 · two gaps ---------- */
-COLSEQ('gpScene','gpOut',{title:'Which gap does this point to?',hook:'Hook: two gaps, one framework',unit:'Card',cue:'Tap the gap this card belongs to',
- cols:[['g1','🧩 Gap 1','theory covers only assessment for learning','#34466b','#e3ecf7'],['g2','🎓 Gap 2','SRL is rarely taught','#a8854a','#f6eedd']],
- R:[{k:'a',ic:'📒',lab:'grading not described',c:['Teachers turn many pieces of evidence into one grade, and AfL','theory cannot describe that shift.'],pick:'g1',say:`<b>Gap 1:</b> AfL leaves out summative purposes such as grading and reporting (p. 374).`},
- {k:'b',ic:'🧑‍🏫',lab:'generic strategy knowledge',c:['Future teachers know strategies only in general terms and cannot','say why they work (Lawson et al., 2018).'],pick:'g2',say:`<b>Gap 2:</b> SRL is rarely taught; teachers\' strategy knowledge is generic (pp. 374–375).`},
- {k:'c',ic:'📉',lab:'faulty strategies persist',c:['Without explicit teaching, students keep using partial and','sometimes faulty strategies as they get older.'],pick:'g2',say:`<b>Gap 2:</b> students do not naturally develop better strategies (p. 374).`},
- {k:'d',ic:'⚖️',lab:'AfL effects vary',c:['Reviews agree that AfL helps a bit, but disagree on how much,','and effects vary a lot.'],pick:'g1',say:`<b>Gap 1:</b> the evidence for AfL alone is mixed, which calls for a more nuanced view.`},
- {k:'e',ic:'✔️',c:['Fyfe and Rittle-Johnson (2016) gave immediate right-or-wrong','feedback. Predict the result.'],q:'What did they find?',o:[['Hurt students with prior','knowledge, helped novices'],['Helped everyone','equally'],['Hurt novices, helped','students with prior knowledge']],say:`Negative effects for students with prior knowledge, positive for those without (p. 374): the same feedback can help one student and hurt another.`},
- {k:'f',ic:'👥',c:['Könings et al. (2019) scaffolded peer assessment. Predict','the result.'],q:'What did they find?',o:[['Better accuracy during learning,','slightly worse test performance'],['Better judging and','better test scores'],['No effect on','anything']],say:`Positive effect on accuracy during learning, small negative effect on test tasks; peer assessment may inhibit learning when introduced too early (p. 374).`}],
- end:['Gap 1: only assessment for learning. Gap 2: SRL rarely','taught. CA:SRL covers all purposes and builds in SRL.'],
- endOut:`<b>🏁 Why CA:SRL:</b> a framework that includes grades and summative purposes, and that teaches SRL through the way assessment is designed.`});
+/* ---------- R3 step 1 · judge the claims about the two gaps ---------- */
+JUDGE('gpScene',{title:'Why a new framework? Shown, claim, or wrong?',hook:'Hook: two gaps, one framework',role:'Chen & Bonner, pp. 373–375',
+ R:[{claim:['Immediate right-or-wrong feedback hurt students with prior','knowledge but helped students without it.'],a:'study',concept:'Fyfe and Rittle-Johnson (2016).',why:['The same feedback can help one student and hurt another (p. 374).']},
+ {claim:['Scaffolded peer assessment improved accuracy during learning,','with a small negative effect on test tasks.'],a:'study',concept:'Könings et al. (2019).',why:['Positive for accuracy during learning, slightly negative on test tasks; peer assessment','may inhibit learning when introduced too early (p. 374).']},
+ {claim:['Theory on assessment for learning leaves out summative','purposes such as grading and reporting.'],a:'theory',concept:'Gap 1, the authors\' argument.',why:['The authors argue AfL theory cannot describe how evidence becomes grades (p. 374).']},
+ {claim:['Students naturally develop better learning strategies','as they get older, without teaching.'],a:'wrong',concept:'Gap 2.',why:['Without explicit teaching, students keep using partial and sometimes faulty strategies','(p. 374).']},
+ {claim:['Reviews agree that assessment for learning has one large,','consistent effect.'],a:'wrong',concept:'Mixed evidence.',why:['Reviews agree it helps somewhat but disagree on how much; effects vary a lot (p. 374).']}],
+ end:['Gap 1: theory covers only assessment for learning. Gap 2: SRL is rarely taught.','CA:SRL covers all purposes and builds in SRL.']});
 
-/* ---------- R3 step 2 · phases and social self ---------- */
-COLSEQ('zrScene','zrOut',{title:'Which SRL phase is this?',hook:'Hook: plan, do and watch, judge and react',unit:'Moment',cue:'Tap the phase this belongs to',
- cols:[['fo','🧭 Forethought','task analysis, beliefs','#34466b','#e3ecf7'],['pf','⚙️ Performance','self-control, self-observation','#a8854a','#f6eedd'],['sr','🪞 Self-reflection','self-judgment, self-reaction','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'🗺️',lab:'plans: outline first',c:['Before the essay: "Three sources, outline first; I think I can','do this." (our example)'],pick:'fo',say:`<b>Forethought:</b> goal setting, strategic planning and self-efficacy.`},
- {k:'b',ic:'📊',lab:'graphs quiz scores',c:['While studying, a student writes down each practice-quiz score','in a graph. (our example)'],pick:'pf',say:`<b>Performance:</b> self-recording, deliberate systematic tracking (Zimmerman, 2008).`},
- {k:'c',ic:'💭',lab:'"weak: skipped outline"',c:['After the mark: "The structure was weak because I skipped the','outline." (our example)'],pick:'sr',say:`<b>Self-reflection:</b> a causal attribution (internal, controllable).`},
- {k:'d',ic:'📵',lab:'phone in another room',c:['While writing, she puts her phone in another room to keep','focused. (our example)'],pick:'pf',say:`<b>Performance:</b> self-control, here structuring the environment and focusing attention.`},
- {k:'e',ic:'😤',lab:'refuses to change',c:['After a poor grade, a student refuses to try a new strategy.','(our example)'],pick:'sr',say:`<b>Self-reflection:</b> a defensive self-reaction.`},
- {k:'f',ic:'👩‍🏫',c:['A teacher prompts: "What will you check first?" The student','keeps her own goal; the teacher has hers.'],q:'Which kind of regulation?',o:[['Co-regulation','(goals may differ)'],['Socially shared','regulation'],['Pure self-','regulation']],say:`Co-regulation: others, such as teachers, influence a learner\'s SRL; their goals are not necessarily the same (p. 378).`},
- {k:'g',ic:'🧑‍🤝‍🧑',c:['A group plans together, monitors the group\'s progress and','reflects on the group\'s result for one shared goal.'],q:'Which kind of regulation?',o:[['Socially shared','regulation'],['Co-regulation'],['Self-recording']],say:`Socially shared regulation: a group regulates together towards the same goal (pp. 377–378). The authors call these constructs nascent.`}],
- end:['Zimmerman\'s three phases, with a "self" that includes','teachers (co-regulation) and groups (shared regulation).'],
- endOut:`<b>🏁 The backbone:</b> a social-cognitive, cyclical model, chosen because classrooms are social and assessment repeats.`});
+/* ---------- R3 step 2 · order Zimmerman's phases ---------- */
+ORD('zrScene',{title:'Build a cycle of self-regulated learning',hook:'Hook: plan, do and watch, judge and react',
+ R:[{q:'Maya writes an essay. Order her moments into Zimmerman\'s cycle (our example)',concept:'Zimmerman\'s three phases.',items:[
+   ['🧭 "Outline first; I think I can do this."','forethought: goal, plan, self-efficacy','Planning and beliefs come before doing: forethought.'],
+   ['📵 Phone in another room; she logs her progress','performance: self-control, self-observation','Self-control and self-recording happen while working.'],
+   ['💭 "Weak structure: I skipped the outline."','self-reflection: self-judgment, attribution','Judging the result comes after performance.'],
+   ['🔁 Next essay: "Outline first, always."','back to forethought','Self-reflection feeds the next forethought phase.']],
+  say:['Forethought (task analysis, beliefs), performance (self-control, self-observation), self-reflection','(self-judgment, self-reaction), which feeds the next cycle (Zimmerman; pp. 376–377).']},
+ {q:'Order the four CA:SRL stages of Figure 2',concept:'Figure 2.',items:[
+   ['1 · Pre-assessment','what students already know; ignites forethought','Stage 1 starts the cycle: pre-assessment.'],
+   ['2 · Learn, do, assess (informal)','frequent checkpoints, scaffolds','Informal cycles come before the formal assessment.'],
+   ['3 · Formal assessment','at closure, without scaffolds','Formal assessment comes at the end of the unit.'],
+   ['4 · Summarise and evaluate','grade plus interactive reflection','Summarising and reflecting come last, then a new Stage 1.']],
+  say:['Pre-assessment, informal learn-do-assess cycles, formal assessment, then summary and reflection','(Figure 2, pp. 379–386). The bike image: training wheels in Stage 2, riding alone in Stage 3.']}],
+ end:['Zimmerman: forethought, performance, self-reflection.','CA:SRL: pre-assess, informal cycles, formal assessment, summarise.']});
 
-/* ---------- R3 step 3 · four stages ---------- */
-COLSEQ('stScene','stOut',{title:'Which CA:SRL stage is this?',hook:'Hook: Figure 2, four stages in one cycle',unit:'Event',cue:'Tap the stage where this happens',
- cols:[['s1','1 Pre-assess','forethought','#34466b','#e3ecf7'],['s2','2 Learn, do, assess','performance','#a8854a','#f6eedd'],['s3','3 Formal','performance, alone','#6d5a9e','#efeaf7'],['s4','4 Summarise','self-reflection','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'🧪',lab:'checks prior knowledge',c:['Before the unit, a short task shows what students already know','and which misconceptions they hold. (our example)'],pick:'s1',say:`<b>Stage 1:</b> pre-assessment narrows the domain and sets the pace (p. 380).`},
- {k:'b',ic:'✔️',lab:'checklist while practising',c:['During practice, students tick a checklist of steps and the','teacher circulates with prompts. (our example)'],pick:'s2',say:`<b>Stage 2:</b> frequent, informal checkpoints; self-observation with tools such as checklists (p. 383).`},
- {k:'c',ic:'📝',lab:'unit test, no notes',c:['At the end of the unit, a complex task across several objectives,','done alone, scored with a rubric. (our example)'],pick:'s3',say:`<b>Stage 3:</b> formal assessment at closure, without scaffolds (p. 384).`},
- {k:'d',ic:'📒',lab:'grade + reflection talk',c:['The teacher combines all evidence into a grade and talks with','each student about the result. (our example)'],pick:'s4',say:`<b>Stage 4:</b> summarise and evaluate, with interactive reflection for fairness (p. 385).`},
- {k:'e',ic:'🎯',lab:'students set goals',c:['Students look at the coming topic, set a goal and choose a','strategy. (our example)'],pick:'s1',say:`<b>Stage 1:</b> a good pre-assessment ignites forethought in students.`},
- {k:'f',ic:'🔁',lab:'re-teach, re-check',c:['With unfamiliar content, the teacher teaches, checks and re-','teaches several times. (our example)'],pick:'s2',say:`<b>Stage 2:</b> many iterations, more for unfamiliar content (p. 383).`},
- {k:'g',ic:'🚲',c:['Training wheels and an adult running beside the child, then','one ride alone. Which two stages is this?'],q:'Choose the pair',o:[['Stage 2, then','Stage 3'],['Stage 1, then','Stage 2'],['Stage 3, then','Stage 4']],say:`The authors' bike image (pp. 384–385): scaffolded tries in Stage 2, performance without support in Stage 3.`}],
- end:['1 pre-assessment, 2 informal cycles, 3 formal assessment,','4 summary and reflection; then a new Stage 1.'],
- endOut:`<b>🏁 Figure 2 complete:</b> each stage matches an SRL phase, and teacher and student are active in all four.`});
+/* ---------- R3 step 3 · teach through the four stages ---------- */
+ACT('stScene',{title:'Teach one unit through the four stages',hook:'Hook: Figure 2, four stages in one cycle',role:'🧪 You teach a chemistry unit using CA:SRL.',unit:'Stage',
+ meters:[['srl','🧭 Students\' self-regulation','#6d5a9e'],['inf','🔍 Quality of evidence','#34466b']],start:{srl:35,inf:35},
+ R:[{ic:'🧪',c:['The unit is about to start. You do not know what students already know.'],q:'Stage 1: what do you do?',concept:'Pre-assessment.',o:[
+  [['A short task on prior knowledge and misconceptions, and students set a goal'],{srl:15,inf:15},['Pre-assessment narrows the domain and sets the pace; it can ignite forethought','(p. 380).'],1],
+  [['Start the textbook at chapter 1'],{inf:-5},['You lose the information that should shape the unit.'],0],
+  [['Give the final test on day one'],{srl:-10},['A formal test is for closure, not the start.'],0]]},
+ {ic:'✔️',c:['Students practise. The content is new to most of them.'],q:'Stage 2: what do you do?',concept:'Informal cycles.',o:[
+  [['Frequent checkpoints, checklists for self-observation, re-teach where needed'],{srl:15,inf:10},['Many informal iterations, more for unfamiliar content, with tools such as checklists','(p. 383).'],1],
+  [['Teach everything, then test once'],{inf:-10},['No checkpoints means no informal evidence or adjustment.'],0],
+  [['Grade every practice task formally'],{srl:-5},['Stage 2 is informal and scaffolded.'],0]]},
+ {ic:'📝',c:['The unit ends. You need to know what students can do on their own.'],q:'Stage 3: what do you do?',concept:'Formal assessment.',o:[
+  [['A complex task across objectives, done alone, scored with a rubric'],{inf:15},['Formal assessment at closure, without scaffolds: riding the bike alone (p. 384).'],1],
+  [['Keep the scaffolds on during the test'],{inf:-10},['Scaffolds hide what students can do alone.'],0],
+  [['Skip it: informal checks are enough'],{inf:-10},['CA:SRL includes formal assessment on purpose.'],0]]},
+ {ic:'📒',c:['You have all the evidence from the unit.'],q:'Stage 4: what do you do?',concept:'Summarise and evaluate.',o:[
+  [['Combine it into a grade and talk with each student about the result'],{srl:15,inf:5},['Summarise and evaluate, with interactive reflection for fairness (p. 385); it feeds','the next Stage 1.'],1],
+  [['Post the grades and move on'],{srl:-10},['No reflection, so no link to the next cycle.'],0],
+  [['Average only the best marks, without telling students'],{inf:-5},['Not transparent, no reflection.'],0]]}],
+ end:['Pre-assess → informal cycles → formal assessment → summarise and reflect.','Each stage links to a phase of self-regulated learning.']});
 
-/* ---------- R3 step 4 · calibration ---------- */
-COLSEQ('caScene','caOut',{title:'Is she calibrated? (invented students)',hook:'Hook: "how sure I am" versus "how well I did"',unit:'Student',cue:'Tap: overconfident, well calibrated, or underconfident',
- cols:[['ov','📈 Overconfident','sure, but scores low','#c0392b','#fbecea'],['wc','🎯 Well calibrated','confidence ≈ score','#2f8a57','#e2f1e6'],['un','📉 Underconfident','unsure, but scores high','#34466b','#e3ecf7']],
- R:[{k:'a',ic:'👩',lab:'Amira: 90% sure, 50%',c:['Amira predicts 90% before the task; she scores 50%.'],pick:'ov',say:`<b>Overconfident:</b> confidence far above performance; she may stop using the strategies she needs.`},
- {k:'b',ic:'👦',lab:'Leo: 40% sure, 85%',c:['Leo predicts 40%; he scores 85%.'],pick:'un',say:`<b>Underconfident:</b> confidence far below performance.`},
- {k:'c',ic:'👧',lab:'Sofia: 70% sure, 72%',c:['Sofia predicts 70%; she scores 72%.'],pick:'wc',say:`<b>Well calibrated:</b> confidence matches performance; such students are more likely to reach their goals.`},
- {k:'d',ic:'🧑',lab:'Daniel: 95% sure, 60%',c:['After the final test, Daniel says he is 95% sure; he scores 60%.'],pick:'ov',say:`<b>Overconfident,</b> shown by a postdiction judgment (Stage 4). Poorly calibrated students tend to be overconfident (p. 381).`},
- {k:'e',ic:'⬆️',c:['A student thinks: "I don\'t understand this example yet."'],q:'Monitoring or control?',o:[['Monitoring: information','goes up to the meta-level'],['Control: directions go','down to the object-level']],say:`Monitoring tells the meta-level the state of knowledge (Nelson &amp; Narens; p. 382).`},
- {k:'f',ic:'⬇️',c:['The same student decides: "I\'ll reread the worked example','and draw a diagram."'],q:'Monitoring or control?',o:[['Control: directions go','down to the object-level'],['Monitoring: information','goes up to the meta-level']],say:`Control tells the object-level what to do; both run at the same time and are goal-driven.`}],
- end:['Calibration = confidence matching performance; monitoring','goes up, control goes down.'],
- endOut:`<b>🏁 Metacognition in the cycle:</b> prediction judgments in Stage 1, postdiction in Stage 4, monitoring and control throughout Stage 2.`});
+/* ---------- R3 step 4 · read the calibration graphs ---------- */
+GRAPH('caScene',{title:'Read the calibration graph',hook:'Hook: "how sure I am" versus "how well I did"',
+ R:[{c:['Gold bar = how sure the student was before the task; navy bar = her actual score.','(invented students)'],q:'Which graph shows an OVERCONFIDENT student?',a:0,concept:'Calibration.',
+   g:[{bars:[['Sure',90,'#a8854a','90%'],['Score',50,'#34466b','50%']]},{bars:[['Sure',70,'#a8854a','70%'],['Score',72,'#34466b','72%']]},{bars:[['Sure',40,'#a8854a','40%'],['Score',85,'#34466b','85%']]}],
+   say:['Overconfident: confidence far above performance; poorly calibrated students tend to be','overconfident (p. 381).'],note:'Invented students.'},
+  {c:['Same bars: confidence (gold) and score (navy).','(invented students)'],q:'Which student is WELL CALIBRATED?',a:1,concept:'Calibration.',
+   g:[{bars:[['Sure',95,'#a8854a','95%'],['Score',60,'#34466b','60%']]},{bars:[['Sure',75,'#a8854a','75%'],['Score',78,'#34466b','78%']]},{bars:[['Sure',35,'#a8854a','35%'],['Score',80,'#34466b','80%']]}],
+   say:['Well calibrated: confidence matches performance; such students are more likely to reach','their goals.'],note:'Invented students.'},
+  {c:['After the final test, a student says how sure she is that she did well','(a postdiction), then sees her score. (invented)'],q:'Which graph shows UNDERCONFIDENCE?',a:2,concept:'Postdiction.',
+   g:[{bars:[['Sure',85,'#a8854a','85%'],['Score',55,'#34466b','55%']]},{bars:[['Sure',60,'#a8854a','60%'],['Score',62,'#34466b','62%']]},{bars:[['Sure',30,'#a8854a','30%'],['Score',80,'#34466b','80%']]}],
+   say:['Underconfident: confidence far below performance. Judgments can be predictions before a','task or postdictions after it, as in Stage 4.'],note:'Invented students.'}],
+ end:['Calibration = confidence matching performance.','Monitoring sends information up; control sends directions down (Nelson &amp; Narens).']});
 
-/* ---------- R3 step 5 · glue ---------- */
-COLSEQ('glScene','glOut',{title:'Which glue process is this?',hook:'Hook: the arrows are as important as the boxes',unit:'Moment',cue:'Tap: inference, feedback, or use',
- cols:[['in','🔎 Inference','one performance → general skill','#34466b','#e3ecf7'],['fe','💬 Feedback','teacher, peers, self','#a8854a','#f6eedd'],['us','🔧 Use','adjustments actually happen','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'🥽',lab:'goggles: knows the rule?',c:['The teacher wonders whether a student wore goggles because she','knew the rule, or copied a classmate.'],pick:'in',say:`<b>Inference:</b> from today\'s performance to what she generally does (p. 387).`},
- {k:'b',ic:'👥',lab:'peers comment on drafts',c:['Students swap drafts and write two suggestions for each other.','(our example)'],pick:'fe',say:`<b>Feedback</b> comes from peers too, not only from the teacher (p. 388).`},
- {k:'c',ic:'🔄',lab:'regroups for re-teaching',c:['After the checkpoint, the teacher regroups students and re-','teaches fractions to one group. (our example)'],pick:'us',say:`<b>Use:</b> an informed adjustment actually happens.`},
- {k:'d',ic:'❔',lab:'confusing item?',c:['A student gets a multiple-choice item wrong: did she not know,','or was the question confusing?'],pick:'in',say:`<b>Inference:</b> every performance must be interpreted before feedback can follow.`},
- {k:'e',ic:'👨‍👩‍👧',lab:'parents respond to grade',c:['After the report card, the student and her parents plan extra','reading at home. (our example)'],pick:'us',say:`<b>Use:</b> responses to grades at Stage 4 are learning actions too, which is part of the authors\' case.`},
- {k:'f',ic:'🔬',c:['Heritage et al. (2009) studied teachers working with assessment','evidence.'],q:'What did they find?',o:[['Teachers interpret evidence better','than they turn it into actions'],['Teachers act well but','misread evidence'],['Teachers ignore','evidence entirely']],say:`Teachers may interpret evidence but are not similarly able to generate instructional actions in response (p. 388).`},
- {k:'g',ic:'🧠',c:['Students remember more after a quiz, even though the teacher','did nothing with the results.'],q:'Which idea explains this?',o:[['The testing effect','(Roediger &amp; Karpicke, 2006)'],['Instructional','sensitivity'],['Socially shared','regulation']],say:`The testing effect: students learn from being assessed itself, even without teacher action (p. 388).`}],
- end:['Inference, interactive feedback and use connect all four','stages, and Stage 4 back to Stage 1.'],
- endOut:`<b>🏁 The glue:</b> inference decides the feedback, feedback is interactive, and use is the weak point in practice (Heritage et al., 2009).`});
+/* ---------- R3 step 5 · spot the missing glue ---------- */
+SPOT('glScene',{title:'Spot where the glue breaks',hook:'Hook: inference, feedback, use',
+ R:[{ic:'🥽',c:['A teacher checks a lab session. (our example)'],q:'Which moment skips INFERENCE: interpreting what the performance means?',concept:'Inference.',parts:[
+   [['She assumes a student knows the safety rule','because he wore goggles once.'],1,['Inference must ask what today\'s performance says about general skill: did he know the','rule, or copy a classmate (p. 387)?']],
+   [['Students swap reports and write','two suggestions each.'],0,['Feedback from peers.']],
+   [['She regroups students and re-teaches','one step.'],0,['Use: an adjustment actually happens.']],
+   [['She asks a student why he chose','that method.'],0,['Gathering evidence to interpret.']]]},
+ {ic:'🔢',c:['A maths teacher uses a checkpoint quiz. (our example)'],q:'Which moment shows the USE step missing?',concept:'Use.',parts:[
+   [['She notes which students confuse','fractions and decimals.'],0,['Inference from the evidence.']],
+   [['She gives each student a comment','on their error.'],0,['Feedback.']],
+   [['She then teaches tomorrow\'s plan','exactly as written.'],1,['Without use, nothing changes. Heritage et al. (2009): teachers interpret evidence better','than they turn it into actions (p. 388).']],
+   [['Students correct one problem','after the comment.'],0,['Use by students.']]]},
+ {ic:'🧠',c:['A teacher gives a short quiz and does nothing with the results.','(our example)'],q:'Which moment is still a learning gain?',concept:'The testing effect.',parts:[
+   [['Students remember more of the material','a week later.'],1,['The testing effect: students learn from being assessed itself (Roediger &amp; Karpicke,','2006; p. 388).']],
+   [['The teacher learns which students','struggle.'],0,['She did nothing with the results, so no inference.']],
+   [['Lessons are adjusted.'],0,['No adjustment happened.']],
+   [['Students receive comments.'],0,['No feedback was given.']]]}],
+ end:['Inference, interactive feedback and use connect the four stages.','Even being assessed teaches (the testing effect).']});
 
-/* ---------- R3 step 6 · false dichotomy ---------- */
-COLSEQ('fdScene','fdOut',{title:'The authors\' claim, an overstatement, or a limit?',hook:'Hook: state the claim strongly, but as a claim',unit:'Statement',cue:'Tap: claim, overstatement, or limit',
- cols:[['cl','📣 Authors\' claim','what they argue','#34466b','#e3ecf7'],['ov','🚫 Overstatement','goes beyond the article','#c0392b','#fbecea'],['li','🧱 Limit','what is still open','#a8854a','#f6eedd']],
- R:[{k:'a',ic:'🧠',lab:'same processes for grades',c:['Students process graded work with the same mental processes','as low-stakes tasks.'],pick:'cl',say:`<b>The authors\' claim</b> (p. 389): the basis of the false dichotomy.`},
- {k:'b',ic:'🧪',lab:'"proven in classrooms"',c:['CA:SRL has been shown to improve achievement in classrooms.'],pick:'ov',say:`<b>Overstatement:</b> it is a proposal with no empirical test yet.`},
- {k:'c',ic:'🌱',lab:'nascent constructs',c:['Co-regulation and shared regulation are still nascent, with','scarce research.'],pick:'li',say:`<b>A limit</b> the authors name themselves (p. 377).`},
- {k:'d',ic:'🗑️',lab:'"abolish summative"',c:['Summative assessment should be replaced by formative','assessment.'],pick:'ov',say:`<b>Overstatement,</b> in fact the opposite of their position: the split is false, and grades are part of the cycle.`},
- {k:'e',ic:'💬',lab:'communication decides',c:['Whether reflection focuses on improvement depends on how results','are communicated and used.'],pick:'cl',say:`<b>The authors\' claim</b> (p. 389).`},
- {k:'f',ic:'❓',lab:'little evidence for some steps',c:['There are no studies yet on instructional sensitivity in','classroom assessment.'],pick:'li',say:`<b>A limit</b> (p. 382).`},
- {k:'g',ic:'🌍',c:['Why does including formal assessment strengthen the framework?'],q:'Choose the reason',o:[['Ecological validity: it fits','real classrooms with grades'],['It makes the framework','easier to test'],['It removes the need','for feedback']],say:`By including formal assessment, CA:SRL gains ecological validity and must face the formative–summative tension (p. 390).`}],
- end:['Formative versus summative is a false dichotomy; the','framework is a proposal awaiting tests.'],
- endOut:`<b>🏁 The verdict:</b> terms coined by Scriven (1967) are misnomers; design balanced systems that narrow the gap between learning and evaluation.`});
+/* ---------- R3 step 6 · claim, overstatement or limit ---------- */
+JUDGE('fdScene',{title:'The authors\' claim, an overstatement, or a limit?',hook:'Hook: state the claim strongly, but as a claim',role:'Chen & Bonner, pp. 377–390',q:'What is this statement?',
+ cats:[['study','📣 The authors\' claim','#34466b','#e3ecf7'],['theory','🧱 A limit the authors name','#a8854a','#f6eedd'],['wrong','🚫 An overstatement: goes beyond the article','#c0392b','#fbecea']],
+ R:[{claim:['Students process graded work with the same mental processes','as low-stakes tasks.'],a:'study',concept:'The false dichotomy.',why:['The authors\' claim, the basis of calling formative versus summative a false dichotomy','(pp. 388–389).']},
+ {claim:['CA:SRL has been shown to improve achievement','in classrooms.'],a:'wrong',concept:'A proposal.',why:['Overstatement: the framework is a proposal with no empirical test yet.']},
+ {claim:['Co-regulation and shared regulation are still nascent,','with scarce research.'],a:'theory',concept:'Nascent constructs.',why:['A limit the authors name themselves (p. 377).']},
+ {claim:['Summative assessment should be replaced','by formative assessment.'],a:'wrong',concept:'The opposite of their view.',why:['They argue the split is false and grades are part of the cycle.']},
+ {claim:['Whether reflection focuses on improvement depends on how','results are communicated and used.'],a:'study',concept:'Communication.',why:['The authors\' claim (p. 389).']},
+ {claim:['The authors know of no studies on instructional sensitivity','in classroom assessment.'],a:'theory',concept:'An open question.',why:['A gap the authors name: they know of no such studies (p. 382).']}],
+ end:['Formative versus summative is a false dichotomy, the authors argue.','Including formal assessment gives ecological validity; tests are still to come.']});
 
 Object.assign(TT,{
 'r-cm-1':{fit:'The theme asks how classroom assessment can improve learning and motivation. This step defines the kind of assessment that does it: formative assessment.',key:'Formative assessment = <b>evidence</b> + <b>feedback</b> + a <b>change</b> in teaching or learning, mostly during instruction (after Popham, 2008).',think:'A thermostat, not a thermometer: it reads the temperature and then changes the heating.',tip:'If an option defines formative assessment as "collecting information", it misses the change.'},

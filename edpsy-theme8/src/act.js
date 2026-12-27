@@ -102,14 +102,14 @@ function SPOT(id,C){const svg=document.getElementById(id);if(!svg)return;let S;
 
 /* JUDGE · shown by a study, only a theory, or not what the reading says */
 function JUDGE(id,C){const svg=document.getElementById(id);if(!svg)return;let S;
- const cats=C.cats||[['study','🔬 Shown by a study in the reading','#2f8a57','#e2f1e6'],['theory','💭 A theory, claim or hypothesis (not tested here)','#6d5a9e','#efeaf7'],['wrong','✗ Not what the reading says','#c0392b','#fbecea']];
+ const cats=C.cats||[['study','🔬 Shown by a study in the reading','#2f8a57','#e2f1e6'],['theory','💭 A theory, claim or hypothesis (not tested here)','#6d5a9e','#efeaf7'],['wrong','🚫 Not what the reading says','#c0392b','#fbecea']];
  const reset=()=>{S={i:0,pick:null,score:0,ord:GSH(C.R.map((_,j)=>j))}};reset();
  function draw(){let s=HH(C.title,C.hook);if(S.i>=C.R.length){svg.innerHTML=s+GEND(C,S.score,C.R.length,'judged right');return}
   const r=C.R[S.ord[S.i]];s+=GT(320,62,'⚖️ Claim '+(S.i+1)+' of '+C.R.length+(C.role?' · '+C.role:''),'#a8854a',11.5);
   s+=BX(14,70,612,26+r.claim.length*19,'#fff','#34466b',1.8,14);r.claim.forEach((l,j)=>s+=GT(320,92+j*19,l,'#2b2f3a',13,700));
   const y0=108+r.claim.length*19;s+=GT(320,y0,C.q||'How does the reading support this?','#34466b',12.5);
   cats.forEach((c,k)=>{const y=y0+10+k*46,sh=S.pick!==null,right=r.a===c[0],chosen=S.pick===c[0];
-   s+=GTAP(14,y,612,40,c[0],sh?(right?c[3]:chosen?'#fbecea':'#fff'):'#fff',sh?(right?c[2]:chosen?'#c0392b':'#e8e1d3'):c[2],GT(34,y+25,(sh?(right?'✓ ':chosen?'✗ ':''):'👆 ')+c[1],sh&&!right&&!chosen?'#9aa3ad':'#2f3542',12,700,'start'),!sh)});
+   s+=GTAP(14,y,612,40,c[0],sh?(right?'#e2f1e6':chosen?'#fbecea':'#fff'):'#fff',sh?(right?'#2f8a57':chosen?'#c0392b':'#e8e1d3'):c[2],GT(34,y+25,(sh?(right?'✓ ':chosen?'✗ ':''):'👆 ')+c[1],sh&&!right&&!chosen?'#9aa3ad':'#2f3542',12,700,'start'),!sh)});
   if(S.pick!==null){const ok=S.pick===r.a;s+=GFB(y0+152,ok,(ok?'✅ Right. ':'⚖️ Not quite. ')+(r.concept||''),r.why,96)+GBTN(440,458,186,S.i<C.R.length-1?'Next claim ▶':'See the result ▶','next')}
   svg.innerHTML=s}
  GWIRE(svg,draw,(o,a)=>{if(o!=null&&S.pick===null){S.pick=o;if(o===C.R[S.ord[S.i]].a)S.score++}if(a==='next'){S.i++;S.pick=null}if(a==='again')reset()})}

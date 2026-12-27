@@ -34,7 +34,7 @@ a=" h+='<div class=\"chipbar\">"
 assert a in ttcode
 ttcode=ttcode.replace(a," if(st.dataset.v2){h+='<div class=\"chipbar\"><span class=\"tapl\">Tap to open ▸</span><button class=\"cbtn\" type=\"button\" data-td=\"'+k+'-a\" aria-expanded=\"false\">🧠 Think of it like…</button><button class=\"cbtn\" type=\"button\" data-td=\"'+k+'-b\" aria-expanded=\"false\">✎ Exam tip</button></div><div class=\"tdrawer\" id=\"td-'+k+'-a\">🧠 '+d.think+'</div><div class=\"tdrawer\" id=\"td-'+k+'-b\">✎ '+d.tip+'</div>';wrap.innerHTML=h;if(anchor)anchor.after(wrap);else{const g=st.querySelector(':scope>.gotrow')||st.querySelector(':scope>.snav');if(g)g.before(wrap);else st.appendChild(wrap)}return}\n"+a,1)
 helpers=L(405,445)
-scenes='\n'.join(open(f,encoding='utf-8').read() for f in ['kit.js','scenes.js','scenes2.js','scenes3.js','scenes4.js'] if os.path.exists(f))
+scenes='\n'.join(open(f,encoding='utf-8').read() for f in ['kit.js','act.js','scenes.js','scenes2.js','scenes3.js','scenes4.js'] if os.path.exists(f))
 side=L(1423,1431)
 gl=between(full,"let gpop=document.getElementById('gpop')","/* ---------- From zero")
 zero=between(full,"$$('.walk').forEach(w=>{const id=w.id.slice(2);$$('.step',w).forEach((st,i)=>{const z=ZERO[","/* ---------- My notebook").replace("t.closest('#w-r-craft,#w-r-play')","t.closest('#w-r-inc,#w-r-con,#w-r-sys')")
