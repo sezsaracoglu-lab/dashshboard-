@@ -21,96 +21,73 @@ SEQ('q3Scene','q3Out',{title:'The marshmallow of the digital age',hook:'Hook: a 
 })();
 
 /* ---------- step 2 · three aspects ---------- */
-(function(){
-const R=[
- {k:'p1',ic:'⏳',c:['Meta-analysis (Steel, 2007): how are trait self-control','and procrastination related?'],q:'Predict the correlation.',o:[['r = −0.58: strong and','negative'],['r = +0.58: positive'],['No relation']],say:`A robust <b>negative</b> correlation, r = −0.58: the lower the self-control, the more procrastination.`},
- {k:'p2',ic:'📉',c:['How is procrastination related to academic','performance?'],q:'Predict the direction.',o:[['Negatively (r = −0.13','to −0.22)'],['Positively'],['Not at all']],say:`Procrastination goes with poorer academic performance: r = −0.13 (Kim &amp; Seo, 2015) and r = −0.22 (Richardson et al., 2012).`},
- {k:'h1',ic:'✋',c:['People high in self-control, in daily life, report','resisting impulses…'],q:'…more often or less often?',o:[['Less often: they rely','on good habits'],['More often: strong','willpower'],['Equally often']],say:`<b>Less often</b> (Hofmann et al., 2012a; Imhoff et al., 2014): they seem better at forming habits that make effortful inhibition unnecessary (Galla &amp; Duckworth, 2015).`},
- {k:'h2',ic:'📱',c:['Participants put their own phone visibly on the table,','with notifications switched off (Johannes et al., 2019).'],q:'What happened to reported distraction?',o:[['It was higher'],['No difference,','since it was silent'],['It was lower']],say:`Higher reported distraction, even with notifications off. Placement matters: hence <b>placement habits</b> (phone in a bag) as one kind of beneficial habit, and <b>setting habits</b> (sound off) as the other.`},
- {k:'a1',ic:'⏱️',c:['Earlier studies of the amount of phone use relied on','students\' own estimates of their phone time.'],q:'What is the problem with that?',o:[['People are poor estimators','of their own phone use'],['Estimates are always','too high, so no problem'],['There is no problem']],say:`People are poor estimators of their actual phone use (Ellis, 2019). So Study 3 used a <b>monitoring app</b>: screentime (minutes) and pickups.`},
- {k:'pr',ic:'🎯',c:['Put it together for Study 3: self-control → ? → grades.'],q:'What do the authors predict?',o:[['Procrastination and amount hinder,','good habits help'],['Only the amount','matters'],['Phone use plays','no role']],say:`Study 3 tests procrastination and the amount of use (expected to hinder) and beneficial habits (expected to help) as routes from self-control to grades: the <b>how</b> and the <b>how much</b>.`}];
-SEQ('th3Scene','th3Out',{title:'Three possible routes to grades',hook:'Hook: the how and the how much',unit:'Finding',
- draw(S){let s=BX(14,110,120,56,'#efeaf7','#6d5a9e',1.8,14)+`<text x="74" y="134" ${mid} font-weight="700" font-size="12" fill="#6d5a9e">🧠 Trait</text><text x="74" y="152" ${mid} font-weight="700" font-size="12" fill="#6d5a9e">self-control</text>`+BX(506,110,120,56,'#e3ecf7','#34466b',1.8,14)+`<text x="566" y="142" ${mid} font-weight="700" font-size="12" fill="#34466b">🎓 Grades</text>`;
-  [['⏳ procrastination','hinders','#c0392b','#fbecea',['p1','p2'],70],['📍🔕 good habits','help','#2f8a57','#e2f1e6',['h1','h2'],128],['⏱️ amount of use','hinders?','#34466b','#e3ecf7',['a1'],186]].forEach(r=>{const on=r[4].every(k=>DONE(S,k)),y=r[5];
-   s+=`<path d="M134 138 L178 ${y+16}" stroke="${on?r[2]:'#c9cfd9'}" stroke-width="2.2"/><path d="M462 ${y+16} L506 138" stroke="${on?r[2]:'#c9cfd9'}" stroke-width="2.2"/>`+BX(178,y,284,34,on?r[3]:'#fff',on?r[2]:'#c9cfd9',1.6,12)+`<text x="320" y="${y+22}" ${mid} font-weight="700" font-size="12" fill="${on?r[2]:'#9aa3ad'}">${on?r[0]+' · '+r[1]:'route ?'}</text>`});
-  s+=`<text x="320" y="246" ${mid} class="t-s">${DONE(S,'pr')?'Study 3 compares the HOW (procrastination, habits) with the HOW MUCH (screentime, pickups)':'Sections 2.2 to 2.4, pp. 2–3'}</text>`;return s},
- rounds:R,end:['Lower self-control: more procrastination, fewer good habits, maybe more','use. Study 3 tests which of these routes really leads to grades.'],
- endOut:`<b>🏁 The predictions:</b> self-control is linked to distraction (Study 1) and problematic use (Study 2); procrastination, habits and the amount of use explain the self-control to grades link (Study 3).`,extras:[['🧩 Habit',`A habit is behaviour started automatically by situational cues, built through repeating an activity under stable conditions (Wood, 2017). Good homework habits explained the effect of self-control on GPA (Galla &amp; Duckworth, 2015).`]]});
-})();
+PRED('th3Scene',{title:'Predict the routes from self-control to grades',hook:'Hook: how and how much',role:'Troll et al.',
+ R:[{c:['Meta-analysis (Steel, 2007): how are trait self-control and procrastination','related?'],q:'Predict the correlation.',concept:'Self-control and procrastination.',
+  o:[['r = −0.58: strong and negative',1],['r = +0.58: strong and positive',0],['r = 0: unrelated',0]],
+  bars:[['|r| self-control–procrastination',58,'#c0392b','−0.58']],max:70,barNote:'Bars show the size of r × 100; the sign is in the label.',
+  say:['A robust negative correlation, r = −0.58: the lower the self-control, the more procrastination.']},
+ {c:['How is procrastination related to academic performance?'],q:'Predict.',concept:'Procrastination and grades.',
+  o:[['Negatively (r = −0.13 to −0.22)',1],['Positively',0],['Not at all',0]],
+  bars:[['Kim and Seo (2015)',13,'#c0392b','−0.13'],['Richardson et al. (2012)',22,'#c0392b','−0.22']],max:70,barNote:'Bars show the size of r × 100.',
+  say:['Procrastination goes with poorer performance: r = −0.13 and r = −0.22.']},
+ {c:['Johannes et al. (2019): participants put their own phone visibly on the table,','with notifications switched off.'],q:'What happened to reported distraction?',concept:'Placement matters.',
+  o:[['It was higher',1],['It was lower',0],['No change',0]],
+  bars:[['Phone out of sight',35,'#c9cfd9',''],['Phone visible, notifications off',60,'#c0392b','higher distraction']],barNote:'Illustrative bars.',
+  say:['Higher distraction even with notifications off: hence placement habits (phone in a bag) as','one beneficial habit, and setting habits (sound off) as the other.']}],
+ end:['Self-control → less procrastination → better grades (expected).','Placement may matter more than settings.']});
+
 
 /* ---------- step 3 · Study 1 ---------- */
-(function(){
-const BARS=[['💬 private messages',5.15],['😴 fatigue',4.98],['😐 lack of enthusiasm',4.85],['📸 social media',4.47],['🎮 gaming (last)',1.88]],DEV=[['📱 smartphone',69.79],['💻 laptop',56.14],['📺 TV',35.62],['📲 tablet',13.84]];
-const R=[
- {k:'top',ic:'🥇',c:['Out of 17 sources, rated 1 (not at all) to 7 (a lot):','what keeps students from studying most?'],q:'Predict number 1.',o:[['Private messages','(texts, WhatsApp)'],['Gaming'],['Chores']],say:`<b>Private messages</b> came first (M = 5.15), then fatigue (4.98), lack of enthusiasm for the topic (4.85) and social media (4.47). Gaming was last (1.88).`},
- {k:'dev',ic:'📱',c:['Devices rated 0 (never distracts me) to 100','(distracts me constantly).'],q:'Which device distracts most?',o:[['The smartphone'],['The laptop'],['The TV']],say:`<b>Smartphone</b> 69.79, significantly more than laptop (56.14), TV (35.62) and tablet (13.84), also after a Bonferroni correction for multiple tests.`},
- {k:'all',ic:'🧠',c:['Self-control correlated with the average of all','17 distraction sources.'],q:'Which correlation did they find?',o:[['r = −.47: lower self-control,','more distraction'],['r = +.47'],['r = .00']],say:`<b>r = −.47</b> (p &lt; .001): students lower in self-control reported more distraction overall. With distraction by the smartphone: r = −.27.`},
- {k:'big',ic:'😐',c:['Of the top four sources, which one was most strongly','related to self-control?'],q:'Choose.',o:[['Lack of enthusiasm','(r = −.42, medium)'],['Private messages','(r = −.24)'],['Fatigue','(r = −.22)']],say:`<b>Lack of enthusiasm for the class topic</b>, r = −.42, a medium effect; messages (−.24), fatigue (−.22) and social media (−.28) were small effects (Cohen, 1988).`},
- {k:'no',ic:'📧',c:['Not every source was related to self-control.'],q:'Which one showed no relation at all?',o:[['Reading and answering','e-mails (r = .00)'],['Social media'],['Online entertainment']],say:`<b>E-mails</b>, r = .00, and organizational matters (r = −.06) were unrelated to self-control. Online entertainment, by contrast, was r = −.38.`}];
-SEQ('s1Scene','s1Out',{title:'Study 1: what keeps students from studying?',hook:'Hook: the phone, fatigue and boredom',unit:'Question',
- draw(S){let s=BENCH(14,56,300,186,['Top sources (1–7), Table 1'],BARS.map(b=>[b[0],b[1]/7,b[0].includes('gaming')?'#9aa3ad':'#c0392b']),DONE(S,'top'),{lw:132,gap:26,bh:13});
-  s+=BENCH(326,56,300,140,['Devices (0–100)'],DEV.map(b=>[b[0],b[1]/100,b[0].includes('smart')?'#c0392b':'#34466b']),DONE(S,'dev'),{lw:100,gap:26,bh:13});
-  s+=PIL(326,206,300,DONE(S,'all')?'self-control × distraction: r = −.47':'self-control × distraction: ?',DONE(S,'all')?'#6d5a9e':'#b0b6bf',DONE(S,'all')?'#efeaf7':'#fff');
-  s+=`<text x="320" y="252" ${mid} class="t-s">N = 446 students, Germany, Switzerland, Austria · Table 1, p. 3</text>`;return s},
- rounds:R,end:['Messages and social media are among the top distractions, the phone is','the most distracting device, and less self-control means more distraction.'],
- endOut:`<b>🏁 Study 1 supports prediction 1:</b> lower trait self-control goes with more self-reported distraction, including by the smartphone (r = −.27). Correlational, self-report.`,extras:[]});
-})();
+GRAPH('s1Scene',{title:'Read Study 1: what keeps students from studying?',hook:'Hook: the top distractions',
+ R:[{c:['17 sources rated from 1 (not at all) to 7 (a lot). Bars: the top four means.','Msgs = private messages; Tired = fatigue; Topic = lack of enthusiasm for the topic.'],q:'Which graph shows the real top four?',a:1,concept:'Sources of distraction.',
+   g:[{max:7,bars:[['Social',5.15,'#34466b','5.15'],['Tired',4.98,'#34466b','4.98'],['Msgs',4.85,'#34466b','4.85'],['Topic',4.47,'#34466b','4.47']]},{max:7,bars:[['Msgs',5.15,'#c0392b','5.15'],['Tired',4.98,'#34466b','4.98'],['Topic',4.85,'#34466b','4.85'],['Social',4.47,'#34466b','4.47']]},{max:7,bars:[['Games',5.15,'#34466b','5.15'],['Msgs',4.98,'#34466b','4.98'],['Tired',4.85,'#34466b','4.85'],['Social',4.47,'#34466b','4.47']]}],
+   say:['Private messages first (5.15), then fatigue (4.98), lack of enthusiasm for the topic (4.85)','and social media (4.47). Gaming was last (1.88).'],note:'Means as reported.'},
+  {c:['Devices rated 0 (never distracts me) to 100 (distracts me constantly).'],q:'Which graph shows the real device ratings?',a:0,concept:'Devices.',
+   g:[{max:100,bars:[['Phone',69.79,'#c0392b','69.79'],['Laptop',56.14,'#34466b','56.14'],['TV',35.62,'#34466b','35.62'],['Tablet',13.84,'#34466b','13.84']]},{max:100,bars:[['Phone',35.62,'#c0392b','35.62'],['Laptop',69.79,'#34466b','69.79'],['TV',56.14,'#34466b','56.14'],['Tablet',13.84,'#34466b','13.84']]},{max:100,bars:[['Phone',50,'#c0392b','50'],['Laptop',50,'#34466b','50'],['TV',50,'#34466b','50'],['Tablet',50,'#34466b','50']]}],
+   say:['Smartphone 69.79, significantly more than laptop (56.14), TV (35.62) and tablet (13.84), also','after a Bonferroni correction.'],note:'Means as reported.'}],
+ end:['Private messages and the smartphone top the list.','Lower self-control went with more distraction overall (r = −.47).']});
+
 
 /* ---------- step 4 · Study 2 ---------- */
-(function(){
-const IT=[['dep','"dependent for information"','5.66','−.11'],['was','"I waste an unnecessary amount of time"','5.12','−.35'],['avo','"keep myself from more pressing things"','4.50','−.38'],['jit','"jittery, can\'t concentrate for long"','3.55','−.46'],['str','"stressed because I can be reached"','3.98','−.09']];
-const R=[
- {k:'dep',ic:'🚌',c:['"I am increasingly dependent on my smartphone to gather','information" had the highest mean (5.66).'],q:'How strongly is it related to self-control?',o:[['Weakly (r = −.11)'],['Strongly (r = −.60)'],['Positively']],say:`Weak: r = −.11. The most <b>frequent</b> problem is not the one most linked to self-control.`},
- {k:'was',ic:'⌛',c:['"I waste an unnecessary amount of time on my','smartphone" (M = 5.12).'],q:'How strongly is it related to self-control?',o:[['Medium (r = −.35)'],['Not at all'],['Weakly positive']],say:`Medium: r = −.35. This item is about the <b>amount</b> of phone use.`},
- {k:'avo',ic:'🏃',c:['"I use my smartphone to actively keep myself from more','pressing things" (M = 4.50).'],q:'How strongly is it related to self-control?',o:[['Medium (r = −.38)'],['Not at all'],['Weakly positive']],say:`Medium: r = −.38. This item is about <b>smartphone procrastination</b>.`},
- {k:'jit',ic:'🌀',c:['Which item had the strongest link with self-control','in the whole table?'],q:'Choose.',o:[['"I am jittery and can\'t','concentrate for long" (−.46)'],['"Dependent for','information"'],['"Angry looks when','it rings"']],say:`<b>Jittery, can't concentrate on one thing for long</b>: r = −.46, the strongest. "My performance has declined…" correlated r = −.38. Overall problem score: <b>r = −.41</b>.`},
- {k:'str',ic:'📶',c:['"I feel stressed because I can be reached all the time"','(M = 3.98).'],q:'How is it related to self-control?',o:[['Not significantly','(r = −.09)'],['Strongly (r = −.46)'],['Medium (r = −.35)']],say:`Not significant: r = −.09. Being reachable is a problem for many, but not more for those low in self-control.`},
- {k:'s3',ic:'🔭',c:['Which two aspects does Study 2 hand on to Study 3?'],q:'Choose.',o:[['The amount of use and','phone procrastination'],['Traffic risk and','headaches'],['Information seeking','and news']],say:`The authors single out the <b>amount</b> of use (item 2) and <b>smartphone procrastination</b> (item 4): frequent problems, moderately linked to self-control.`}];
-SEQ('s2Scene','s2Out',{title:'Study 2: what is problematic about phone use?',hook:'Hook: frequent is not the same as linked',unit:'Item',
- draw(S){let s=`<text x="300" y="66" ${mid} font-size="10.5" font-weight="700" fill="#6b7280">item (selection of 20)</text><text x="500" y="66" ${mid} font-size="10.5" font-weight="700" fill="#6b7280">mean (1–7)</text><text x="590" y="66" ${mid} font-size="10.5" font-weight="700" fill="#6b7280">r with self-control</text>`;
-  IT.forEach((t,i)=>{const on=DONE(S,t[0]),y=74+i*30,st=Math.abs(parseFloat(t[3].replace('−','-')))>=.3;s+=BX(14,y,612,26,on?(st?'#efeaf7':'#fff'):'#fff',on?(st?'#6d5a9e':'#c9cfd9'):'#e8e1d3',1.2,8)+`<text x="24" y="${y+17}" font-size="11" fill="#2f3542">${t[1]}</text><text x="500" y="${y+17}" ${mid} font-size="11" fill="#2f3542">${t[2]}</text><text x="590" y="${y+17}" ${mid} font-size="11.5" font-weight="700" fill="${on?(st?'#6d5a9e':'#6b7280'):'#9aa3ad'}">${on?t[3]:'?'}</text>`});
-  s+=PIL(14,232,612,DONE(S,'s3')?'🔭 to Study 3: the amount of use (item 2) and phone procrastination (item 4)':'what goes on to Study 3? ?',DONE(S,'s3')?'#a8854a':'#b0b6bf',DONE(S,'s3')?'#f6eedd':'#fff');return s},
- rounds:R,end:['Lower self-control goes with more problems overall (r = −.41), above all','wasting time, avoiding tasks and feeling jittery.'],
- endOut:`<b>🏁 Study 2 supports prediction 2</b> (N = 421): problematic phone use is linked to lower trait self-control. Purple rows: medium correlations (|r| ≥ .30). Table 2, p. 4.`,extras:[]});
-})();
+PRED('s2Scene',{title:'Predict Study 2: which problems go with low self-control?',hook:'Hook: frequent is not the same as linked',role:'Troll et al.',
+ R:[{c:['"I am increasingly dependent on my smartphone to gather information" had the','highest mean (5.66).'],q:'How strongly is it related to self-control?',concept:'Frequent, but weakly linked.',
+  o:[['Weakly (r = −.11)',1],['Strongly (r = −.60)',0],['Medium (r = −.35)',0]],
+  bars:[['|r| with self-control',11,'#c9cfd9','−.11']],max:60,barNote:'Bars show the size of r × 100.',
+  say:['Weak: the most frequent problem is not the one most linked to self-control.']},
+ {c:['"I use my smartphone to actively keep myself from more pressing things"','(M = 4.50).'],q:'How strongly is it related to self-control?',concept:'Smartphone procrastination.',
+  o:[['Medium (r = −.38)',1],['Not at all',0],['Positively',0]],
+  bars:[['|r| with self-control',38,'#a8854a','−.38']],max:60,barNote:'Bars show the size of r × 100.',
+  say:['Medium: r = −.38. Together with "I waste an unnecessary amount of time" (r = −.35), handed','on to Study 3 as procrastination and amount of use.']},
+ {c:['Which item had the strongest link with self-control in the whole table?'],q:'Choose.',concept:'Strongest link.',
+  o:[['"I am jittery and can\'t concentrate for long"',1],['"I feel stressed because I can be reached"',0],['"I am dependent on it for information"',0]],
+  bars:[['Jittery, can\'t concentrate',46,'#c0392b','−.46'],['Stressed by reachability',9,'#c9cfd9','−.09 (n.s.)']],max:60,barNote:'Bars show the size of r × 100.',
+  say:['Jittery: r = −.46, the strongest; being reachable (r = −.09) was not significant.']}],
+ end:['Frequent problems are not always the ones linked to self-control.','Study 3 tests procrastination and amount of use.']});
+
 
 /* ---------- step 5 · Study 3 method ---------- */
-(function(){
-const Z=[['cw3','CW 3','start of','preparation','#6d5a9e','#efeaf7'],['cw36','CW 3–6','24 days','tracking','#34466b','#e3ecf7'],['cw713','CW 7–13','exam','period','#c0392b','#fbecea'],['cw14','CW 14','second','questionnaire','#a8854a','#f6eedd'],['late','later','examination','office','#2f8a57','#e2f1e6']];
-const R=[
- {k:'a',ic:'🧠',lab:'self-control',c:['The 13-item trait self-control questionnaire.'],pick:'cw3',cue:'Tap the week on the timeline',say:`<b>CW 3</b>, at the start of the preparation period, in the first questionnaire; students then installed the monitoring app.`},
- {k:'b',ic:'📲',lab:'minutes, pickups',c:['The monitoring app (RealizD or Moment) records minutes','on the phone and pickups per day.'],pick:'cw36',cue:'Tap the week on the timeline',say:`<b>CW 3–6</b>: 24 days of objective tracking during the study weeks before the exams. On average 117.82 minutes and 60.61 pickups per day.`},
- {k:'c',ic:'📝',lab:'exams, papers',c:['Written exams and term papers (93% of all exams).'],pick:'cw713',cue:'Tap the week on the timeline',say:`<b>CW 7–13</b>: the exam period that followed the tracking weeks.`},
- {k:'d',ic:'⏳',lab:'delay, habits',c:['"Please think of an ordinary day of studying for your','exams": procrastination, placement and setting habits.'],pick:'cw14',cue:'Tap the week on the timeline',say:`<b>CW 14</b>: the second questionnaire, looking back on the study period. So procrastination and habits are retrospective self-reports.`},
- {k:'e',ic:'🎓',lab:'official GPA',c:['The students\' grade point average.'],pick:'late',cue:'Tap the week on the timeline',say:`From the university's <b>central examination office</b>: objective grades, with the German scale reversed so higher means better.`},
- {k:'ob',ic:'🔍',c:['Which measures in Study 3 were objective, not','self-reported?'],q:'Choose.',o:[['Screentime, pickups','and GPA'],['Procrastination and','habits'],['Self-control and','study time']],say:`<b>Screentime and pickups</b> (app) and <b>GPA</b> (examination office) were objective; self-control, procrastination, habits and study time were self-reports.`},
- {k:'pl',ic:'📍',c:['Placement items: on the table screen up, screen down,','in a pocket, in a bag, in another room.'],q:'Why were the first three reverse-scored?',o:[['They do not reduce','phone distraction'],['They were','misprinted'],['They measure','screentime']],say:`Phone on the table or in a pocket does not effectively reduce distraction (Johannes et al., 2019; Thornton et al., 2014; Ward et al., 2017), so higher scores mean more <b>beneficial</b> placement habits.`}];
-SEQ('m3Scene','m3Out',{title:'Study 3: the timeline of an exam period',hook:'Hook: first self-control, then the phone, then the grades',unit:'Measure',
- draw(S){let s=`<path d="M20 92 L620 92" stroke="#c9cfd9" stroke-width="3"/>`;const pick=S.r&&S.r.pick&&!S.ans&&!S.end;
-  Z.forEach((z,i)=>{const x=14+i*123,it=R.filter(r=>r.pick===z[0]&&(S.got[r.k]||S.end));s+=`<g ${S.z(z[0])}>`+BX(x,64,115,56,z[5],pick?'#34466b':z[4],pick?2:1.6,12,pick?'stroke-dasharray="6 4"':'')+`<text x="${x+57}" y="84" ${mid} font-weight="700" font-size="12.5" fill="${z[4]}">${z[1]}</text><text x="${x+57}" y="100" ${mid} class="t-s">${z[2]}</text><text x="${x+57}" y="113" ${mid} class="t-s">${z[3]}</text>`+it.map((r,j)=>BX(x,130+j*44,115,38,'#fff',z[4],1.3,10)+`<text x="${x+57}" y="${146+j*44}" ${mid} font-size="14">${r.ic}</text><text x="${x+57}" y="${162+j*44}" ${mid} font-size="10.8" font-weight="700" fill="${z[4]}">${r.lab}</text>`).join('')+`</g>`});
-  s+=`<text x="320" y="196" ${mid} class="t-s">${DONE(S,'ob')?'🔍 objective: screentime, pickups (app) and GPA (office)':''}</text><text x="320" y="214" ${mid} class="t-s">${DONE(S,'pl')?'📍 placement items: table and pocket reverse-scored':''}</text>`;
-  s+=`<text x="320" y="246" ${mid} class="t-s">N = 106 Leuphana students · Figure 1 and Measures, pp. 5–6 · CW = calendar week</text>`;return s},
- rounds:R,end:['Self-control first, phone tracked by app before the exams, habits and','procrastination reported afterwards, and official grades at the end.'],
- endOut:`<b>🏁 The design:</b> a time order (self-control → phone use → grades) and objective measures of the amount of use and of grades. Still correlational: nothing was manipulated for the research question.`,extras:[]});
-})();
+ORD('m3Scene',{title:'Build the timeline of Study 3',hook:'Hook: an exam period, week by week',
+ R:[{q:'Put Study 3\'s measurements in time order',concept:'The design.',items:[
+   ['📝 Trait self-control questionnaire','calendar week 3, then install the app','The study starts with the first questionnaire.'],
+   ['📱 App tracks screentime and pickups','weeks 3–6, 24 days of study','Tracking runs during the study weeks.'],
+   ['🖊 Exams and term papers','weeks 7–13','The exam period follows the tracking weeks.'],
+   ['🔙 Second questionnaire','week 14: procrastination and habits, looking back','The retrospective questionnaire comes after the exams.'],
+   ['🏛 GPA from the examination office','official grades, later','Objective grades come last.']],
+  say:['Screentime and pickups (app) and GPA (office) were objective; self-control, procrastination,','habits and study time were self-reports.']}],
+ end:['Objective: screentime, pickups, GPA. Self-report: the rest.','Habits were reported looking back on the study period.']});
+
 
 /* ---------- step 6 · results (Table 3) ---------- */
-(function(){
-const B=[['sc','🧠 self-control (alone)',0.22,'*'],['pr','⏳ procrastination',-0.23,'*'],['pl','📍 placement habits',0.21,'*'],['se','🔕 setting habits',-0.03,''],['st','⏱️ screentime',-0.03,''],['st','👆 pickups',0.19,'']];
-const R=[
- {k:'sc',ic:'🧠',c:['A simple regression: does trait self-control predict','official GPA?'],q:'Predict.',o:[['Yes: β = 0.22, p = .025'],['No relation'],['Yes, negatively']],say:`<b>β = 0.22</b> (p = .025): higher self-control, better GPA, replicating Duckworth and Seligman (2005).`},
- {k:'pr',ic:'⏳',c:['Multiple regression (Model 1), all five phone measures','at once. Phone procrastination…'],q:'…helps, hurts, or no significant link?',o:[['Hurts: β = −0.23, p = .028'],['Helps'],['No significant link']],say:`<b>β = −0.23</b>: more procrastination with the phone, worse academic performance.`},
- {k:'pl',ic:'📍',c:['Placement habits (phone in a bag or another room).'],q:'Helps, hurts, or no significant link?',o:[['Helps: β = 0.21, p = .041'],['Hurts'],['No significant link']],say:`<b>β = 0.21</b>: more beneficial placement habits, better performance.`},
- {k:'se',ic:'🔕',c:['Setting habits (sound off, do-not-disturb, switched off).'],q:'Helps, hurts, or no significant link?',o:[['No significant link','(β = −0.03)'],['Helps clearly'],['Hurts clearly']],say:`<b>Not significant</b> (β = −0.03, p = .782). Silencing the phone was not enough.`},
- {k:'st',ic:'⏱️',c:['Screentime, measured objectively by the app.'],q:'Helps, hurts, or no significant link?',o:[['No significant link','(β = −0.03)'],['Hurts clearly'],['Helps']],say:`<b>Not significant</b> (β = −0.03, p = .827). Pickups were not significant either (β = 0.19, p = .078). The how much did not matter, beyond the other measures.`},
- {k:'pu',ic:'🛡️',c:['Model 2 adds self-reported study time as a control.'],q:'What happens?',o:[['Procrastination stays significant;','placement marginal (p = .055)'],['Everything becomes','significant'],['Study time explains','everything']],say:`A <b>robustness check</b>: procrastination β = −0.22 (p = .031), placement β = 0.20 (p = .055); study time itself was not significant. R² rose from 13.5% to 14.0%.`}];
-SEQ('r3Scene','r3Out',{title:'What predicted grades? (Table 3)',hook:'Hook: the how, not the how much',unit:'Predictor',
- draw(S){let s=`<path d="M380 60 L380 236" stroke="#6b7280" stroke-width="1.4"/><text x="380" y="56" ${mid} font-size="10.5" fill="#6b7280">0</text><text x="300" y="56" ${mid} font-size="10.5" fill="#c0392b">← worse grades</text><text x="470" y="56" ${mid} font-size="10.5" fill="#2f8a57">better grades →</text>`;
-  B.forEach((b,i)=>{const on=DONE(S,b[0]),y=66+i*28,w=Math.abs(b[2])*400,x=b[2]<0?380-w:380,sig=b[3]==='*';s+=`<text x="16" y="${y+15}" font-size="11.5" font-weight="${i===0?700:400}" fill="#2f3542">${b[1]}</text>`+(on?BX(x,y+3,Math.max(w,4),16,sig?(b[2]<0?'#c0392b':'#2f8a57'):'#c9cfd9','none',0,5)+`<text x="${b[2]<0?x-6:x+Math.max(w,4)+6}" y="${y+15}" ${b[2]<0?'text-anchor="end"':''} font-size="11" font-weight="700" fill="${sig?'#2b2f3a':'#6b7280'}">${b[2].toFixed(2).replace('-','−')}${b[3]}${sig?'':' ns'}</text>`:`<text x="${380}" y="${y+15}" ${mid} font-size="11" fill="#9aa3ad">?</text>`)});
-  s+=`<path d="M14 92 L626 92" stroke="#e8e1d3" stroke-dasharray="4 4"/><text x="626" y="248" text-anchor="end" font-size="10.5" fill="#6b7280">${DONE(S,'pu')?'Model 1 R² = 13.5% · Model 2 (with study time) R² = 14.0%':'Model 1 · standardized betas · N = 104'}</text>`;return s},
- rounds:R,end:['Procrastination (−0.23) and placement habits (0.21) predicted grades;','setting habits, screentime and pickups did not.'],
- endOut:`<b>🏁 The how, not the how much.</b> Above the dashed line: self-control on its own. Below: Model 1, all five phone measures entered together. * p &lt; .05; ns = not significant. Table 3, p. 8.`,extras:[]});
-})();
+JUDGE('r3Scene',{title:'What predicted grades? Helps, hurts, or no link',hook:'Hook: Table 3, all phone measures at once',role:'Troll et al.',q:'In Study 3, how did this relate to GPA?',
+ cats:[['study','📈 Helped: positive and significant','#2f8a57','#e2f1e6'],['theory','📉 Hurt: negative and significant','#c0392b','#fbecea'],['wrong','➖ No significant link','#6b7280','#f1f2f4']],
+ R:[{claim:['Phone procrastination'],a:'theory',concept:'β = −0.23, p = .028.',why:['More procrastination with the phone, worse academic performance.']},
+ {claim:['Placement habits','(phone in a bag or another room)'],a:'study',concept:'β = 0.21, p = .041.',why:['More beneficial placement habits, better performance.']},
+ {claim:['Setting habits','(sound off, do-not-disturb, switched off)'],a:'wrong',concept:'β = −0.03, p = .782.',why:['Silencing the phone was not enough.']},
+ {claim:['Screentime, measured objectively','by the app'],a:'wrong',concept:'β = −0.03, p = .827.',why:['The how much did not matter beyond the other measures.']},
+ {claim:['Pickups per day'],a:'wrong',concept:'β = 0.19, p = .078.',why:['Not significant.']},
+ {claim:['Trait self-control on its own','(simple regression)'],a:'study',concept:'β = 0.22, p = .025.',why:['Higher self-control, better GPA (Duckworth &amp; Seligman, 2005).']}],
+ end:['How you use the phone mattered (procrastination, placement); how much did not.','Silent mode alone was not enough.']});
+
 
 /* ---------- step 7 · mediation ---------- */
 (function(){
@@ -130,18 +107,21 @@ SEQ('md3Scene','md3Out',{title:'The route map: self-control → phone → grades
 })();
 
 /* ---------- step 8 · conclusion and strategies ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📚',c:['Lea studies with her phone face down on the desk,','sound off. (our example)'],q:'What follows from this study?',o:[['Put it in a bag or another','room: out of reach and sight'],['Face down and silent','is enough'],['Turn the sound up']],say:`Placement habits predicted better grades; setting habits did not. Out of reach and sight, the conflict may not even start (the authors' interpretation, after Duckworth et al., 2016).`},
- {k:'b',ic:'⏱️',c:['Omar wants better grades and sets an app limit to cut','his daily screentime by an hour. (our example)'],q:'What does this study suggest?',o:[['Watch how he uses it while','studying, not only minutes'],['Minutes are all','that matters'],['Use the phone more']],say:`Screentime and pickups did not predict grades; <b>procrastination</b> did. The moment the phone replaces the task matters more than daily minutes.`},
- {k:'c',ic:'👩‍🏫',c:['A teacher writes class guidelines for phone use.','(our example)'],q:'Which guideline fits this reading best?',o:[['Phones out of sight during','class, not only on silent'],['Phones on the desk,','screen up'],['No guidelines needed']],say:`An application of the findings (ours): placement, not settings, went with better grades, and a visible phone increases distraction (Johannes et al., 2019).`},
- {k:'d',ic:'🔬',c:['A researcher wants to know whether the habits really','cause better grades.'],q:'Which study should she run?',o:[['A randomized intervention','training self-control strategies'],['Another survey'],['A larger correlation']],say:`The authors call for intervention studies with random assignment, for example training goal-setting or <b>implementation intentions</b> (if-then plans; Gollwitzer, 1999).`},
- {k:'e',ic:'📓',c:['The habits were reported in one questionnaire at the end','of the study period.'],q:'Which method do the authors suggest next?',o:[['Experience sampling or a','diary study, every day'],['Only the app'],['Asking parents']],say:`<b>Experience sampling or diary studies</b> could capture daily conflicts between phone use and long-term goals, and test whether reward or escape from a boring task pulls students to the phone.`}];
-SEQ('im3Scene','im3Out',{title:'What to do with it',hook:'Hook: avoid the fight, watch the escape',unit:'Situation',
- draw(S){return ROWS(S,[['a','📍 Students','phone in a bag or another room while studying','#2f8a57','#e2f1e6',190,'strategy 1: ?'],['b','⏳ Students','watch the moment the phone replaces the task','#c0392b','#fbecea',190,'strategy 2: ?'],['c','👩‍🏫 Teachers','phones out of sight in class, not only silent','#34466b','#e3ecf7',190,'guideline: ?'],['d','🔬 Research · cause','randomized training of if-then plans and goals','#a8854a','#f6eedd',190,'next study 1: ?'],['e','📓 Research · process','diary or experience sampling of daily conflicts','#a8854a','#f6eedd',190,'next study 2: ?']],56,32,6)+`<text x="320" y="252" ${mid} class="t-s">General discussion and Conclusion, pp. 7–9 · strategies are our translation of the findings</text>`},
- rounds:R,end:['Not the minutes but the handling: phone out of reach, and no escape into','it when the task gets hard. Causal proof needs intervention studies.'],
- endOut:`<b>🏁 The verdict:</b> the link between self-control and grades is explained partly by how students regulate their phone use, avoiding procrastination and keeping good placement habits, not by the objective amount of use.`,extras:[]});
-})();
+ACT('im3Scene',{title:'What to do with it',hook:'Hook: out of reach, out of sight',role:'📚 You coach students through an exam period.',unit:'Decision',
+ meters:[['foc','🎯 Study focus','#2f8a57'],['evd','🔬 Evidence-based','#34466b']],start:{foc:35,evd:35},
+ R:[{ic:'📵',c:['Lea studies with her phone face down on the desk, sound off.'],q:'What do you advise?',concept:'Placement habits.',o:[
+  [['Put it in a bag or another room: out of reach and sight'],{foc:20,evd:10},['Placement habits predicted better grades; setting habits did not (the authors\' interpretation,','after Duckworth et al., 2016).'],1],
+  [['Keep it face down: silent mode is enough'],{foc:-5},['Setting habits were not significant.'],0],
+  [['Keep it visible to stay calm'],{foc:-10},['A visible phone increases distraction (Johannes et al., 2019).'],0]]},
+ {ic:'⏳',c:['Omar sets an app limit to cut his daily screentime by an hour.'],q:'What does the study suggest?',concept:'How, not how much.',o:[
+  [['Watch when the phone replaces the task, not only daily minutes'],{foc:15,evd:10},['Screentime and pickups did not predict grades; phone procrastination did.'],1],
+  [['Minutes are all that matter'],{evd:-10},['Screentime was not significant.'],0],
+  [['Count pickups only'],{evd:-5},['Pickups were not significant either.'],0]]},
+ {ic:'🔬',c:['A researcher wants to know whether the habits really cause better grades.'],q:'Which study should she run?',concept:'Causal tests.',o:[
+  [['A randomized intervention training self-control strategies'],{evd:20},['The authors call for intervention studies, e.g. goal-setting or implementation intentions','(Gollwitzer, 1999); mediation alone is not proof of cause.'],1],
+  [['Another one-off survey'],{evd:-5},['Cannot show cause.'],0],
+  [['A bigger correlation study'],{evd:-5},['Still not causal.'],0]]}],
+ end:['Out of reach and sight beats silent mode.','Watch how the phone is used while studying, not only minutes.']});
 
 Object.assign(TT,{
 'r-sc-1':{fit:'The theme asks what role self-control plays in media use and achievement. This reading puts the person, and her self-control, at the centre.',

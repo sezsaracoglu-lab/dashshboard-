@@ -20,39 +20,27 @@ SEQ('q2Scene','q2Out',{title:'One phone, two uses',hook:'Hook: phone for what?',
 })();
 
 /* ---------- step 2 · what was known ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📉',lab:'6.3 points per 100 min',c:['Felisoni and Godoi (2018): achievement dropped 6.3 points','(0–100) per 100 minutes of phone use.'],pick:'neg',cue:'Tap the pile this finding belongs to',say:`<b>Negative side.</b> And phone use during class or study had almost <b>double</b> the impact of phone use in free time.`},
- {k:'b',ic:'💪',lab:'intentions → self-efficacy → grades',c:['Han and Yi (2018): intentions to use phones for learning','improved self-efficacy, which improved achievement.'],pick:'pos',cue:'Tap the pile this finding belongs to',say:`<b>Positive side:</b> used deliberately as a learning tool, the phone went with higher self-efficacy and achievement.`},
- {k:'c',ic:'📱',lab:'social media worse than texting',c:['Bjornsen and Archer (2015) compared social media use','with texting.'],pick:'neg',cue:'Tap the pile this finding belongs to',say:`<b>Negative side:</b> social media use (Facebook, Twitter) affected GPA more severely than texting, possibly because students spend more time on it.`},
- {k:'d',ic:'🌍',lab:'"anytime-anywhere" access',c:['Phones make information and communication available','"anytime-anywhere".'],pick:'pos',cue:'Tap the pile this finding belongs to',say:`<b>Positive side:</b> accessibility and mobility, and easy information gathering and communication (Zhang et al., 2014; Lepp et al., 2014; Chen &amp; Ji, 2015).`},
- {k:'e',ic:'🎓',lab:'in-class use, lower GPA (controls)',c:['Lepp et al. (2015) controlled for demographics,','self-efficacy and high school GPA.'],pick:'neg',cue:'Tap the pile this finding belongs to',say:`<b>Negative side:</b> in-class phone use and phone use at night were still negatively related to overall GPA.`},
- {k:'f',ic:'🌙',c:['Li et al. (2015) looked at phone use during class or','study, and at night.'],q:'What did they find for phone use at night?',o:[['Unrelated to','performance'],['Strongly negative'],['Positive']],say:`In Li et al. (2015), phone use during class or study related negatively to GPA, while phone use <b>at night</b> was unrelated. When the phone is used matters.`},
- {k:'g',ic:'🚪',c:['Pettijohn et al. (2015) asked whether students leave','class to check their phones.'],q:'What share do NOT leave class just to check notifications?',o:[['89.7%'],['50%'],['10%']],say:`<b>89.7%</b> do not leave just to check. Of the 10.3% who leave for some reason, 32% had an emergency and 24% were bored or "just had to check".`}];
-SEQ('lt2Scene','lt2Out',{title:'Earlier evidence: two piles',hook:'Hook: misuse harms, wise use may help',unit:'Finding',
- draw(S){let s=TWOBIN(S,R,['neg','pos'],['📉 Negative side','📈 Positive side'],['#c0392b','#2f8a57'],['#fbecea','#e2f1e6'],58);
-  s+=`<text x="320" y="252" ${mid} class="t-s">${S.end?'Phone use helps when used wisely, and harms with misuse or overuse (the authors\' summary)':'Pp. 27072–27074 of the article'}</text>`;return s},
- rounds:R,end:['The negative pile is heavier: phone use during learning, and social media,','go with lower grades; the positive side needs deliberate, wise use.'],
- endOut:`<b>🏁 The gap:</b> earlier work mixed positive and negative phone use and rarely measured both separately. This study measures both mechanisms, each with its own theory.`,extras:[]});
-})();
+JUDGE('lt2Scene',{title:'Earlier evidence: which pile?',hook:'Hook: the phone as distraction or as tool',role:'Joshi et al.',q:'Which side of the evidence is this?',
+ cats:[['study','📉 Negative side: phone use goes with lower achievement','#c0392b','#fbecea'],['theory','📈 Positive side: the phone as a learning tool','#2f8a57','#e2f1e6'],['wrong','✗ Not what the article reports','#6b7280','#f1f2f4']],
+ R:[{claim:['Achievement dropped 6.3 points (0–100) per','100 minutes of phone use.'],a:'study',concept:'Felisoni and Godoi (2018).',why:['And phone use during class or study had almost double the impact of free-time use.']},
+ {claim:['Intentions to use phones for learning improved','self-efficacy, which improved achievement.'],a:'theory',concept:'Han and Yi (2018).',why:['Used deliberately as a learning tool, the phone went with higher self-efficacy and achievement.']},
+ {claim:['Social media use affected GPA more severely','than texting.'],a:'study',concept:'Bjornsen and Archer (2015).',why:['Possibly because students spend more time on social media.']},
+ {claim:['Phones give "anytime-anywhere" access to','information and communication.'],a:'theory',concept:'Accessibility.',why:['Accessibility and mobility (Zhang et al., 2014; Lepp et al., 2014; Chen &amp; Ji, 2015).']},
+ {claim:['Phone use at night was strongly related to lower','performance in Li et al. (2015).'],a:'wrong',concept:'When matters.',why:['In Li et al. (2015), night use was unrelated; use during class or study related negatively.']}],
+ end:['Two piles: distraction (negative) and tool (positive).','When and how the phone is used matters.']});
+
 
 /* ---------- step 3 · switch-load theory ---------- */
-(function(){
-const R=[
- {k:'def',ic:'🔁',c:['Every time Lea switches from her notes to her phone and','back, she needs a moment to find her place. (our example)'],q:'What does switch-load theory call this loss?',o:[['A switch cost: lost time','and efficiency'],['Working memory','capacity'],['Selective attention']],say:`A <b>switch cost</b>: the loss of efficiency in responding caused by task-switching (Rubinstein, Meyer &amp; Evans, 2001). Switching dilates response time, even between predictable tasks.`},
- {k:'cx',ic:'🧮',c:['Two students switch to their phones equally often:','one during a statistics lecture, one while folding laundry.'],q:'Where is the switch cost larger?',o:[['The statistics lecture:','a complex task'],['The laundry'],['The same for both']],say:`Switch costs increase significantly when switching between <b>complex</b> tasks.`},
- {k:'un',ic:'❓',c:['Switching between a familiar routine and the phone, or','between a new, unfamiliar topic and the phone?'],q:'When does the switch cost show most clearly?',o:[['With unfamiliar tasks'],['With familiar routines'],['Familiarity does','not matter']],say:`The effects of switch costs show clearly when switching between relatively <b>unfamiliar</b> tasks (Rubinstein et al., 2001). The authors see a lecture and the phone as such tasks.`},
- {k:'n',ic:'➕',c:['Students in this study switched about four times per','60-minute session; some switched far more.'],q:'What happens to the costs over many switches?',o:[['They add up'],['They disappear with','practice'],['Only the first','switch costs']],say:`The switching cost <b>adds up</b> to a large amount when you switch many times, which may make it hard to focus on complex tasks such as a lecture or study.`},
- {k:'h1',ic:'🎯',c:['Put it together: more checks, more switches, more costs.'],q:'What is hypothesis 1?',o:[['More phone multitasking relates','negatively to GPA'],['More phone multitasking relates','positively to GPA'],['No relation is expected']],say:`<b>Hypothesis 1</b>, according to switch-load theory: the frequency of phone checking during a class, lecture, lab or study session (CPU_Multitasking) relates negatively to GPA.`}];
-SEQ('swScene','swOut',{title:'Switch-load theory: every switch costs',hook:'Hook: the switch itself has a price',unit:'Card',
- draw(S){const n=R.filter(r=>S.got[r.k]||S.end).length;let s=`<text x="16" y="66" font-weight="700" font-size="11.5" fill="#34466b">⏱️ A 60-minute study session (our illustration)</text>`+BX(16,74,608,34,'#e3ecf7','#34466b',1.4,8);
-  const sw=[90,210,330,450];sw.forEach((x,i)=>{const on=i<Math.min(4,n);s+=`<rect x="${16+x}" y="74" width="${on?28+i*6:4}" height="34" fill="${on?'#c0392b':'#9aa3ad'}" opacity="${on?.85:.4}"/>`+(on?`<text x="${30+x+i*3}" y="96" ${mid} font-size="13">📱</text>`:'')});
-  s+=`<text x="320" y="128" ${mid} class="t-s">red = time lost to switching, growing as costs add up</text>`;
-  [['def','🔁 switch cost = lost time + efficiency'],['cx','🧮 bigger for complex tasks'],['un','❓ bigger for unfamiliar tasks'],['n','➕ adds up over many switches']].forEach((p,i)=>{const on=DONE(S,p[0]),x=14+(i%2)*312,y=140+Math.floor(i/2)*40;s+=PIL(x,y,300,on?p[1]:'?',on?'#34466b':'#b0b6bf',on?'#e3ecf7':'#fff')});
-  s+=DONE(S,'h1')?BX(120,222,400,28,'#fbecea','#c0392b',1.4,10)+`<text x="320" y="241" ${mid} font-weight="700" font-size="11.5" fill="#c0392b">H1: more phone multitasking → lower GPA</text>`:'';return s},
- rounds:R,end:['Each switch to the phone costs time and efficiency, more for complex and','unfamiliar tasks and many switches: so H1 predicts a negative link with GPA.'],
- endOut:`<b>🏁 Switch-load theory</b> (Adler &amp; Benbunan-Fich, 2013; Rubinstein et al., 2001) is the theory behind the harm side. Compare reading 1: the bottleneck says one task at a time; switch-load theory says what each switch costs.`,extras:[]});
-})();
+ORD('swScene',{title:'Build the switch-load argument',hook:'Hook: every switch costs',
+ R:[{q:'Order the chain behind hypothesis 1',concept:'Switch-load theory (Rubinstein et al., 2001).',items:[
+   ['📱 A student checks the phone in class','phone multitasking','The chain starts with checking the phone.'],
+   ['🔁 Attention switches task','lecture → phone → lecture','Each check is a switch.'],
+   ['⏱ Each switch has a cost','lost time and efficiency, more for complex, unfamiliar tasks','A switch cost follows every switch.'],
+   ['➕ The costs add up','many switches per session','Costs accumulate over many switches.'],
+   ['📉 Hypothesis 1: lower GPA','more phone multitasking → lower GPA','The outcome comes last.']],
+  say:['Switch costs grow for complex and unfamiliar tasks and add up over many switches; hence H1:','more phone multitasking relates negatively to GPA.']}],
+ end:['Every switch costs time and efficiency; the costs add up.','H1: more phone multitasking relates negatively to GPA.']});
+
 
 /* ---------- step 4 · phone as SRL tool ---------- */
 (function(){
@@ -91,62 +79,50 @@ SEQ('mtScene','mtOut',{title:'Build the survey, choose the analysis',hook:'Hook:
 })();
 
 /* ---------- step 6 · results ---------- */
-(function(){
-const R=[
- {k:'d',ic:'🔢',c:['Table 1: how often did students switch to their phone in','a 60-minute class or study session, on average?'],q:'Predict the mean.',o:[['About 3.5 times'],['About 15 times'],['About 30 times']],say:`<b>3.52</b> times on average (SD = 4.18), three to four switches per session; GPA averaged 3.32; self-regulated learning use 2.84 on the 1–4 scale.`},
- {k:'h1',ic:'📉',c:['Table 2: Spearman correlation between phone multitasking','and GPA.'],q:'Which value did they find?',o:[['ρ = −0.094, p < .05'],['ρ = −0.60, p < .01'],['ρ = 0.002, not significant']],say:`<b>ρ = −0.094</b>, significant at p &lt; .05: more switching went with a slightly lower GPA. Hypothesis 1 supported as a correlation, but the link is weak.`},
- {k:'h2',ic:'📊',c:['Table 2: Spearman correlation between phone use for','self-regulated learning and GPA.'],q:'Which value did they find?',o:[['ρ = 0.002, p = 0.961'],['ρ = 0.40, p < .01'],['ρ = −0.094, p < .05']],say:`<b>ρ = 0.002</b>, p = 0.961: practically zero. Hypothesis 2 not supported.`},
- {k:'x',ic:'🔗',c:['Table 2: the correlation between the two kinds of phone','use.'],q:'What did they find?',o:[['ρ = 0.309, p < .01: more of','one goes with more of the other'],['No relation'],['A strong negative relation']],say:`<b>ρ = 0.309</b> (p &lt; .01), the strongest link in the table: students who use the phone more for self-regulated learning also switch to it more during class or study.`},
- {k:'rg',ic:'🧱',c:['Table 3: hierarchical regression on GPA with','demographics and both phone variables.'],q:'What did the text say about phone multitasking?',o:[['Not a significant predictor','(β = −0.05; p = 0.117)'],['The strongest predictor','of GPA'],['A positive predictor']],say:`The model was significant (R² = 0.02), but the authors report that multitasking was <b>not</b> a significant predictor (β = −0.05; p = 0.117 in the discussion). Table 3 itself marks the beta with an asterisk: an inconsistency in the article (our observation).`},
- {k:'gr',ic:'👥',c:['ANOVA: who used the phone more for self-regulated','learning?'],q:'Which statement fits?',o:[['Women and Asian students,','with small effects'],['Men, with a large effect'],['No group differences']],say:`Women (2.88) more than men (2.73), eta squared 0.02; Asian students (3.04) more than Caucasian (2.81) and Latinx (2.80), eta squared 0.05: <b>small</b> effects.`}];
-SEQ('rsScene','rsOut',{title:'Read the tables',hook:'Hook: a weak minus, a zero, and a link between the two',unit:'Cell',
- draw(S){let s=`<text x="16" y="64" font-weight="700" font-size="11.5" fill="#34466b">Table 2 · Spearman's rho (N = 525)</text>`;const H=['','Multitasking','SRL use','GPA'],V=[['Multitasking','1.000','',''],['SRL use',DONE(S,'x')?'0.309**':'?','1.000',''],['GPA',DONE(S,'h1')?'−0.094*':'?',DONE(S,'h2')?'0.002':'?','1.000']];
-  H.forEach((h,j)=>{s+=`<text x="${90+j*72}" y="84" ${mid} font-weight="700" font-size="11" fill="#6b7280">${h}</text>`});
-  V.forEach((r,i)=>{r.forEach((c,j)=>{const x=90+j*72,y=104+i*24,hl=c.includes('*')||c==='0.002';s+=(j>0&&c?BX(x-34,y-15,68,20,hl?'#f6eedd':'#fff','#e8e1d3',1,6):'')+`<text x="${x}" y="${y}" ${mid} font-size="11" font-weight="${j===0||hl?700:400}" fill="${c==='?'?'#9aa3ad':'#2f3542'}">${c}</text>`})});
-  s+=`<text x="16" y="186" font-size="10.5" fill="#6b7280">* p &lt; .05 · ** p &lt; .01</text>`;
-  s+=BX(380,56,246,74,DONE(S,'d')?'#e3ecf7':'#fff',DONE(S,'d')?'#34466b':'#c9cfd9',1.4,12)+`<text x="503" y="76" ${mid} font-weight="700" font-size="11.5" fill="#34466b">Table 1 · means</text>`+(DONE(S,'d')?TL(503,96,['switches per hour: 3.52','SRL use (1–4): 2.84 · GPA: 3.32'],`${mid} font-size="11" fill="#2f3542"`,16):`<text x="503" y="104" ${mid} font-size="11" fill="#9aa3ad">?</text>`);
-  s+=BX(380,138,246,74,DONE(S,'rg')?'#fbecea':'#fff',DONE(S,'rg')?'#c0392b':'#c9cfd9',1.4,12)+`<text x="503" y="158" ${mid} font-weight="700" font-size="11.5" fill="#34466b">Table 3 · regression</text>`+(DONE(S,'rg')?TL(503,178,['R² = 0.02; multitasking β = −0.05,','not significant in the text (p = .117)'],`${mid} font-size="10.8" fill="#2f3542"`,16):`<text x="503" y="186" ${mid} font-size="11" fill="#9aa3ad">?</text>`);
-  s+=DONE(S,'gr')?`<text x="320" y="236" ${mid} class="t-s">Group differences in SRL use: women and Asian students higher, small effects</text>`:'';
-  s+=`<text x="320" y="252" ${mid} class="t-s">Redrawn from Tables 1–3, pp. 27077–27078</text>`;return s},
- rounds:R,end:['H1: a weak negative correlation that does not hold as a predictor;','H2: no link at all; and the two kinds of use go together (0.309).'],
- endOut:`<b>🏁 How to read it.</b> ρ = −0.094 is significant but weak (well under 1% of GPA differences); ρ = 0.002 is zero. A variable can correlate with GPA and still not predict it once other variables are in the regression.`,extras:[]});
-})();
+PRED('rsScene',{title:'Predict the correlations (Table 2)',hook:'Hook: weak links, and a surprise',role:'Joshi et al.',
+ R:[{c:['Spearman correlation between phone multitasking (switches per hour) and GPA,','525 students.'],q:'Which value did they find?',concept:'Hypothesis 1.',
+  o:[['ρ = −0.094, p < .05: weak and negative',1],['ρ = −0.60: strong and negative',0],['ρ = +0.30: positive',0]],
+  bars:[['|ρ| multitasking–GPA',9.4,'#c0392b','−0.094'],['A strong link would be',60,'#c9cfd9','e.g. 0.60']],max:70,barNote:'Bars show the size of ρ × 100; the sign is in the label.',
+  say:['ρ = −0.094, significant: more switching went with a slightly lower GPA. H1 supported as a','correlation, but the link is weak.']},
+ {c:['Spearman correlation between phone use for self-regulated learning and GPA.'],q:'Which value did they find?',concept:'Hypothesis 2.',
+  o:[['ρ = 0.002, p = .961: practically zero',1],['ρ = 0.40: clearly positive',0],['ρ = −0.30: negative',0]],
+  bars:[['|ρ| SRL use–GPA',0.2,'#c9cfd9','0.002']],max:70,barNote:'Bars show the size of ρ × 100.',
+  say:['Practically zero: hypothesis 2 not supported.']},
+ {c:['The correlation between the two kinds of phone use: for self-regulated learning','and multitasking.'],q:'Predict.',concept:'The surprise.',
+  o:[['ρ = 0.309: more of one goes with more of the other',1],['Negative: planners switch less',0],['Zero',0]],
+  bars:[['|ρ| SRL use–multitasking',30.9,'#a8854a','+0.309']],max:70,barNote:'Bars show the size of ρ × 100.',
+  say:['ρ = 0.309 (p &lt; .01), the strongest link in the table: students who use the phone more for','self-regulated learning also switch to it more.']}],
+ end:['Multitasking: a weak negative link with GPA. SRL use: no link.','Planners with phones also switch more.']});
+
 
 /* ---------- step 7 · what it means ---------- */
-(function(){
-const G=[['mon','👁️ Self-monitoring','phones may help'],['jud','⚖️ Judgment','phones do not reach'],['aff','💛 Affective self-reaction','phones do not reach']];
-const R=[
- {k:'ex1',ic:'🔁',c:['Why would switching to the phone go with lower grades?'],q:'Which explanation do the authors give?',o:[['Switch costs between unfamiliar','tasks, adding up over switches'],['Phones damage','working memory'],['Students with low GPA','buy more phones']],say:`Switching between relatively unfamiliar tasks, such as a lecture and the phone, possibly made students less efficient, and the cost adds up over many switches (Rubinstein et al., 2001).`},
- {k:'ex2',ic:'🎯',c:['Earlier studies found phone multitasking predicted','performance; this one did not.'],q:'How did Bjornsen and Archer\'s outcome differ from this one?',o:[['Test grades from one course,','not overall GPA'],['Teacher ratings, not grades'],['Grades in high school']],say:`Bjornsen and Archer (2015) used <b>test grades from one course</b>; this study used <b>overall GPA</b>. But Li et al. (2015) also used overall GPA and still found prediction, so the article leaves the difference open.`},
- {k:'mon',ic:'👁️',c:['Bandura (1991): self-regulation runs through three','subfunctions. A phone alarm or calendar…'],q:'…supports which subfunction, according to the authors?',o:[['Self-monitoring'],['Judgment against','personal standards'],['Affective self-reaction']],say:`Phone activities may help <b>monitor</b> one's behaviour and habits.`},
- {k:'jud',ic:'⚖️',c:['And what about judging your behaviour against your','own standards, and how you feel about it?'],q:'Do phone activities reach those?',o:[['No: "habits, not learning','processes"'],['Yes, fully'],['Only judgment']],say:`The authors argue phone activities do not influence <b>judgment</b> and <b>affective self-reaction</b>, so phone SRL use "may help regulate habits but not learning processes".`},
- {k:'l1',ic:'🏫',c:['All 525 students came from one university, and','75% were women.'],q:'Which limitation is this?',o:[['Sample: results may not','generalize to other groups'],['Measurement','reliability'],['Causality']],say:`<b>Sample limitation:</b> one southwestern US university; over-representation of women; not representative of the US racial composition.`},
- {k:'l2',ic:'🗣️',c:['Phone use and GPA were both reported by the students','themselves.'],q:'Which limitation is this?',o:[['Self-report: recall bias,','honesty, image management'],['Too few items'],['Random assignment']],say:`<b>Self-report limitation:</b> recall bias, honesty and image management, introspection, response and sampling bias.`},
- {k:'l3',ic:'🔀',c:['A classmate concludes: "Checking your phone in class','causes a lower GPA."'],q:'What does the design allow?',o:[['No causal conclusion: the study','is correlational'],['A causal conclusion,','because N = 525'],['A causal conclusion,','because of the regression']],say:`<b>Design limitation:</b> due to the correlational nature of the study, causality cannot be inferred.`}];
-SEQ('dsScene','dsOut',{title:'Habits, not learning processes',hook:'Hook: the phone can watch you, not judge you',unit:'Card',
- draw(S){let s=`<text x="320" y="64" ${mid} font-weight="700" font-size="11.5" fill="#34466b">Bandura (1991): three subfunctions of self-regulation</text>`;
-  G.forEach((g,i)=>{const on=i===0?DONE(S,'mon'):DONE(S,'jud'),x=14+i*208,ok=i===0;s+=BX(x,74,196,70,on?(ok?'#e2f1e6':'#fbecea'):'#fff',on?(ok?'#2f8a57':'#c0392b'):'#c9cfd9',1.6,12)+`<text x="${x+98}" y="100" ${mid} font-weight="700" font-size="12" fill="#34466b">${g[1]}</text><text x="${x+98}" y="124" ${mid} font-size="11.5" font-weight="700" fill="${on?(ok?'#2f8a57':'#c0392b'):'#9aa3ad'}">${on?(ok?'📱 '+g[2]:'✗ '+g[2]):'?'}</text>`});
-  [['l1','🏫 one university, 75% women'],['l2','🗣️ self-report'],['l3','🔀 correlational: no cause']].forEach((p,i)=>{const on=DONE(S,p[0]);s+=PIL(14+i*208,160,196,on?p[1]:'limitation ?',on?'#a8854a':'#b0b6bf',on?'#f6eedd':'#fff')});
-  s+=`<text x="320" y="212" ${mid} class="t-s">${DONE(S,'ex1')?'H1 explained by switch costs (offered, not measured)':''}</text><text x="320" y="230" ${mid} class="t-s">${DONE(S,'ex2')?'Earlier prediction: overall GPA (Li) and one-course grades (Bjornsen)':''}</text>`;
-  s+=`<text x="320" y="252" ${mid} class="t-s">Discussion and Limitations, pp. 27078–27079</text>`;return s},
- rounds:R,end:['Phones may help you monitor your habits, not judge and react to your','learning; and one university, self-reports and correlations limit the claims.'],
- endOut:`<b>🏁 The key interpretation:</b> phone SRL use "may help regulate habits but not learning processes". Measures of phone activities tied to metacognitive, motivational and behavioural learning processes are needed.`,extras:[]});
-})();
+JUDGE('dsScene',{title:'Habits, not learning processes: claim, limit, or wrong?',hook:'Hook: what the study can and cannot say',role:'Joshi et al.',q:'What is this statement?',
+ cats:[['study','📣 The authors\' interpretation','#34466b','#e3ecf7'],['theory','🧱 A limitation of the study','#a8854a','#f6eedd'],['wrong','🚫 Goes beyond the study','#c0392b','#fbecea']],
+ R:[{claim:['Phone SRL use "may help regulate habits but','not learning processes".'],a:'study',concept:'Bandura\'s subfunctions.',why:['Phone activities may support self-monitoring, but not judgment and self-reaction.']},
+ {claim:['All 525 students came from one university,','75% of them women.'],a:'theory',concept:'Sample.',why:['Results may not generalise to other groups.']},
+ {claim:['Checking your phone in class causes','a lower GPA.'],a:'wrong',concept:'Correlational design.',why:['Causality cannot be inferred from this correlational survey.']},
+ {claim:['Phone use and GPA were both','self-reported.'],a:'theory',concept:'Self-report.',why:['Recall bias, honesty, image management and other biases.']},
+ {claim:['Switching between unfamiliar tasks possibly made','students less efficient.'],a:'study',concept:'Switch costs.',why:['The authors\' explanation for the negative link (Rubinstein et al., 2001).']}],
+ end:['Interpretation: phones may regulate habits, not learning processes.','Limitations: one sample, self-report, correlational design.']});
+
 
 /* ---------- step 8 · conclusion ---------- */
-(function(){
-const R=[
- {k:'a',ic:'👩‍🏫',c:['A teacher reads this study and wants to act.','(our example)'],q:'Which advice follows from the authors\' implications?',o:[['Guidelines that restrict phone','use during class and study'],['Ban phones from campus'],['Ask students to use more','phone apps in class']],say:`The authors: the outcomes will help classroom practitioners create <b>instructional guidelines about restricting phone use</b> during class and study sessions.`},
- {k:'b',ic:'📲',c:['A designer wants to help students with their phones.','(our example)'],q:'What do the authors suggest?',o:[['Apps or settings that limit phone','use and reduce distraction'],['Louder notifications'],['More social media','features']],say:`Developing phones with apps that <b>limit use and reduce distraction and cognitive load</b>, or having students use such apps or settings during class or study, "may be one of the best ways" to raise performance.`},
- {k:'c',ic:'🎓',c:['A student wonders what this study means for her.','(our example)'],q:'Which conclusion fits?',o:[['Fewer switches during study;','planning apps showed no','link with grades'],['Planning apps will raise','her grades'],['Phone use is harmless']],say:`Switching costs efficiency and may lower grades; phone use for self-regulated learning "may help regulate habits but not learning processes".`},
- {k:'d',ic:'🔬',c:['Self-report was a limitation.'],q:'Which recommendation answers it?',o:[['Add objective phone records','(real-time switching)'],['Use a bigger single','university'],['Ask fewer questions']],say:`Use both subjective and objective measures, such as the phone operating system's records of real-time classroom switching.`},
- {k:'e',ic:'🧭',c:['"Habits, not learning processes" was the key','interpretation.'],q:'Which recommendation follows?',o:[['Measure self-regulation of the','learning process, not behaviours'],['Stop studying phones'],['Measure only GPA']],say:`Measures should rely on self-regulation mechanisms built on the <b>"learning process"</b> rather than "learning behaviors", linked to metacognitive, motivational and behavioural strategies.`}];
-SEQ('im2Scene','im2Out',{title:'What to do with it',hook:'Hook: fewer switches, smarter phones',unit:'Situation',
- draw(S){let s='';[['a','👩‍🏫 Teachers','guidelines restricting phone use in class and study','#34466b','#e3ecf7'],['b','📲 Designers','apps and settings that limit use and distraction','#6d5a9e','#efeaf7'],['c','🎓 Students','informed choices: fewer switches while learning','#2f8a57','#e2f1e6'],['d','🔬 Research · measures','objective phone records alongside self-report','#a8854a','#f6eedd'],['e','🧭 Research · theory','measure learning processes, not behaviours','#a8854a','#f6eedd']].forEach((p,i)=>{const on=DONE(S,p[0]),y=56+i*38;s+=BX(14,y,612,32,on?p[4]:'#fff',on?p[3]:'#c9cfd9',1.5,10)+(on?`<text x="28" y="${y+21}" font-weight="700" font-size="11.5" fill="${p[3]}">${p[1]}</text><text x="190" y="${y+21}" font-size="11" fill="#2f3542">${p[2]}</text>`:`<text x="320" y="${y+21}" ${mid} font-size="11" fill="#9aa3ad">implication ${i+1}: ?</text>`)});
-  s+=`<text x="320" y="252" ${mid} class="t-s">Conclusion, practical significance and recommendations, pp. 27079–27081</text>`;return s},
- rounds:R,end:['Limit switches during learning (guidelines, apps), and study phone use for','self-regulated learning with better, process-based and objective measures.'],
- endOut:`<b>🏁 The verdict:</b> switching to the phone during learning has a small negative link with grades, which the authors explain with switch costs; the phone as a self-regulation tool did not show up in grades, perhaps because it regulates habits rather than learning processes.`,extras:[]});
-})();
+ACT('im2Scene',{title:'What to do with it',hook:'Hook: fewer switches, better measures',role:'🎓 You advise teachers, designers and students.',unit:'Decision',
+ meters:[['foc','🎯 Focus in class','#2f8a57'],['res','🔬 Research quality','#34466b']],start:{foc:35,res:35},
+ R:[{ic:'👩‍🏫',c:['A teacher wants to act on this study.'],q:'What do you advise?',concept:'Classroom guidelines.',o:[
+  [['Guidelines that restrict phone use during class and study sessions'],{foc:20},['The authors: the outcomes help practitioners create guidelines restricting phone use','during class and study.'],1],
+  [['Require students to plan everything in phone apps'],{foc:-5},['Phone SRL use showed no link with GPA.'],0],
+  [['Ignore phones: the link was weak'],{foc:-10},['Switching still costs efficiency.'],0]]},
+ {ic:'📲',c:['A designer wants to help students.'],q:'What do you suggest?',concept:'Apps and settings.',o:[
+  [['Apps or settings that limit use and reduce distraction during class or study'],{foc:15},['This "may be one of the best ways" to raise performance, the authors suggest.'],1],
+  [['More notifications to remind students to study'],{foc:-10},['More notifications mean more switches.'],0],
+  [['A faster phone'],{},['Speed does not reduce switching.'],0]]},
+ {ic:'🔬',c:['A researcher plans a follow-up study.'],q:'What should she improve?',concept:'Measures.',o:[
+  [['Add objective phone records and measure self-regulation of the learning process'],{res:20},['Use subjective and objective measures (real-time switching records), and measures built','on the learning process, not only behaviours.'],1],
+  [['Use only a shorter self-report survey'],{res:-10},['Self-report was a limitation.'],0],
+  [['Drop GPA as the outcome'],{res:-5},['Not what the authors recommend.'],0]]}],
+ end:['Fewer switches during study; planning apps showed no link with grades.','Better research: objective records and process measures.']});
+
 
 Object.assign(TT,{
 'r-cpu-1':{fit:'The theme asks how phone use for self-regulated learning relates to performance. This reading tests the phone\'s harmful and helpful sides in one study.',
