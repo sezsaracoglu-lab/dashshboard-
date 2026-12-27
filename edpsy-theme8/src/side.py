@@ -9,9 +9,7 @@ SIDE='''<body>
 <button class="nb" data-p="r-ym">📗 <span>2 · Transfer of training at work<small>Yamnill &amp; McLean (2001) · theory review</small></span></button>
 <button class="nb" data-p="r-ck">📙 <span>3 · Transfer and adaptive expertise<small>Cheung &amp; Kulasegaram (2022) · review</small></span></button>
 <div class="nsep">Practise</div>
-<a class="nb" href="Theme8_Reading1_Transfer_Theories_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
-<a class="nb" href="Theme8_Reading2_Transfer_of_Training_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
-<a class="nb" href="Theme8_Reading3_Adaptive_Expertise_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="../edpsy-exams/#t8s1">📝 <span>Practice exams ↗<small>Two Meeting 8 sets of 25 + high-yield</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
 <div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>
@@ -39,6 +37,13 @@ SIDE='''<body>
 <h3>The readings, and what each one is for</h3>
 <p class="mini">Each reading has its own walk-through: at every step, Learn (the teaching cards) and Play (a game you act on), with the four tiles below.</p>
 <div class="rmap" id="rmap"></div>
+
+<h3 style="margin-top:22px">Practise and review</h3>
+<div class="cards3">
+<a class="card" style="border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-decoration:none;color:inherit;display:block" href="../edpsy-exams/#t8s1"><div class="eyebrow">Practice set 1 · 25 questions</div><h3 style="margin:.2em 0">📝 Transfer of learning</h3><p class="mini">Types of transfer, identical elements and two roads, analogy, situated learning and teaching models.</p></a>
+<a class="card" style="border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-decoration:none;color:inherit;display:block" href="../edpsy-exams/#t8s2"><div class="eyebrow">Practice set 2 · 25 questions</div><h3 style="margin:.2em 0">📝 Transfer of training and adaptive expertise</h3><p class="mini">Holton's model, motivation, design and climate, then adaptive expertise and its principles.</p></a>
+<a class="card" style="border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-decoration:none;color:inherit;display:block" href="../edpsy-exams/#hyt8"><div class="eyebrow">High-yield · 25 questions</div><h3 style="margin:.2em 0">★ All three readings, blended</h3><p class="mini">Cases, tables and figures from the whole meeting mixed in one set.</p></a>
+</div>
 </section>
 
 <!-- ================= READING 1 · placeholder marker ================= -->

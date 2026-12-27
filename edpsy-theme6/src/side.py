@@ -13,9 +13,6 @@ SIDE='''<body>
 <button class="nb" data-p="vd">🎬 <span>Videos<small>One video per reading</small></span></button>
 <button class="nb" data-p="vs">🖼️ <span>Visual summaries<small>Each reading on one page · to review and print</small></span></button>
 <div class="nsep">Practise</div>
-<a class="nb" href="Theme6_Reading1_Inclusion_SEN_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
-<a class="nb" href="Theme6_Reading2_Value_of_Contact_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
-<a class="nb" href="Theme6_Reading3_Contact_Information_Review_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
 <a class="nb" href="../edpsy-exams/#t6s1">📝 <span>Practice exams ↗<small>Two Meeting 6 sets of 25</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>

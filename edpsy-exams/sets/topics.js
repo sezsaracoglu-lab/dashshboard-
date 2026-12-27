@@ -6,6 +6,8 @@ const T3 = B + "edpsy-theme3/";
 const T4 = B + "edpsy-theme4/";
 const T5 = B + "edpsy-theme5/";
 const T6 = B + "edpsy-theme6/";
+const T7 = B + "edpsy-theme7/";
+const T8 = B + "edpsy-theme8/";
 const TOPICS = {
   icap:    { name: "ICAP: the four modes and the I > C > A > P hypothesis (Chi & Wylie, 2014)", where: "Theme 1 · Article 1", links: [["The four modes", T1 + "#icap-2"], ["The evidence", T1 + "#icap-5"]] },
   icapuse: { name: "Using ICAP to design activities and choose control conditions", where: "Theme 1 · Article 1", links: [["ICAP as a tool", T1 + "#icap-8"], ["Assumptions", T1 + "#icap-3"]] },
@@ -96,7 +98,41 @@ const TOPICS = {
   rdmeth: { name: "How the systematic review was done", where: "Meeting 6 · Reading 3", links: [["How they reviewed", T6 + "#r-sys-3"]] },
   rdres:  { name: "Results for attitudes and social participation", where: "Meeting 6 · Reading 3", links: [["Attitudes", T6 + "#r-sys-4"], ["Participation", T6 + "#r-sys-5"]] },
   rddisc: { name: "What works, the cooperative learning surprise, and the verdict", where: "Meeting 6 · Reading 3", links: [["What works", T6 + "#r-sys-6"], ["The verdict", T6 + "#r-sys-7"]] },
-  syn6:   { name: "Comparing the readings and applying them to cases", where: "Meeting 6 · Compare and apply", links: [["Compare and apply", T6 + "#apply"]] }
+  syn6:   { name: "Comparing the readings and applying them to cases", where: "Meeting 6 · Compare and apply", links: [["Compare and apply", T6 + "#apply"]] },
+  mcrole: { name: "The role of assessment, alignment and the forces", where: "Meeting 7 · Reading 1", links: [["Abby and John", T7 + "#r-mc-1"], ["Alignment and forces", T7 + "#r-mc-2"]] },
+  mcprin: { name: "Learning principles, motivation and Table 1.1", where: "Meeting 7 · Reading 1", links: [["Learning and feedback", T7 + "#r-mc-3"]] },
+  mcstd:  { name: "Standards, high-stakes tests and data literacy", where: "Meeting 7 · Reading 1", links: [["Standards and data", T7 + "#r-mc-4"]] },
+  mcdec:  { name: "A day of decisions and Doyle's five features", where: "Meeting 7 · Reading 1", links: [["A day of decisions", T7 + "#r-mc-5"]] },
+  mcdef:  { name: "What classroom assessment is, its uses and decisions", where: "Meeting 7 · Reading 1", links: [["Definition and uses", T7 + "#r-mc-6"]] },
+  cmfa:   { name: "What formative assessment is", where: "Meeting 7 · Reading 2", links: [["Formative assessment", T7 + "#r-cm-1"]] },
+  cmlevel:{ name: "Low-level and high-level formative assessment (Table 1)", where: "Meeting 7 · Reading 2", links: [["Table 1", T7 + "#r-cm-2"]] },
+  cmgoal: { name: "Mastery and performance goals", where: "Meeting 7 · Reading 2", links: [["Goals", T7 + "#r-cm-3"]] },
+  cmfb:   { name: "Targets, feedback and effort attributions", where: "Meeting 7 · Reading 2", links: [["Feedback", T7 + "#r-cm-4"]] },
+  cmself: { name: "Self-assessment and attainable goals", where: "Meeting 7 · Reading 2", links: [["Self-assessment", T7 + "#r-cm-5"]] },
+  cbgap:  { name: "Why a new framework: the two gaps", where: "Meeting 7 · Reading 3", links: [["The two gaps", T7 + "#r-cb-1"]] },
+  cbzim:  { name: "Zimmerman's model, co-regulation and shared regulation", where: "Meeting 7 · Reading 3", links: [["Zimmerman", T7 + "#r-cb-2"]] },
+  cbstage:{ name: "The four stages of CA:SRL (Figure 2)", where: "Meeting 7 · Reading 3", links: [["The four stages", T7 + "#r-cb-3"]] },
+  cbcal:  { name: "Calibration, monitoring and control", where: "Meeting 7 · Reading 3", links: [["Calibration", T7 + "#r-cb-4"]] },
+  cbglue: { name: "Inference, feedback, use and the testing effect", where: "Meeting 7 · Reading 3", links: [["The glue", T7 + "#r-cb-5"]] },
+  cbfd:   { name: "The false dichotomy and the framework's limits", where: "Meeting 7 · Reading 3", links: [["The false dichotomy", T7 + "#r-cb-6"]] },
+  hadef:  { name: "What transfer is and what counts as a novel context", where: "Meeting 8 · Reading 1", links: [["What transfer is", T8 + "#r-ha-1"]] },
+  hatype: { name: "Near and far, positive and negative transfer", where: "Meeting 8 · Reading 1", links: [["Types of transfer", T8 + "#r-ha-2"]] },
+  haidl:  { name: "Identical elements, low and high road, hugging and bridging", where: "Meeting 8 · Reading 1", links: [["Two roads", T8 + "#r-ha-3"]] },
+  haana:  { name: "Abstraction, analogy and overgeneralising", where: "Meeting 8 · Reading 1", links: [["Analogy", T8 + "#r-ha-4"]] },
+  hasit:  { name: "Situated learning and communities of practice", where: "Meeting 8 · Reading 1", links: [["Situated learning", T8 + "#r-ha-5"]] },
+  hateach:{ name: "PBL, cognitive apprenticeship, games and the conclusion", where: "Meeting 8 · Reading 1", links: [["Teaching for transfer", T8 + "#r-ha-6"]] },
+  ymwhy:  { name: "Why training fails, and Holton's model", where: "Meeting 8 · Reading 2", links: [["Holton's model", T8 + "#r-ym-1"]] },
+  ymmot:  { name: "Expectancy, equity and goal-setting theory", where: "Meeting 8 · Reading 2", links: [["Motivation theories", T8 + "#r-ym-2"]] },
+  ym4:    { name: "Four influences on transfer motivation", where: "Meeting 8 · Reading 2", links: [["Four influences", T8 + "#r-ym-3"]] },
+  ymdes:  { name: "Designing training for near and far transfer", where: "Meeting 8 · Reading 2", links: [["Training design", T8 + "#r-ym-4"]] },
+  ymclim: { name: "Transfer climate: situation and consequence cues", where: "Meeting 8 · Reading 2", links: [["Transfer climate", T8 + "#r-ym-5"]] },
+  ymsys:  { name: "Organisation theory, congruence and recommendations", where: "Meeting 8 · Reading 2", links: [["The whole system", T8 + "#r-ym-6"]] },
+  ckae:   { name: "Adaptive expertise and preparation for future learning", where: "Meeting 8 · Reading 3", links: [["Adaptive expertise", T8 + "#r-ck-1"]] },
+  ckdist: { name: "The distance of transfer and mental discipline", where: "Meeting 8 · Reading 3", links: [["Distance", T8 + "#r-ck-2"]] },
+  ckpers: { name: "The five perspectives on transfer (Table 1)", where: "Meeting 8 · Reading 3", links: [["Five perspectives", T8 + "#r-ck-3"]] },
+  ckpfl:  { name: "Applying versus PFL, and overzealous transfer", where: "Meeting 8 · Reading 3", links: [["Apply or learn anew", T8 + "#r-ck-4"]] },
+  ckvar:  { name: "Meaningful variability and integration", where: "Meeting 8 · Reading 3", links: [["Variability and integration", T8 + "#r-ck-5"]] },
+  ckass:  { name: "Assessment, dynamic assessment and teaching for transfer", where: "Meeting 8 · Reading 3", links: [["Assessment", T8 + "#r-ck-6"]] }
 };
 const SKILLS = { def: "Key concepts and definitions", find: "Main findings", fig: "Reading figures and tables", comp: "Comparing theories", app: "Applying to new situations" };
 window.EXAMS = window.EXAMS || [];
@@ -107,5 +143,7 @@ const GROUPS = [
   { id: "t3", name: "Theme 3", sub: "Self-regulation" },
   { id: "t4", name: "Theme 4", sub: "Digital learning" },
   { id: "t5", name: "Meeting 5", sub: "Reading comprehension" },
-  { id: "t6", name: "Meeting 6", sub: "Inclusive education" }
+  { id: "t6", name: "Meeting 6", sub: "Inclusive education" },
+  { id: "t7", name: "Meeting 7", sub: "Classroom assessment" },
+  { id: "t8", name: "Meeting 8", sub: "Skill learning and transfer" }
 ];
