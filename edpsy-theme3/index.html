@@ -1086,19 +1086,30 @@ function SPOT(id,C){const svg=document.getElementById(id);if(!svg)return;let S;
   svg.innerHTML=s}
  GWIRE(svg,draw,(o,a)=>{if(o!=null&&S.pick===null){S.pick=+o;if(C.R[S.i].parts[S.pick][1])S.score++}if(a==='next'){S.i++;S.pick=null}if(a==='again')reset()})}
 
-/* JUDGE · shown by a study, only a theory, or not what the reading says */
+/* JUDGE · sort each claim into one of three baskets */
 function JUDGE(id,C){const svg=document.getElementById(id);if(!svg)return;let S;
  const cats=C.cats||[['study','🔬 Shown by a study in the reading','#2f8a57','#e2f1e6'],['theory','💭 A theory, claim or hypothesis (not tested here)','#6d5a9e','#efeaf7'],['wrong','🚫 Not what the reading says','#c0392b','#fbecea']];
- const reset=()=>{S={i:0,pick:null,score:0,ord:GSH(C.R.map((_,j)=>j))}};reset();
- function draw(){let s=HH(C.title,C.hook);if(S.i>=C.R.length){svg.innerHTML=s+GEND(C,S.score,C.R.length,'judged right');return}
-  const r=C.R[S.ord[S.i]];s+=GT(320,62,'⚖️ Claim '+(S.i+1)+' of '+C.R.length+(C.role?' · '+C.role:''),'#a8854a',11.5);
-  s+=BX(14,70,612,26+r.claim.length*19,'#fff','#34466b',1.8,14);r.claim.forEach((l,j)=>s+=GT(320,92+j*19,l,'#2b2f3a',13,700));
-  const y0=108+r.claim.length*19;s+=GT(320,y0,C.q||'How does the reading support this?','#34466b',12.5);
-  cats.forEach((c,k)=>{const y=y0+10+k*46,sh=S.pick!==null,right=r.a===c[0],chosen=S.pick===c[0];
-   s+=GTAP(14,y,612,40,c[0],sh?(right?'#e2f1e6':chosen?'#fbecea':'#fff'):'#fff',sh?(right?'#2f8a57':chosen?'#c0392b':'#e8e1d3'):c[2],GT(34,y+25,(sh?(right?'✓ ':chosen?'✗ ':''):'👆 ')+c[1],sh&&!right&&!chosen?'#9aa3ad':'#2f3542',12,700,'start'),!sh)});
-  if(S.pick!==null){const ok=S.pick===r.a;s+=GFB(y0+152,ok,(ok?'✅ Right. ':'⚖️ Not quite. ')+(r.concept||''),r.why,96)+GBTN(440,458,186,S.i<C.R.length-1?'Next claim ▶':'See the result ▶','next')}
+ const wrap=(t,n)=>{const w=t.split(' ');const L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){L.push(c.trim());c=x}else c+=' '+x});if(c.trim())L.push(c.trim());return L};
+ const reset=()=>{S={i:0,pick:null,score:0,ord:GSH(C.R.map((_,j)=>j)),bin:{}}};reset();
+ function draw(){let s=HH(C.title,C.hook);if(S.i>=C.R.length){svg.innerHTML=s+GEND(C,S.score,C.R.length,'sorted right');return}
+  const r=C.R[S.ord[S.i]],sh=S.pick!==null;
+  s+=GT(320,60,'Claim '+(S.i+1)+' of '+C.R.length+(C.role?' · '+C.role:''),'#a8854a',11.5);
+  if(!sh){const h=24+r.claim.length*19;s+=`<g transform="rotate(-1.2 320 ${70+h/2})">`+BX(110,68,420,h,'#fff8dc','#e0c873',1.6,6,'filter="drop-shadow(0 3px 3px rgba(0,0,0,.12))"')+`<text x="126" y="86" font-size="16">📌</text>`+r.claim.map((l,j)=>GT(320,90+j*19,l,'#2b2f3a',13,700)).join('')+'</g>';
+   s+=GT(320,94+h,C.q||'👇 Drop it in the right basket','#34466b',12.5)}
+  const by=sh?96:(118+r.claim.length*19),hh=132;
+  cats.forEach((c,k)=>{const x=20+k*204,w=192,right=r.a===c[0],chosen=S.pick===c[0];
+   const st=sh?(right?'#2f8a57':chosen?'#c0392b':'#d8d2c4'):c[2],f=sh?(right?'#e2f1e6':chosen?'#fbecea':'#faf7f1'):c[3];
+   const icon=c[1].split(' ')[0],name=c[1].slice(icon.length+1),L=wrap(name,22).slice(0,3);
+   let g=`<path d="M${x} ${by+18} L${x+w} ${by+18} L${x+w-14} ${by+hh} Q${x+w-16} ${by+hh+6} ${x+w-24} ${by+hh+6} L${x+24} ${by+hh+6} Q${x+16} ${by+hh+6} ${x+14} ${by+hh} Z" fill="${f}" stroke="${st}" stroke-width="2.2" ${!sh?'filter="drop-shadow(0 2px 2px rgba(0,0,0,.10))"':''}/>`+`<rect x="${x-4}" y="${by+10}" width="${w+8}" height="12" rx="6" fill="${st}"/>`;
+   g+=`<text x="${x+w/2}" y="${by+56}" text-anchor="middle" font-size="26">${icon}</text>`+L.map((l,j)=>GT(x+w/2,by+78+j*15,l,'#2f3542',11.2,700)).join('');
+   const n=S.bin[c[0]]||0;for(let q=0;q<Math.min(n,6);q++)g+=`<rect x="${x+w/2-46+q*16}" y="${by+hh-10}" width="13" height="9" rx="2" fill="#fff8dc" stroke="#e0c873"/>`;
+   if(sh&&chosen)g+=BX(x+30,by+hh-30,w-60,22,'#fff8dc','#e0c873',1.4,4)+GT(x+w/2,by+hh-15,'📌 this claim','#a8854a',10,700);
+   s+=sh?g:`<g data-o="${c[0]}" style="cursor:pointer">${g}</g>`});
+  if(!sh)s+=GT(320,by+hh+30,'👆 Tap a basket to sort the claim','#9aa3ad',11.5,600);
+  else{const ok=S.pick===r.a;s+=GFB(by+hh+20,ok,(ok?'✅ Right basket. ':'⚖️ Not that basket. ')+(r.concept||''),['"'+r.claim.join(' ')+'"'].map(x=>x.length>92?x.slice(0,90)+'…"':x).concat(r.why).slice(0,3),Math.min(110,452-by-hh-20));
+   s+=GBTN(440,462,186,S.i<C.R.length-1?'Next claim ▶':'See the result ▶','next')}
   svg.innerHTML=s}
- GWIRE(svg,draw,(o,a)=>{if(o!=null&&S.pick===null){S.pick=o;if(o===C.R[S.ord[S.i]].a)S.score++}if(a==='next'){S.i++;S.pick=null}if(a==='again')reset()})}
+ GWIRE(svg,draw,(o,a)=>{if(o!=null&&S.pick===null){S.pick=o;S.bin[o]=(S.bin[o]||0)+1;if(o===C.R[S.ord[S.i]].a)S.score++}if(a==='next'){S.i++;S.pick=null}if(a==='again')reset()})}
 
 /* ALLOC · split a limited budget, run it, read the meters */
 function ALLOC(id,C){const svg=document.getElementById(id);if(!svg)return;let S;const N=C.opts.length;

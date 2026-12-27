@@ -273,13 +273,20 @@ ACT('chScene',{title:'Run the five practices in one writing unit',hook:'Hook: ta
  end:['Targets → progress feedback → effort → self-assessment → attainable goals.','The authors: formative assessment can powerfully support motivation and achievement (p. 5).']});
 
 /* ---------- R3 step 1 · judge the claims about the two gaps ---------- */
-JUDGE('gpScene',{title:'Why a new framework? Shown, claim, or wrong?',hook:'Hook: two gaps, one framework',role:'Chen & Bonner, pp. 373–375',
- R:[{claim:['Immediate right-or-wrong feedback hurt students with prior','knowledge but helped students without it.'],a:'study',concept:'Fyfe and Rittle-Johnson (2016).',why:['The same feedback can help one student and hurt another (p. 374).']},
- {claim:['Scaffolded peer assessment improved accuracy during learning,','with a small negative effect on test tasks.'],a:'study',concept:'Könings et al. (2019).',why:['Positive for accuracy during learning, slightly negative on test tasks; peer assessment','may inhibit learning when introduced too early (p. 374).']},
- {claim:['Theory on assessment for learning leaves out summative','purposes such as grading and reporting.'],a:'theory',concept:'Gap 1, the authors\' argument.',why:['The authors argue AfL theory cannot describe how evidence becomes grades (p. 374).']},
- {claim:['Students naturally develop better learning strategies','as they get older, without teaching.'],a:'wrong',concept:'Gap 2.',why:['Without explicit teaching, students keep using partial and sometimes faulty strategies','(p. 374).']},
- {claim:['Reviews agree that assessment for learning has one large,','consistent effect.'],a:'wrong',concept:'Mixed evidence.',why:['Reviews agree it helps somewhat but disagree on how much; effects vary a lot (p. 374).']}],
- end:['Gap 1: theory covers only assessment for learning. Gap 2: SRL is rarely taught.','CA:SRL covers all purposes and builds in SRL.']});
+PRED('gpScene',{title:'Why a new framework? Predict what earlier studies found',hook:'Hook: two gaps, one framework',role:'Chen & Bonner, pp. 373–375',
+ R:[{c:['Fyfe and Rittle-Johnson (2016): students get immediate right-or-wrong feedback while','solving problems. Some start with prior knowledge, some without.'],q:'Who did this feedback help?',concept:'The same feedback, two effects.',
+  o:[['It helped students without prior knowledge, but hurt those with it',1],['It helped everyone equally',0],['It hurt students without prior knowledge',0]],
+  bars:[['No prior knowledge',70,'#2f8a57','helped'],['With prior knowledge',35,'#c0392b','hurt']],barNote:'Illustrative bars: the article reports the direction.',
+  say:['The same feedback can help one student and hurt another (p. 374): theory must explain how','assessment works for each learner, not only whether it works.']},
+ {c:['Könings et al. (2019): students learn with scaffolded peer assessment. Researchers','check accuracy during learning, and later performance on test tasks.'],q:'What did they find?',concept:'Timing matters.',
+  o:[['Better accuracy during learning, a small negative effect on test tasks',1],['Better on everything',0],['Worse on everything',0]],
+  bars:[['Accuracy during learning',70,'#2f8a57','improved'],['Test tasks',42,'#c0392b','small negative effect']],barNote:'Illustrative bars.',
+  say:['Peer assessment may inhibit learning when introduced too early (p. 374): one of the mixed','results behind the authors\' call for a new framework.']},
+ {c:['Many classrooms never explicitly teach students how to regulate their own learning.'],q:'What happens to students\' strategies without explicit teaching?',concept:'Gap 2.',
+  o:[['They keep using partial and sometimes faulty strategies',1],['They naturally develop expert strategies with age',0],['They stop using strategies at all',0]],
+  bars:[['Effective strategies without teaching',30,'#c0392b','partial, sometimes faulty']],barNote:'Illustrative bar.',
+  say:['Without explicit teaching students keep partial and sometimes faulty strategies (p. 374). Gap 1:','assessment-for-learning theory leaves out grading. CA:SRL is built to close both gaps.']}],
+ end:['Gap 1: theory covers only assessment for learning. Gap 2: SRL is rarely taught.','CA:SRL covers all purposes of assessment and builds in self-regulation.']});
 
 /* ---------- R3 step 2 · order Zimmerman's phases ---------- */
 ORD('zrScene',{title:'Build a cycle of self-regulated learning',hook:'Hook: plan, do and watch, judge and react',
