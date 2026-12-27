@@ -12,30 +12,37 @@ function COLSEQ(id,outId,C){const R=C.R,K=C.cols.length,w=(612-8*(K-1))/K;
    return s},
   rounds:R,end:C.end,endOut:C.endOut,extras:[],top:262})}
 
-/* ---------- step 1 · ordinary learning or transfer ---------- */
-COLSEQ('trScene','trOut',{title:'Ordinary learning, or transfer?',hook:'Hook: transfer = old learning, new situation',unit:'Situation',cue:'Tap: same situation, or a novel context',
- cols:[['ord','📚 Ordinary learning','same situation as learned','#6b7280','#f1f2f4'],['tr','🔁 Transfer','a novel context','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'📝',lab:'same worksheet type',c:['Mila solves the same type of fraction worksheet she practised','yesterday, in the same maths class. (our example)'],pick:'ord',say:`Same task, same setting: <b>ordinary learning</b>, not yet transfer.`},
- {k:'b',ic:'🛒',lab:'percentages in a shop',c:['Mila uses the percentages from maths to check a "30% off"','price in a shop. (our example)'],pick:'tr',say:`A <b>new domain</b> (shopping instead of maths class): transfer.`},
- {k:'c',ic:'📄',lab:'essay skill, job letter',c:['Omar learned to write essays for grades and uses that skill to','write a job application. (our example)'],pick:'tr',say:`A <b>new goal</b>: the same skill serves a different purpose, so it counts as transfer.`},
- {k:'d',ic:'❓',lab:'MC practice, open question',c:['Omar practised multiple-choice questions and now gets an open','question on the same topic. (our example)'],pick:'tr',say:`Being <b>assessed differently</b> already makes a novel context (p. 95).`},
- {k:'e',ic:'🗣️',lab:'test words, not in speech',c:['A student knows all the words on the English test, but does','not use them when she speaks. Which is the hoped-for transfer?'],q:'Which part is the hoped-for (desired) transfer?',o:[['Using the words in','daily speech'],['Knowing the words','on the test'],['Both are ordinary','learning']],say:`Perkins and Salomon (1992), as cited on pp. 102–103: the test is ordinary learning; using the words in daily speech is the desired transfer, and it often fails.`},
- {k:'f',ic:'🔍',c:['What does a large body of research say about students','transferring knowledge?'],q:'Choose what the reading reports',o:[['They often find it highly','challenging'],['It happens automatically','after good teaching'],['It only fails for','weak students']],say:`Students often find transferring knowledge to other situations highly challenging (Gilbert et al., 2011; p. 95).`}],
- end:['Transfer = productive use of prior learning in a novel','context: a new domain, goal or type of assessment.'],
- endOut:`<b>🏁 The definition in action:</b> passing the test where you learned it is ordinary learning; using it somewhere new is transfer, and that is where learning often stops.`});
+/* ---------- step 1 · spot the transfer ---------- */
+SPOT('trScene',{title:'Mila\'s week: where is the transfer?',hook:'Hook: transfer = old learning, new situation',
+ R:[{ic:'📚',c:['Mila learned percentages in her maths class this week.','(our example)'],q:'Which moment is TRANSFER to a novel context?',concept:'A new domain.',parts:[
+   [['She solves the same worksheet type','again in maths class.'],0,['Same task, same setting: ordinary learning.']],
+   [['She uses percentages to check a','"30% off" price in a shop.'],1,['A new domain (shopping): the productive use of prior learning in a novel','context (Hajian, 2019, p. 95).']],
+   [['She re-reads her notes on','percentages at home.'],0,['Revising the same material is not using it somewhere new.']],
+   [['She repeats yesterday\'s homework','problems for practice.'],0,['Practising the same problems: ordinary learning.']]]},
+ {ic:'📝',c:['Omar practised multiple-choice questions on photosynthesis.','(our example)'],q:'Which moment counts as transfer, by being ASSESSED DIFFERENTLY?',concept:'A different assessment.',parts:[
+   [['He answers an OPEN question on','photosynthesis in the exam.'],1,['Being assessed differently counts as a novel context (Barnett &amp; Ceci, 2002;','Pan &amp; Rickard, 2018; p. 95).']],
+   [['He does the same multiple-choice set','a second time.'],0,['Same questions, same format: ordinary learning.']],
+   [['He reads the textbook chapter','again.'],0,['Reading again is not applying.']],
+   [['He memorises the definitions','word for word.'],0,['Memorising is learning, not transfer.']]]},
+ {ic:'💼',c:['Lena learned to write essays for grades at university.','(our example)'],q:'Which moment is transfer through a NEW GOAL?',concept:'A new goal.',parts:[
+   [['She writes another essay for','the same course.'],0,['Same goal, same setting.']],
+   [['She uses her essay skills to write','a strong job application.'],1,['The same skill aligned with a new goal counts as transfer (Barnett &amp; Ceci, 2002;','Pan &amp; Rickard, 2018; p. 95).']],
+   [['She studies the grading rubric','again.'],0,['Studying the rubric is not a novel context.']],
+   [['She copies the structure of a','model essay for class.'],0,['Still the class setting and goal.']]]}],
+ end:['Transfer = prior learning used productively in a novel context:','a new domain, a new goal, or being assessed differently (p. 95).']});
 
-/* ---------- step 2 · near, far, negative ---------- */
-COLSEQ('tyScene','tyOut',{title:'Which type of transfer is this?',hook:'Hook: how far, and does it help or hinder?',unit:'Case',cue:'Tap: near, far, or negative transfer',
- cols:[['nr','🏠 Near (positive)','very similar context','#34466b','#e3ecf7'],['fr','🌍 Far (positive)','remote, dissimilar context','#2f8a57','#e2f1e6'],['ng','⛔ Negative','old learning hinders','#c0392b','#fbecea']],
- R:[{k:'a',ic:'🔧',lab:'similar engine model',c:['A mechanic fixes an engine similar to older designs of the','same model.'],pick:'nr',say:`Hajian's own example of <b>near transfer</b> (p. 103).`},
- {k:'b',ic:'♟️',lab:'chess centre → investing',c:['A chess player applies "control the centre" to her investment','decisions.'],pick:'fr',say:`Hajian's example of <b>far transfer</b>: a principle carried into a remote domain (p. 103).`},
- {k:'c',ic:'🗣️',lab:'grammar mix-ups',c:['A Spanish speaker learning Italian keeps using Spanish words','and grammar that are wrong in Italian. (our example)'],pick:'ng',say:`Differences between related languages can confuse learners: <b>negative transfer</b> (Hajian's language example, p. 103).`},
- {k:'d',ic:'📐',lab:'trigonometry → design',c:['An engineer applies trigonometric principles to a modern','design.'],pick:'fr',say:`<b>Far transfer</b> (p. 103).`},
- {k:'e',ic:'📘',lab:'like the homework',c:['On the exam, Lena meets problems very similar to the ones in','her homework. (our example)'],pick:'nr',say:`<b>Near transfer</b>: almost the same kind of problem.`},
- {k:'f',ic:'🚗',lab:'wrong lane abroad',c:['Used to driving on the right, Tom steers into the wrong lane','in the UK. (our example)'],pick:'ng',say:`Old habits harm performance in the new context: <b>negative transfer</b>.`},
- {k:'g',ic:'📏',c:['How do researchers decide exactly how "near" or "far" two','situations are?'],q:'Choose what the reading says',o:[['There is no specific measure;','the definition is intuitive'],['By counting shared','elements'],['With a standard','distance scale']],say:`Hajian: the definition of near and far is highly intuitive; there is no specific measurement (p. 103).`}],
- end:['Near = similar contexts; far = remote contexts; negative =','earlier learning gets in the way.'],
- endOut:`<b>🏁 Two dimensions:</b> how far the new context is, and whether the old learning helps (positive) or hinders (negative). Research focuses on positive transfer, because negative transfer is mostly an early-stage problem.`});
+/* ---------- step 2 · read the graphs of transfer ---------- */
+GRAPH('tyScene',{title:'Read the graph: what kind of transfer?',hook:'Hook: does old learning help or hinder?',
+ R:[{c:['Group T practised task A; group U did not. Both then do a very similar task B.','Bars show the score on task B (illustrative).'],q:'Which graph shows POSITIVE NEAR TRANSFER?',a:0,concept:'Positive transfer.',
+   g:[{bars:[['T',80,'#2f8a57','trained'],['U',50,'#c9cfd9','untrained']]},{bars:[['T',50,'#a8854a','trained'],['U',50,'#c9cfd9','untrained']]},{bars:[['T',30,'#c0392b','trained'],['U',50,'#c9cfd9','untrained']]}],
+   say:['Earlier learning improves performance in the new, very similar context: positive','near transfer (p. 103). Equal bars = no transfer; lower = negative transfer.'],note:'Illustrative data, our example.'},
+  {c:['Ava speaks one language and learns a related one. Errors on the new language','are compared with learners without the first language (illustrative).'],q:'Which graph shows NEGATIVE TRANSFER on pronunciation?',a:2,concept:'Negative transfer.',
+   g:[{max:60,bars:[['Ava',15,'#2f8a57','fewer errors'],['Others',40,'#c9cfd9','']]},{max:60,bars:[['Ava',40,'#a8854a','same'],['Others',40,'#c9cfd9','']]},{max:60,bars:[['Ava',55,'#c0392b','more errors'],['Others',40,'#c9cfd9','']]}],
+   say:['Related languages often help (positive), but differences in pronunciation, vocabulary','and grammar can hinder (negative): more errors than learners without that prior learning.'],note:'Illustrative data, built on Hajian\'s language example (p. 103).'},
+  {c:['Errors caused by old habits are counted as learners gain experience in a new','domain: early, middle and late (illustrative).'],q:'Which graph fits what Hajian says about negative transfer?',a:1,concept:'Why research focuses on positive transfer.',
+   g:[{max:60,bars:[['Early',15,'#c9cfd9'],['Middle',30,'#a8854a'],['Late',50,'#c0392b']]},{max:60,bars:[['Early',50,'#c0392b'],['Middle',28,'#a8854a'],['Late',10,'#2f8a57']]},{max:60,bars:[['Early',30,'#a8854a'],['Middle',30,'#a8854a'],['Late',30,'#a8854a']]}],
+   say:['Negative transfer is mostly a problem early in a new domain; learners usually correct their','misconceptions as they gain experience, so research focuses on positive transfer (p. 103).'],note:'Illustrative data.'}],
+ end:['Positive transfer helps, negative transfer hinders; near and far are judged intuitively.','Negative transfer fades with experience, so research focuses on positive transfer.']});
 
 /* ---------- step 3 · TRAINING LAB: design a training, predict, run, read the result ---------- */
 (function(){const svg=document.getElementById('lhScene');if(!svg)return;
@@ -96,43 +103,45 @@ svg.addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(!g)retu
  draw()});
 draw()})();
 
-/* ---------- step 4 · the four components of analogy ---------- */
-COLSEQ('anScene','anOut',{title:'Solving by analogy: which component is this?',hook:'Hook: retrieve, map, transfer, generalise',unit:'Moment',cue:'Tap the component this moment shows',
- cols:[['re','1 Retrieval','find a known case','#34466b','#e3ecf7'],['ma','2 Mapping','line up the structure','#a8854a','#f6eedd'],['so','3 Transfer','carry the solution over','#2f8a57','#e2f1e6'],['ge','4 Generalise','form a general rule','#6d5a9e','#efeaf7']],
- R:[{k:'a',ic:'💭',lab:'"seen one like this"',c:['Facing a new equation, Sara thinks: "This reminds me of the one','we did with addition last week." (our example)'],pick:'re',say:`Finding the source analogue in memory: <b>retrieval</b>, the hardest step.`},
- {k:'b',ic:'↔️',lab:'matches the parts',c:['She lines up the parts: this term plays the role of the added','number in the old problem. (our example)'],pick:'ma',say:`<b>Mapping</b> the structure of old onto new.`},
- {k:'c',ic:'➡️',lab:'uses the old method',c:['She applies the same steps that solved the old equation.','(our example)'],pick:'so',say:`<b>Transferring the solution</b>.`},
- {k:'d',ic:'🧩',lab:'rule for all four',c:['She concludes: "Whatever the operation, do the inverse on both','sides." (our example)'],pick:'ge',say:`<b>Generalisation</b>: a new schema that covers many cases.`},
- {k:'e',ic:'🔑',c:['Which component does the reading call the most challenging,','and what helps?'],q:'Choose the answer',o:[['Retrieval; hints and cues','help find the source'],['Mapping; more','practice helps'],['Generalisation; tests','help']],say:`Retrieval and access to the source analogue seems the most challenging; explicit scaffolding such as hints and cues helps (p. 97).`},
- {k:'f',ic:'🥫',c:['Two equal rectangles with different sides are rolled into two','cylinders. A student says area AND volume must stay equal.'],q:'What went wrong?',o:[['Overgeneralising: the rule','"same A, same B"'],['Negative transfer from','another language'],['A retrieval','failure']],say:`The intuitive rule "same A, same B" leads to overgeneralisation: the areas stay equal, but the volumes differ (Stavy &amp; Tirosh, 2000; Ronen, 2012, as cited in Ronen, 2018; p. 103).`}],
- end:['Analogy: retrieve, map, transfer, generalise. Retrieval is','hardest; "same A, same B" is the trap.'],
- endOut:`<b>🏁 Analogy in action:</b> experts see structure (like chess masters seeing patterns); learners need hints to retrieve the right case, and prompts to justify the rules they form.`});
+/* ---------- step 4 · build an analogy ---------- */
+ORD('anScene',{title:'Solve it by analogy, step by step',hook:'Hook: retrieve, map, transfer, generalise',
+ R:[{q:'A student meets x − 4 = 9 after solving x + 4 = 9. Order her steps.',concept:'The four components (Gentner, 1997).',items:[
+   ['🔎 Retrieval','she recalls the addition problem she solved','The first step is finding a familiar case in memory: retrieval.'],
+   ['🗺 Mapping','she lines up the structure of both equations','Before carrying a solution over, the structures must be lined up.'],
+   ['➡️ Transferring the solution','she applies the same idea: undo the operation','The solution is carried over after mapping.'],
+   ['🧩 Generalisation','she forms a rule for any operation','A general rule (new schema) comes last.']],
+  say:['Retrieval, mapping, transferring the solution, generalisation (Gentner, 1997; McFate &amp;','Forbus, 2016; p. 97). Retrieval is the hardest step: hints and cues help.']},
+ {q:'Order what Hajian advises against overgeneralisation in comparisons',concept:'"Same A, same B" (p. 103).',items:[
+   ['📐 Compare similar cases','learn a rule by analogical encoding','Comparison comes first: it is how the rule is learned.'],
+   ['⚠️ Notice the intuitive rule','"same area, same volume?"','The risk appears once a rule has been formed.'],
+   ['💬 Explain and justify the rule','prompted: why, how, what evidence?','Prompts at the right moment come after the intuitive answer appears.']],
+  say:['Analogical encoding helps form rules, but learners may overgeneralise "same A, same B" (Ronen\'s','cylinders); prompting them to explain why and how they abstracted the rule helps (p. 103).']}],
+ end:['Analogy: retrieval, mapping, transferring the solution, generalisation.','Retrieval is hardest; explaining the rule guards against overgeneralisation.']});
 
-/* ---------- step 5 · from the edge to the centre ---------- */
-COLSEQ('slScene','slOut',{title:'How far into the community is this task?',hook:'Hook: legitimate peripheral participation',unit:'Task',cue:'Tap: the edge, helping, or the centre',
- cols:[['pe','🚪 The edge','small real tasks','#6b7280','#f1f2f4'],['he','🤝 Helping','with parts of real work','#a8854a','#f6eedd'],['ce','🎯 The centre','full expert work','#2f8a57','#e2f1e6']],
- R:[{k:'a',ic:'🧹',lab:'cleans the workspace',c:['A new apprentice tailor runs errands and cleans the workspace.'],pick:'pe',say:`Peripheral, but legitimate: these tasks teach the basics of the community (p. 98).`},
- {k:'b',ic:'🪡',lab:'finishes details',c:['The apprentice helps the master finish the details of the clothes.'],pick:'he',say:`More responsibility: <b>helping</b> with real work (p. 98).`},
- {k:'c',ic:'✂️',lab:'cuts and designs',c:['The former apprentice now cuts, sews and designs clothes.'],pick:'ce',say:`The <b>centre</b>: an expert of the community (p. 98).`},
- {k:'d',ic:'🧪',lab:'prepares lab materials',c:['A first-year research assistant prepares materials and labels','samples in the lab. (our example)'],pick:'pe',say:`Small real tasks at the edge of a research community.`},
- {k:'e',ic:'📊',lab:'runs part of a study',c:['A year later she runs participant sessions for a study.','(our example)'],pick:'he',say:`<b>Helping</b> with central work.`},
- {k:'f',ic:'👥',c:['Which statement about a community of practice is correct?'],q:'Choose the statement',o:[['Participation can also be','arranged in formal lessons'],['It only exists in informal,','unplanned activity'],['It needs no shared','goals']],say:`Participation can also be arranged in formal lessons, lab experiments, scientific conversations and workshops (Wenger, 1999; p. 99).`},
- {k:'g',ic:'🌍',c:['What does situated learning theory say learning and transfer','need?'],q:'Choose the answer',o:[['To observe and practise in situ,','in authentic social activity'],['Abstract rules learned','alone first'],['Memorising isolated','facts']],say:`Learning and cognition develop through purposeful, authentic activity in social contexts: "observe and practice in situ" (Brown et al., 1989; p. 98).`}],
- end:['Newcomers move from the edge to the centre of a','community of practice: that is how they learn.'],
- endOut:`<b>🏁 Situated learning:</b> learning is taking part. Lave's tailors show that even the first small tasks build the knowledge of the community.`});
+/* ---------- step 5 · judge the claims about situated learning ---------- */
+JUDGE('slScene',{title:'Situated learning: shown, theory, or wrong?',hook:'Hook: learn in the real place, from the edge to the centre',role:'Hajian, pp. 98–99',
+ R:[{claim:['Lave\'s apprentice tailors started with errands and cleaning,','then moved on to cutting, sewing and designing.'],a:'study',concept:'Lave\'s observations.',why:['Lave observed apprentice tailors moving from peripheral tasks to central ones','(p. 98): legitimate peripheral participation.']},
+ {claim:['Learning and cognition develop through authentic activity','in social contexts.'],a:'theory',concept:'Situated learning (Lave, 1988).',why:['The core claim of situated learning theory (Lave, 1988); Brown et al. (1989) add "observe','and practise in situ". Presented as theory in the reading (p. 98).']},
+ {claim:['In situated learning, learning is mainly a deliberate,','mindful process of abstraction.'],a:'wrong',concept:'Not situated learning.',why:['Situated learning describes learning as unintentional rather than deliberate; mindful','abstraction is high road transfer (p. 98).']},
+ {claim:['Participation in a community of practice can only','be informal, outside lessons.'],a:'wrong',concept:'Community of practice.',why:['Participation can also be arranged in formal lessons, laboratory experiments, scientific','conversations and workshops (Wenger, 1999; p. 99).']},
+ {claim:['Context-aware systems helped language learners track','their progress beyond the classroom.'],a:'study',concept:'Preston et al. (2015).',why:['Cited as a study in the reading (pp. 98–99), without numbers.']}],
+ end:['Situated learning: authentic, social, unintentional; newcomers move from edge to centre.','A community of practice can also live in formal lessons.']});
 
-/* ---------- step 6 · teaching models ---------- */
-COLSEQ('ipScene','ipOut',{title:'Which teaching model is this?',hook:'Hook: four ways to make learning authentic',unit:'Course',cue:'Tap the model this course uses',
- cols:[['pbl','🧩 PBL','ill-structured problems','#34466b','#e3ecf7'],['cop','👥 Community','led collaboration','#a8854a','#f6eedd'],['ca','🎓 Apprentice','model, coach, fade','#2f8a57','#e2f1e6'],['gbl','🎮 Games','simulate, test, feedback','#6d5a9e','#efeaf7']],
- R:[{k:'a',ic:'🩺',lab:'messy case, reflect',c:['Medical students get a messy patient case with no single answer,','set their own learning goals and reflect on what they know.'],pick:'pbl',say:`<b>Problem-based learning</b>: constructive, self-directed, collaborative, contextual; reflection and SDL build far transfer.`},
- {k:'b',ic:'🏙️',lab:'builds a city',c:['Geography students build cities in SimCity and compare them with','real designs (Kim &amp; Shin, 2015).'],pick:'gbl',say:`<b>Game-based learning</b>: practice and feedback in a simulated world (pp. 101–102).`},
- {k:'c',ic:'🔬',lab:'research with supervisor',c:['A supervisor shows how she does research, then coaches a graduate','student on a real project and gradually steps back.'],pick:'ca',say:`<b>Cognitive apprenticeship</b>: modelling, coaching and fading (p. 100).`},
- {k:'d',ic:'📝',lab:'shared doc, tutor leads',c:['A tutor guides an online group that writes a shared Google Doc,','discussing and editing together. (our example)'],pick:'cop',say:`A <b>community of practice</b> with a facilitating leader, here online (p. 100).`},
- {k:'e',ic:'⚗️',lab:'equilibrium, expert model',c:['Grade 10 students learn chemical equilibrium with an expert who','models and coaches (Chiu, Chou &amp; Liu, 2002).'],pick:'ca',say:`<b>Cognitive apprenticeship</b>: better understanding and harder problems solved than the control group (p. 101).`},
- {k:'f',ic:'⚖️',c:['What is the main practical challenge of cognitive','apprenticeship?'],q:'Choose the challenge',o:[['It needs a small teacher-to-','learner ratio'],['It ignores metacognitive','skills'],['It has no evidence','behind it']],say:`It requires a small teacher-to-learner ratio, which may not be possible in large classes (p. 101).`},
- {k:'g',ic:'🏁',c:['Transfer fails in a training programme. What does the author','conclude should happen?'],q:'Choose the conclusion',o:[['Question the whole learning','system: no quick fixes'],['Add one extra test','at the end'],['Blame the learners\'','motivation']],say:`If transfer fails, the entire learning system needs to be questioned, because many things might have gone wrong and there are no quick-fix strategies (p. 104).`}],
- end:['PBL, communities of practice, cognitive apprenticeship and','games all make learning authentic, social and reflective.'],
- endOut:`<b>🏁 The conclusion:</b> transfer is multi-dimensional and can be enhanced through coaching, scaffolding, interacting, assessing and reflecting in authentic contexts.`});
+/* ---------- step 6 · predict the teaching studies ---------- */
+PRED('ipScene',{title:'Predict the results of authentic teaching',hook:'Hook: coaching, scaffolding, reflecting in authentic contexts',role:'Hajian, pp. 100–102',
+ R:[{c:['Wedelin and Adawi (2014): a mathematical modelling course where students work','in expert–novice pairs on real projects (cognitive apprenticeship).'],q:'What did they find?',concept:'Cognitive apprenticeship.',
+  o:[['Significant changes in mathematical thinking and modelling',1],['No change: projects were too hard for novices',0],['Students rated the course as the least useful',0]],
+  bars:[['Mathematical thinking',75,'#2f8a57','significant change'],['Course rating',80,'#34466b','among the most productive']],barNote:'Illustrative bars: the reading reports the findings without numbers.',
+  say:['Students showed significant changes in mathematical thinking and modelling in real projects,','and rated the course among the most productive of their programme (p. 100).']},
+ {c:['Chiu, Chou and Liu (2002): grade 10 students learn chemical equilibrium through','cognitive apprenticeship, or in the usual way.'],q:'What happened?',concept:'Modelling, coaching, fading.',
+  o:[['They understood it better and solved problems better',1],['They memorised more but understood less',0],['Both groups did the same',0]],
+  bars:[['Usual teaching',45,'#c9cfd9',''],['Cognitive apprenticeship',72,'#2f8a57','better understanding']],barNote:'Illustrative bars: direction as reported in the reading.',
+  say:['Students who learned this way understood chemical equilibrium better and solved','problems better (p. 101).']},
+ {c:['Kim and Shin (2015): students in an urban geography course build cities in','SimCity and compare their designs with real cities.'],q:'What did the authors conclude?',concept:'Games and simulations.',
+  o:[['More creativity and originality; effective for transfer in geography',1],['The game distracted from the theory',0],['Only the best gamers learned anything',0]],
+  bars:[['Creativity and originality',75,'#2f8a57','more'],['Applying theories',70,'#34466b','yes']],barNote:'Illustrative bars: the reading reports the conclusion, not numbers.',
+  say:['Students applied theories, compared designs with real ones and showed more creativity','and originality; immersive environments were judged effective for transfer (p. 101).']}],
+ end:['Authentic models (cognitive apprenticeship, games) supported understanding and transfer.','Hajian: transfer grows with coaching, scaffolding, assessing and reflecting in context.']});
 
 Object.assign(TT,{
 'r-ha-1':{fit:'The theme asks how transfer of learning happens and why it is difficult. This step defines transfer and shows why it is the weak spot of education.',key:'Transfer = the <b>productive application of prior learning in a novel context</b>: a new domain, a new goal, or a different way of being assessed.',think:'A key that only opens the door you practised on is not much of a key: transfer is the key working on new doors.',tip:'If an option describes using knowledge in the same setting where it was learned, it is ordinary learning, not transfer.'},

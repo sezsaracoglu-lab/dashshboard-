@@ -10,6 +10,8 @@ SIDE='''<body>
 <button class="nb" data-p="r-ck">📙 <span>3 · Transfer and adaptive expertise<small>Cheung &amp; Kulasegaram (2022) · review</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="Theme8_Reading1_Transfer_Theories_Summary.docx" download>📄 <span>Summary reading 1 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme8_Reading2_Transfer_of_Training_Summary.docx" download>📄 <span>Summary reading 2 (Word)<small>Teaching summary to print</small></span></a>
+<a class="nb" href="Theme8_Reading3_Adaptive_Expertise_Summary.docx" download>📄 <span>Summary reading 3 (Word)<small>Teaching summary to print</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
 </nav>
 <div class="prog"><span id="progT">Walk-through steps</span><div class="pbar"><i id="progB"></i></div></div>

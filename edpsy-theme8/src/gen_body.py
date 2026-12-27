@@ -4,8 +4,9 @@ for _f in ['r2_cards.py','r2_end.py','r3_cards.py','r3_end.py']:
     if os.path.exists(_f): exec(open(_f,encoding='utf-8').read())
 exec(open('r1_end.py',encoding='utf-8').read())
 exec(open('figs.py',encoding='utf-8').read())
+PLACE([(STEPS2,0,4,'cY1'),(STEPS2,0,None,'cY1'),(STEPS2,3,1,'cY2'),(STEPS2,3,4,'cY3'),(STEPS2,3,None,'cY3'),(STEPS2,4,2,'cY4'),(STEPS2,4,None,'cY4'),(STEPS3,2,3,'cK1'),(STEPS3,2,None,'cK1'),(STEPS3,3,2,'cK2'),(STEPS3,3,None,'cK2'),(STEPS3,5,2,'cK3'),(STEPS3,5,None,'cK3')])
 PLACE([(STEPS,1,1,'cT1'),(STEPS,1,None,'cT1'),(STEPS,2,4,'cT2'),(STEPS,2,None,'cT2'),(STEPS,4,1,'cT3'),(STEPS,5,1,'cT4'),(STEPS,5,None,'cT4')])
-TERMS=[('<b>social constructivist</b>','socc'),('<b>near transfer</b>','near'),('<b>far transfer</b>','far'),('<b>negative transfer</b>','neg'),('<b>hoped-for transfer</b>','hope'),('<b>far transfer</b>','far'),('<b>cognitive apprenticeship</b>','capp'),('<b>Low road</b>','lowr'),('<b>High road</b>','highr'),('<b>Hugging</b>','hug'),('<b>Bridging</b>','brdg'),('<b>schemas</b>','schm'),('<b>In situ</b>','situ'),('<b>legitimate peripheral participation</b>','lpp'),('<b>Self-directed learning</b>','sdl')]
+TERMS=[('<b>social constructivist</b>','socc'),('<b>near transfer</b>','near'),('<b>far transfer</b>','far'),('<b>negative transfer</b>','neg'),('<b>hoped-for transfer</b>','hope'),('<b>far transfer</b>','far'),('<b>cognitive apprenticeship</b>','capp'),('<b>Low road</b>','lowr'),('<b>High road</b>','highr'),('<b>Hugging</b>','hug'),('<b>Bridging</b>','brdg'),('<b>schemas</b>','schm'),('<b>In situ</b>','situ'),('<b>legitimate peripheral participation</b>','lpp'),('<b>Self-directed learning</b>','sdl'),('<b>human resource development</b>','hrd'),('<b>Training inputs</b>','tinp'),('<b>Overlearning</b>','ovl'),('<b>principles theory</b>','prt'),('<b>positive feedback</b>','cnsq'),('<b>goal cues</b>','sitc'),('<b>Congruence</b>','cong'),('<b>non-routine problems</b>','adx'),('<b>preparation for future learning (PFL)</b>','pfl'),('<b>Content</b>','dist'),('<b>Deep structure</b>','deep'),('<b>transfer-appropriate processing</b>','tap'),('<b>affordance</b>','aff'),('<b>overzealous transfer</b>','ozt'),('<b>Overzealous transfer</b>','ozt'),('<b>conceptually-explicit simulation</b>','capp2'),('<b>guided-discovery learning</b>','gdl'),('<b>sequestered problem solving</b>','dyna'),('<b>test-enhanced learning</b>','tel')]
 def tm(html):
     for a,g in TERMS:
         if a in html: html=html.replace(a,a.replace('<b>','<b class="tm" data-g="%s">'%g),1)
@@ -34,6 +35,8 @@ def panel(rid,eye,h1,cite,steps,ver,end):
 k=SIDE.index('\n<!-- ================= READING 1')
 body=SIDE[:k]
 body+=panel('r-ha','Reading 1 of 3 · Review article · The map','Transfer of learning and teaching: transfer theories and effective instructional practices','Hajian, S. (2019). Transfer of learning and teaching: A review of transfer theories and effective instructional practices. <i>IAFOR Journal of Education, 7</i>(1), 93–111.',STEPS,VERDICT,END)
+body+=panel('r-ym','Reading 2 of 3 · Theory review · The workplace','Theories supporting transfer of training','Yamnill, S., &amp; McLean, G. N. (2001). Theories supporting transfer of training. <i>Human Resource Development Quarterly, 12</i>(2), 195–208.',STEPS2,VERDICT2,END2)
+body+=panel('r-ck','Reading 3 of 3 · Review · The expert','Beyond the tensions within transfer theories: implications for adaptive expertise in the health professions','Cheung, J. J. H., &amp; Kulasegaram, K. M. (2022). Beyond the tensions within transfer theories: Implications for adaptive expertise in the health professions. <i>Advances in Health Sciences Education, 27</i>(5), 1293–1315.',STEPS3,VERDICT3,END3)
 body+='\n<div id="readingPanels"></div>\n</main></div>\n'
 open('body.html','w',encoding='utf-8').write(body)
 ALL=STEPS+(STEPS2 if 'STEPS2' in dir() else [])+(STEPS3 if 'STEPS3' in dir() else [])
