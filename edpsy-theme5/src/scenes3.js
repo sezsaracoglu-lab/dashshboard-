@@ -17,36 +17,36 @@ SEQ('dysScene','dysOut',{title:'What audio-support can do',hook:'Hook: it reads 
 })();
 
 /* ---------- step 2 · selective vs intensive ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📝',lab:'fill in a summary of the text',c:['Fill in the 13 missing words of a summary of the whole text.'],pick:'int',cue:'Tap the strategy a good reader would use',say:`<b>Intensive:</b> the information is spread over the whole text, so the reader extracts the meaning of the entire text.`},
- {k:'b',ic:'❓',lab:'list the advantages named',c:['"Which advantages of self-steering trucks are mentioned in the','text?" The answer is in one paragraph.'],pick:'sel',cue:'Tap the strategy a good reader would use',say:`<b>Selective:</b> find the specific information in one paragraph and skip the rest.`},
- {k:'c',ic:'✔️',lab:'true or false about one fact',c:['True or false about one fact: the TU Delft students had','designed the fastest vehicle. The answer is in one paragraph.'],pick:'sel',cue:'Tap the strategy a good reader would use',say:`<b>Selective:</b> locate the paragraph with the fact; the rest can be skipped.`},
- {k:'d',ic:'🧾',lab:'retell the article from memory',c:['Read an article so that you can retell it fully later.','(our example)'],pick:'int',cue:'Tap the strategy a good reader would use',say:`<b>Intensive:</b> reading to recall a whole text calls for intensive reading (Krishnan, 2011; Liu, 2010).`},
- {k:'e',ic:'⚖️',c:['Recognizing a written word at once versus deciding to skim the','headings first.'],q:'Which one is a strategy?',o:[['Deciding to skim the','headings first'],['Recognizing a written word','at once'],['Both are strategies']],say:`A <b>strategy</b> is reader-oriented, conscious and a response to a problem; word recognition is a <b>skill</b>, text-oriented and automatic (Liu, 2010).`},
- {k:'f',ic:'👁️',c:['An eye tracker shows a reader\'s fixations bunched on one','paragraph.'],q:'Which strategy does this show?',o:[['Selective reading'],['Intensive reading'],['No strategy at all']],say:`Fixations concentrated on one section show <b>selective</b> reading; fixations across the whole text show intensive reading.`}];
-SEQ('strScene','strOut',{title:'Selective or intensive?',hook:'Hook: the task picks the strategy',unit:'Task',
- draw(S){let s=BIN2(S,R,['sel','int'],['🎯 Selective reading','📖 Intensive reading'],['find one part, skip the rest','extract the meaning of the whole text'],['#a8854a','#34466b'],['#f6eedd','#e3ecf7'],56,130);
-  s+=PIL(14,198,300,DONE(S,'e')?'⚖️ strategy = conscious choice; skill = automatic':'strategy or skill: ?',DONE(S,'e')?'#6d5a9e':'#b0b6bf',DONE(S,'e')?'#efeaf7':'#fff');
-  s+=PIL(326,198,300,DONE(S,'f')?'👁️ fixations on one part = selective':'what the eyes show: ?',DONE(S,'f')?'#6d5a9e':'#b0b6bf',DONE(S,'f')?'#efeaf7':'#fff');
-  s+=`<text x="320" y="248" ${mid} class="t-s">pp. 342–343</text>`;return s},
- rounds:R,end:['Summaries call for intensive reading; questions about one paragraph call','for selective reading. A good reader fits the strategy to the task.'],
- endOut:`<b>🏁 Why it matters here:</b> audio reads everything from top to bottom, which fits intensive reading and may clash with selective reading.`,extras:[]});
-})();
+SPOT('strScene',{title:'Selective or intensive? Spot the right moment',hook:'Hook: fit the strategy to the task',
+ R:[{ic:'🚚',c:['Students get four reading assignments on short texts.','(based on the study\'s tasks)'],q:'Which assignment calls for INTENSIVE reading?',concept:'Intensive reading.',parts:[
+   [['List the advantages named in the','text (all in paragraph 2).'],0,['Selective: the answer sits in one paragraph.']],
+   [['Fill in 13 missing words of a summary','of the whole text.'],1,['Intensive: the information is spread over the whole text.']],
+   [['True or false about one fact','in one paragraph.'],0,['Selective.']],
+   [['Find one fact in one paragraph','(our example).'],0,['Selective.']]]},
+ {ic:'👁',c:['An eye tracker records a student\'s reading. (our example)'],q:'Which recording shows SELECTIVE reading?',concept:'Reading it from the eyes.',parts:[
+   [['Fixations spread evenly over all','paragraphs.'],0,['Intensive reading.']],
+   [['Fixations bunched on one','paragraph.'],1,['Fixations concentrated on one section show selective reading.']],
+   [['The student recognises each word','at once.'],0,['That is a skill (automatic), not a strategy.']],
+   [['The voice-over plays from start','to end.'],0,['Audio guides reading linearly.']]]}],
+ end:['Selective: find specific information, skip the rest. Intensive: the whole text.','A strategy is conscious and reader-oriented; a skill is automatic.']});
+
 
 /* ---------- step 3 · earlier findings and hypotheses ---------- */
-(function(){
-const R=[
- {k:'a',ic:'📊',c:['Wood et al. (2018), a meta-analysis of text-to-speech for','students with decoding difficulties.'],q:'What did it find?',o:[['Audio has the potential to','improve comprehension'],['Audio lowers comprehension'],['Audio has no effect at all']],say:`The meta-analysis found that audio-support has the <b>potential to improve</b> comprehension in students with decoding difficulties.`},
- {k:'b',ic:'🧒',c:['Primary school children with dyslexia (Knoop-van Campen et','al., 2018; 2019).'],q:'What did audio add to their comprehension?',o:[['No additional benefit'],['A large benefit'],['Lower comprehension']],say:`<b>No additional benefit</b> on comprehension in primary school children with dyslexia.`},
- {k:'c',ic:'🎓',c:['University students with and without dyslexia (Knoop-van','Campen et al., 2020).'],q:'What happened with audio?',o:[['Different reading behaviour and','lower comprehension'],['Better comprehension'],['Faster reading, same','comprehension']],say:`With audio they looked more at the illustration and less at the text, and comprehended <b>less</b>.`},
- {k:'h',ic:'🎯',c:['The authors\' prediction for selective tasks (open-ended and','statement questions).'],q:'What did they expect audio to do?',o:[['Hinder selective reading, add time,','lower performance'],['Help selective reading and','save time'],['Change nothing in','selective tasks']],say:`They expected audio to <b>hinder selective reading</b>, increase reading time and lower performance, especially in selective tasks and in typically developing students. No effect was expected on intensive reading in summaries.`},
- {k:'g',ic:'👥',c:['In which group did the authors expect the biggest effect','of audio?'],q:'Choose.',o:[['Typically developing students'],['Students with dyslexia'],['Both equally']],say:`<b>Typically developing students</b>: they were expected to read more selectively and faster, so a linear, slower voice would change their reading most.`}];
-SEQ('ah3Scene','ah3Out',{title:'What was known, and what was expected',hook:'Hook: audio helps some readers, at some ages',unit:'Card',
- draw(S){return ROWS(S,[['a','📊 Meta-analysis','text-to-speech: potential to improve comprehension','#2f8a57','#e2f1e6',170,'Wood et al. (2018): ?'],['b','🧒 Primary school','dyslexia: no additional benefit','#a8854a','#f6eedd',170,'2018, 2019: ?'],['c','🎓 University','different behaviour, lower comprehension','#c0392b','#fbecea',170,'2020: ?'],['h','🎯 Prediction','selective reading hindered, time up, scores down','#34466b','#e3ecf7',170,'hypothesis: ?'],['g','👥 Prediction','effects strongest in typically developing students','#34466b','#e3ecf7',170,'which group: ?']],56,32,6)+`<text x="320" y="252" ${mid} class="t-s">pp. 344–345</text>`},
- rounds:R,end:['Earlier findings were mixed and depended on age; the authors expected audio','to hinder selective reading and to matter most for typically developing students.'],
- endOut:`<b>🏁 The gap:</b> what audio does in secondary school, a population and question hardly studied before, with a new, simple eye-tracking measure of strategy.`,extras:[]});
-})();
+PRED('ah3Scene',{title:'Predict what earlier studies found',hook:'Hook: audio helps decoding, but may slow the eyes',role:'Knoop-van Campen et al., 2022',
+ R:[{c:['Wood et al. (2018): a meta-analysis of text-to-speech for students with decoding','difficulties.'],q:'What did it find?',concept:'Potential.',
+  o:[['Audio has the potential to improve comprehension',1],['Audio harms comprehension',0],['Audio has no effect at all',0]],
+  bars:[['Effect on comprehension',65,'#2f8a57','potential to improve']],barNote:'Illustrative bar.',
+  say:['Audio-support has the potential to improve comprehension in students with decoding','difficulties.']},
+ {c:['Knoop-van Campen et al. (2018; 2019): primary school children with dyslexia read','with and without audio.'],q:'What did audio add to comprehension?',concept:'Primary school.',
+  o:[['No additional benefit',1],['A large benefit',0],['Lower comprehension',0]],
+  bars:[['Without audio',55,'#c9cfd9',''],['With audio',55,'#a8854a','no additional benefit']],barNote:'Illustrative bars.',
+  say:['No additional benefit on comprehension in primary school children with dyslexia.']},
+ {c:['Knoop-van Campen et al. (2020): university students with and without dyslexia.'],q:'What happened with audio?',concept:'University students.',
+  o:[['Different reading behaviour and lower comprehension',1],['Faster reading and higher comprehension',0],['No change at all',0]],
+  bars:[['Without audio',65,'#c9cfd9',''],['With audio',50,'#c0392b','lower']],barNote:'Illustrative bars.',
+  say:['With audio they looked more at the illustration, less at the text, and comprehended less.','So the authors expected audio to hinder selective reading, especially in typical readers.']}],
+ end:['Audio can help decoding, but may change how the eyes move.','Prediction: audio hinders selective reading and adds time.']});
+
 
 /* ---------- step 4 · method ---------- */
 (function(){
@@ -67,70 +67,59 @@ SEQ('m3Scene','m3Out',{title:'Table 1 and the design',hook:'Hook: everyone reads
 })();
 
 /* ---------- step 5 · disparity score ---------- */
-(function(){
-const sd=a=>{const m=(a[0]+a[1]+a[2])/3;return Math.sqrt(((a[0]-m)**2+(a[1]-m)**2+(a[2]-m)**2)/2)};
-const CASES=[['a',[33,33,34]],['b',[0,0,100]],['c',[48,31,21]],['d',[10,75,15]]];
-const R=[
- {k:'a',ic:'📖',c:['Ayla\'s attention: paragraph 1: 33%, paragraph 2: 33%,','paragraph 3: 34%.'],q:'Disparity score and strategy?',o:[['Close to 0: intensive'],['About 30: selective'],['About 57: selective']],say:`Even attention gives a disparity score close to <b>0</b> (0.6): attention spread over the whole text, <b>intensive</b> reading.`},
- {k:'b',ic:'🎯',c:['Omar\'s attention: 0%, 0%, 100%.'],q:'Disparity score and strategy?',o:[['About 57: selective'],['Close to 0: intensive'],['About 14: borderline']],say:`All attention on one paragraph gives the maximum, about <b>57</b> (57.7; the paper rounds it to 57): fully <b>selective</b> reading.`},
- {k:'c',ic:'📏',c:['Lea\'s attention: 48%, 31%, 21%.'],q:'What is special about this one?',o:[['It sits right at the cut-off of 14'],['It is fully selective'],['It is fully intensive (0)']],say:`This split gives about <b>14</b>, the authors\' border line: 14 and below counts as intensive, above 14 as selective.`},
- {k:'d',ic:'🔍',c:['Sami\'s attention: 10%, 75%, 15%.'],q:'Which strategy?',o:[['Selective (well above 14)'],['Intensive (below 14)'],['Cannot be classified']],say:`About <b>36</b>, well above 14: attention focused on one paragraph, <b>selective</b> reading.`},
- {k:'x',ic:'🧑‍🏫',c:['Where does the cut-off of 14 come from?'],q:'Choose.',o:[['Expert adult readers\' summaries','(maximum 13.88)'],['The students\' average','disparity score'],['Half of the maximum','score of 57']],say:`Nine expert adult readers did all assignments; on summaries their disparity averaged 8.20 with a maximum of <b>13.88</b>, so the border was set at 14. Hand coding agreed well (kappa = 0.746).`}];
-SEQ('dispScene','dispOut',{title:'The disparity score',hook:'Hook: spread out or zoomed in?',unit:'Reader',
- draw(S){let s='';CASES.forEach((c,i)=>{const on=DONE(S,c[0]),x=14+i*155,v=sd(c[1]);s+=BX(x,56,146,118,'#fff',on?(v>14?'#a8854a':'#34466b'):'#c9cfd9',1.4,12);
-   c[1].forEach((p,j)=>{const bh=p*0.8;s+=BX(x+18+j*40,150-bh,28,Math.max(bh,1),on?(v>14?'#e9d6ad':'#b9c6dd'):'#eceae4','none',0,3)+`<text x="${x+32+j*40}" y="164" ${mid} font-size="9.5" fill="#6b7280">P${j+1}</text>`});
-   s+=`<text x="${x+73}" y="72" ${mid} font-size="11" font-weight="700" fill="${on?'#2f3542':'#9aa3ad'}">${on?'disparity ≈ '+v.toFixed(1):'disparity ?'}</text>`});
-  s+=`<path d="M14 196 L626 196" stroke="#c9cfd9" stroke-width="6" stroke-linecap="round"/><path d="M14 196 L${14+612*14/57} 196" stroke="#34466b" stroke-width="6" stroke-linecap="round"/><path d="M${14+612*14/57} 186 L${14+612*14/57} 206" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 2"/><text x="${14+612*14/57}" y="222" ${mid} font-size="10.5" font-weight="700" fill="#c0392b">14</text><text x="20" y="222" font-size="10.5" fill="#34466b">0 · intensive</text><text x="620" y="222" text-anchor="end" font-size="10.5" fill="#a8854a">selective · 57</text>`;
-  s+=`<text x="320" y="246" ${mid} class="t-s">${DONE(S,'x')?'Cut-off from expert readers (max 13.88 on summaries) · ':''}our example splits · method pp. 349–350</text>`;return s},
- rounds:R,end:['Low disparity: attention spread over the whole text (intensive); high','disparity: attention on one part (selective); 14 is the border.'],
- endOut:`<b>🏁 How it is computed:</b> fixation time per word in each paragraph, as a percentage of the three paragraphs, then the standard deviation of those three percentages.`,extras:[]});
-})();
+GRAPH('dispScene',{title:'Read the attention split: selective or intensive?',hook:'Hook: disparity score, cut-off 14',
+ R:[{c:['Bars: share of a student\'s attention on paragraphs 1, 2 and 3.','Disparity 14 and below = intensive; above 14 = selective.'],q:'Which student read SELECTIVELY (disparity about 57)?',a:1,concept:'Fully selective.',
+   g:[{max:100,bars:[['P1',33,'#34466b','33%'],['P2',33,'#34466b','33%'],['P3',34,'#34466b','34%']]},{max:100,bars:[['P1',0,'#34466b','0%'],['P2',0,'#34466b','0%'],['P3',100,'#c0392b','100%']]},{max:100,bars:[['P1',48,'#34466b','48%'],['P2',31,'#34466b','31%'],['P3',21,'#34466b','21%']]}],
+   say:['All attention on one paragraph gives the maximum, about 57: fully selective. Even attention','gives about 0.6 (intensive); 48/31/21 gives about 13.7, just under the cut-off: intensive.'],note:'Even and 100% splits from the study; the others are our examples.'},
+  {c:['Same bars. Which split is INTENSIVE reading?'],q:'Choose the graph.',a:0,concept:'Intensive reading.',
+   g:[{max:100,bars:[['P1',33,'#2f8a57','33%'],['P2',33,'#2f8a57','33%'],['P3',34,'#2f8a57','34%']]},{max:100,bars:[['P1',10,'#34466b','10%'],['P2',75,'#c0392b','75%'],['P3',15,'#34466b','15%']]},{max:100,bars:[['P1',0,'#34466b','0%'],['P2',100,'#c0392b','100%'],['P3',0,'#34466b','0%']]}],
+   say:['Even attention gives a disparity close to 0: intensive reading. 10/75/15 gives about 36, well','above 14: selective. The cut-off came from expert adults\' summaries (maximum 13.88).'],note:'Even and 100% splits from the study; the others are our examples.'}],
+ end:['Disparity near 0 = intensive; about 57 = fully selective; border at 14.','Hand coding agreed well with the score (kappa = 0.746).']});
+
 
 /* ---------- step 6 · strategy and time ---------- */
-(function(){
-const BAR=(x,y,w,h,title,rows,max,shown,line)=>{let s=BX(x,y,w,h,'#fff','#c9cfd9',1.3,12)+`<text x="${x+w/2}" y="${y+17}" ${mid} font-weight="700" font-size="11.5" fill="#34466b">${title}</text>`;const base=y+h-30,top=y+30,gw=(w-30)/3;
- rows.forEach((r,i)=>{const gx=x+15+i*gw;[[r[1],'#9fb0cf'],[r[2],'#a8854a']].forEach((v,j)=>{const bh=(base-top)*v[0]/max,bx=gx+12+j*(gw/2-8);s+=shown?BX(bx,base-bh,gw/2-20,bh,v[1],'none',0,3)+`<text x="${bx+(gw/2-20)/2}" y="${base-bh-4}" ${mid} font-size="10" font-weight="700" fill="#2f3542">${v[0]}</text>`:BX(bx,base-12,gw/2-20,12,'#f3f1ec','none',0,3)});s+=`<text x="${gx+gw/2}" y="${base+14}" ${mid} font-size="10" fill="#6b7280">${r[0]}</text>`});
- if(line&&shown){const ly=base-(base-top)*line/max;s+=`<path d="M${x+10} ${ly} L${x+w-16} ${ly}" stroke="#c0392b" stroke-dasharray="4 3"/><text x="${x+w-4}" y="${ly+3}" text-anchor="end" font-size="9.5" font-weight="700" fill="#c0392b">14</text>`}
- return s+`<text x="${x+w/2}" y="${base+26}" ${mid} font-size="9.8" fill="#6b7280">grey: text only · gold: text + audio</text>`};
-const R=[
- {k:'ty',ic:'🧭',c:['Without audio, was disparity lower for summaries than for the','question tasks?'],q:'Predict.',o:[['Yes: summaries lowest,','questions higher'],['No: summaries highest,','questions lower'],['No: all three tasks','about the same']],say:`Main effect of assignment type (p = .002): summaries <b>11.97</b>, open-ended 22.59, statement 20.16 (all students, text only). Students largely fit strategy to task.`},
- {k:'oe',ic:'❓',c:['Open-ended assignments: disparity without and with audio.'],q:'Predict the change with audio.',o:[['Lower with audio (22.59 to 14.70)'],['Higher with audio (14.70 to 22.59)'],['Unchanged (about 22)']],say:`Disparity dropped to <b>14.70</b> (p = .006): attention spread over the whole text, more intensive reading, where selective reading fits the task. Summary and statement tasks: no significant change.`},
- {k:'tm',ic:'⏱️',c:['Reading time with audio versus without.'],q:'Predict.',o:[['Longer with audio'],['Shorter with audio'],['The same']],say:`Main effect of condition (p &lt; .001): students read <b>longer with audio</b>, for example 2.84 minutes with audio versus 1.96 without on open-ended tasks.`},
- {k:'gr',ic:'👥',c:['Did audio change strategy or time differently for students with','dyslexia?'],q:'Choose.',o:[['No: same effect in both groups;','dyslexia only read longer'],['Yes: only students with','dyslexia were affected'],['Yes: only typically','developing students']],say:`No group interactions. Students with dyslexia read longer overall (p = .003), but no significant group difference in strategy (p = .109) or in the effect of audio.`}];
-SEQ('res3Scene','res3Out',{title:'Table 3: strategy and time',hook:'Hook: the voice sets the pace',unit:'Question',
- draw(S){let s=BAR(14,52,300,186,'Disparity (strategy)',[['summary',11.97,12.35],['open-ended',22.59,14.70],['statement',20.16,17.50]],26,DONE(S,'oe')||DONE(S,'ty'),14);
-  s+=BAR(326,52,300,186,'Reading time (minutes)',[['summary',2.05,2.37],['open-ended',1.96,2.84],['statement',1.49,1.98]],3.2,DONE(S,'tm'));
-  s+=`<text x="320" y="252" ${mid} class="t-s">All 35 students · ${DONE(S,'gr')?'no group interactions · ':''}Table 3, pp. 352–353</text>`;return s},
- rounds:R,end:['With audio, students read open-ended texts more intensively and took longer','on the assignments, with and without dyslexia alike.'],
- endOut:`<b>🏁 Reading the charts:</b> in the left chart, only the open-ended pair drops sharply with audio (22.59 → 14.70), close to the red line of 14; the summary bars are below 14 in both conditions. In the right chart, the gold bars are higher everywhere.`,extras:[]});
-})();
+PRED('res3Scene',{title:'Predict Table 3: strategy and time',hook:'Hook: the voice drags the eyes along',role:'Knoop-van Campen et al., 2022',
+ R:[{c:['Open-ended assignments: disparity (selectivity) without audio was 22.59.'],q:'What happened with audio?',concept:'More intensive reading.',
+  o:[['It dropped to 14.70: more intensive reading',1],['It rose: even more selective',0],['No change',0]],
+  bars:[['Without audio',22.59,'#34466b','22.59'],['With audio',14.70,'#a8854a','14.70']],max:30,barNote:'Means as reported (Table 3).',
+  say:['Disparity dropped to 14.70 (p = .006): attention spread over the whole text where selective','reading fits the task. Summary and statement tasks: no significant change.']},
+ {c:['Reading time on open-ended tasks, with and without audio (minutes).'],q:'Predict.',concept:'Time.',
+  o:[['Longer with audio',1],['Shorter with audio',0],['The same',0]],
+  bars:[['Without audio',1.96,'#34466b','1.96 min'],['With audio',2.84,'#c0392b','2.84 min']],max:3.5,barNote:'Means as reported.',
+  say:['Main effect of condition (p &lt; .001): students read longer with audio.']},
+ {c:['Did audio change strategy or time differently for students with dyslexia?'],q:'Choose.',concept:'Group differences.',
+  o:[['No: same effect in both groups; dyslexia only read longer overall',1],['Yes: audio helped only the dyslexia group',0],['Yes: audio hurt only the dyslexia group',0]],
+  bars:[['Group × audio interaction',4,'#c9cfd9','none']],barNote:'Illustrative: no interaction was found.',
+  say:['No group interactions; students with dyslexia read longer overall (p = .003), with no','significant group difference in strategy (p = .109).']}],
+ end:['With audio: more intensive reading on open-ended tasks, and more time.','The same in both groups.']});
+
 
 /* ---------- step 7 · comprehension and explanations ---------- */
-(function(){
-const R=[
- {k:'p',ic:'📝',c:['Comprehension scores (0–1) with and without audio.'],q:'What did audio do?',o:[['No significant effect','in any task'],['Lowered scores in','open-ended tasks'],['Raised scores for students','with dyslexia']],say:`No effect of condition (p = .353) or group (p = .193), no interactions. Only task type mattered: open-ended scores (about 0.55) were lower than summary and statement scores (about 0.90).`},
- {k:'dr',ic:'🎧',c:['With audio, why did students read open-ended texts in full?'],q:'What do the authors suggest?',o:[['They may have been dragged','along by the voice'],['They deliberately chose','to read more carefully'],['The audio skipped to','the right paragraph']],say:`Reading selectively with audio means interrupting the narration, a conscious act; following the voice can be automatic. They hardly controlled the audio.`},
- {k:'tp',ic:'🐢',c:['Primary school children got faster with audio; these eighth','graders got slower. Why?'],q:'Choose the authors\' explanation.',o:[['Their own reading had become','faster than the voice'],['The voice was faster','than their reading'],['The texts were longer for','older students']],say:`The <b>tipping point</b>: when reading becomes faster than speaking, roughly between ages 11 and 13, audio no longer speeds up reading.`},
- {k:'cl',ic:'⚖️',c:['Hearing and seeing the same text at once adds load; yet for','students with dyslexia, audio removes decoding effort.'],q:'What does this suggest about the null result?',o:[['The two effects may','cancel out'],['Audio clearly lowered','cognitive load for all'],['Cognitive load was','measured and unchanged']],say:`Cognitive Load Theory: identical written and spoken text burdens working memory; but audio may also relieve load by making decoding effortless. Cognitive load itself was not measured here.`},
- {k:'ce',ic:'📈',c:['Scores on summary and statement tasks were around 0.90.'],q:'What problem does this point to?',o:[['Ceiling effects: tasks too','easy to show differences'],['Floor effects: tasks','too hard to show differences'],['Order effects: tasks','always in the same order']],say:`<b>Ceiling effects</b>: filling in words from a list is easier than writing a summary, leaving little room to show an effect of audio.`}];
-SEQ('exp3Scene','exp3Out',{title:'Comprehension, and why it did not change',hook:'Hook: different process, same result',unit:'Card',
- draw(S){return ROWS(S,[['p','📝 Result','audio did not change comprehension; groups equal','#34466b','#e3ecf7',150,'comprehension: ?'],['dr','🎧 Strategy','possibly dragged through the text by the voice','#a8854a','#f6eedd',150,'why more intensive: ?'],['tp','🐢 Time','voice slower than their reading (tipping point 11–13)','#c0392b','#fbecea',150,'why slower: ?'],['cl','⚖️ Load','extra load vs effortless decoding may cancel','#6d5a9e','#efeaf7',150,'why no effect 1: ?'],['ce','📈 Tasks','ceiling effects on easy tasks','#2f8a57','#e2f1e6',150,'why no effect 2: ?']],56,32,6)+`<text x="320" y="252" ${mid} class="t-s">Results and discussion, pp. 353–356</text>`},
- rounds:R,end:['Audio changed how and how long students read, not how well they','understood; the explanations point to pacing, load and easy tasks.'],
- endOut:`<b>🏁 Link to reading 1:</b> both studies changed the modality and saw effects on the process (effort, strategy, time) but not on the main comprehension scores.`,extras:[]});
-})();
+JUDGE('exp3Scene',{title:'Why comprehension did not change',hook:'Hook: process changed, outcome did not',role:'Knoop-van Campen et al., 2022',
+ R:[{claim:['Audio had no significant effect on comprehension','in any task.'],a:'study',concept:'The result.',why:['No effect of condition (p = .353) or group (p = .193); only task type mattered.']},
+ {claim:['Students may have been dragged along by the voice,','because interrupting it takes a conscious act.'],a:'theory',concept:'An explanation.',why:['The authors\' suggestion; most students hardly controlled the audio.']},
+ {claim:['Once reading is faster than speech (about ages 11 to 13),','audio no longer speeds up reading.'],a:'theory',concept:'The tipping point.',why:['The authors\' explanation for why eighth graders got slower while primary children got faster.']},
+ {claim:['Audio clearly lowered cognitive load','for students with dyslexia.'],a:'wrong',concept:'Not measured.',why:['Cognitive load was not measured; the authors say it is unclear whether audio raises or','eases load in dyslexia.']},
+ {claim:['Scores near 0.90 on summary and statement tasks may','reflect ceiling effects.'],a:'theory',concept:'A limitation.',why:['Easy tasks leave little room to show an effect of audio.']}],
+ end:['Audio changed the reading process, not comprehension.','Explanations: dragged by the voice, the tipping point, ceiling effects.']});
+
 
 /* ---------- step 8 · implications ---------- */
-(function(){
-const R=[
- {k:'a',ic:'👩‍🏫',c:['A teacher hears that audio slows students down. Should she','stop offering it to students with dyslexia? (our example)'],q:'What follows from the study?',o:[['No: keep it, but make students','aware of how it changes reading'],['Yes: it slows them down','without benefit'],['Yes, but only for','open-ended tasks']],say:`Audio should not be discouraged: it compensates for decoding and may raise engagement, confidence and motivation. Raise students' awareness of its impact on their reading.`},
- {k:'b',ic:'🎯',c:['Before an open-ended question, what could a teacher teach?','(our example)'],q:'Choose the best fit.',o:[['Find the paragraph with the answer,','then use the audio only there'],['Always listen to the whole','text before answering'],['Read the text silently','and skip the audio']],say:`Our application of the authors' advice: awareness of the audio's effect, active use of its controls, and explicit, metacognitive strategy instruction (how, why and when to use a strategy), with modeling and scaffolding, could help students use audio actively.`},
- {k:'c',ic:'🔬',c:['Eye tracking cannot tell whether intensive reading was a','conscious choice.'],q:'Which method do the authors suggest?',o:[['Retrospective think-aloud','interviews'],['A larger eye-tracking','sample'],['Reading-speed tests']],say:`<b>Think-aloud interviews</b> based on the students' own eye movements could show how conscious their reading choices were.`},
- {k:'d',ic:'📉',c:['Comprehension did not differ with audio.'],q:'Which limitation could explain this?',o:[['Ceiling effects and small','groups'],['No typically developing','comparison group'],['Texts too long for','eye tracking']],say:`<b>Ceiling effects</b> on easy tasks and relatively <b>small groups</b> may hide differences; harder tasks may show effects.`}];
-SEQ('imp3Scene','imp3Out',{title:'Keep the audio, teach the steering',hook:'Hook: smarter audio, not less audio',unit:'Situation',
- draw(S){return ROWS(S,[['a','👩‍🏫 Keep audio','compensates decoding; raise awareness of its effect','#2f8a57','#e2f1e6',160,'audio, yes or no: ?'],['b','🎯 Teach','strategies explicitly: how, why, when; use audio actively','#34466b','#e3ecf7',160,'what to teach: ?'],['c','🔬 Research','think-aloud to see if strategies are chosen','#a8854a','#f6eedd',160,'next method: ?'],['d','📉 Limits','ceiling effects, small groups, global measure','#c0392b','#fbecea',160,'limitation: ?']],60,38,8)+`<text x="320" y="252" ${mid} class="t-s">Limitations, implications and conclusion, pp. 356–357</text>`},
- rounds:R,end:['Audio-support affects reading strategy and reading time in all students;','keep it, and teach students to steer it.'],
- endOut:`<b>🏁 The verdict:</b> with audio, students read open-ended texts less efficiently and spent longer on assignments, with and without dyslexia, while comprehension stayed the same.`,extras:[]});
-})();
+ACT('imp3Scene',{title:'Keep the audio, teach the steering',hook:'Hook: awareness and active control',role:'👩‍🏫 You teach students with and without dyslexia.',unit:'Decision',
+ meters:[['acc','🎧 Access to text','#2f8a57'],['str','🎯 Strategic reading','#6d5a9e']],start:{acc:40,str:35},
+ R:[{ic:'🎧',c:['You hear that audio slows students down. Should you stop offering it?'],q:'What do you decide?',concept:'Keep it.',o:[
+  [['Keep it, and make students aware of how it changes their reading'],{acc:15,str:10},['Audio compensates for decoding and may raise engagement, confidence and motivation;','raise awareness of its impact.'],1],
+  [['Stop offering it to everyone'],{acc:-20},['Removes the compensation for decoding.'],0],
+  [['Keep it, but say nothing about it'],{acc:5,str:-5},['Students may be dragged along by the voice.'],0]]},
+ {ic:'❓',c:['Before an open-ended question about one paragraph.'],q:'What do you teach?',concept:'Metacognitive strategy instruction.',o:[
+  [['Find the paragraph with the answer first, then use the audio only there'],{str:20},['Our application: awareness, active use of the controls, and explicit strategy instruction','(how, why, when), with modeling and scaffolding.'],1],
+  [['Always listen to the whole text first'],{str:-10},['That is the intensive pattern that cost time on selective tasks.'],0],
+  [['Turn the audio speed to maximum'],{str:-5},['Not in the authors\' advice.'],0]]},
+ {ic:'🔬',c:['You want to know whether students chose intensive reading on purpose.'],q:'Which method do you use?',concept:'Think-aloud.',o:[
+  [['Retrospective think-aloud interviews on their own eye movements'],{str:10},['Eye tracking cannot show whether a choice was conscious; think-aloud could.'],1],
+  [['More eye tracking only'],{},['Eye movements alone cannot show awareness.'],0],
+  [['A grade on the final test'],{str:-5},['Does not reveal the reading process.'],0]]}],
+ end:['Keep audio-support; teach students to steer it.','Harder tasks and think-aloud would show more.']});
 
 Object.assign(TT,{
 'r-aud-1':{fit:'The meeting asks what different modalities mean for learners with dyslexia. This step sets up the question.',
