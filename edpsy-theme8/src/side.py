@@ -8,6 +8,7 @@ SIDE='''<body>
 <button class="nb" data-p="r-ha">📘 <span>1 · How transfer works<small>Hajian (2019) · review of transfer theories</small></span></button>
 <button class="nb" data-p="r-ym">📗 <span>2 · Transfer of training at work<small>Yamnill &amp; McLean (2001) · theory review</small></span></button>
 <button class="nb" data-p="r-ck">📙 <span>3 · Transfer and adaptive expertise<small>Cheung &amp; Kulasegaram (2022) · review</small></span></button>
+<button class="nb" data-p="vd">🎬 <span>Videos<small>One video per reading · 9 to 10 min</small></span></button>
 <div class="nsep">Practise</div>
 <a class="nb" href="../edpsy-exams/#t8s1">📝 <span>Practice exams ↗<small>Two Meeting 8 sets of 25 + high-yield</small></span></a>
 <a class="nb" href="../edpsy-course/">🗺️ <span>Course story ↗<small>All themes on one journey</small></span></a>
