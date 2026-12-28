@@ -13,7 +13,7 @@ def tm(html):
     return html
 def step(n,d):
     labels='|'.join(l for l,_ in d['cards'][1:]).replace('"','&quot;')
-    cards=d['cards'][0]+''.join(c for _,c in d['cards'][1:])
+    cards=d['cards'][0]+''.join((c if c.lstrip().startswith('<p') else '<p>'+c+'</p>') for _,c in d['cards'][1:])
     sid=d['scene'];out=sid.replace('Scene','Out')
     guide='<div class="qguide"><b>🎮 How to play</b><ol>'+''.join('<li>'+g+'</li>' for g in d['guide'])+'</ol></div>'
     w,r=d['trap']
