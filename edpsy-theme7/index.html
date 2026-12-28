@@ -830,12 +830,12 @@ function SPOT(id,C){const svg=document.getElementById(id);if(!svg)return;let S;
   const r=C.R[S.i];s+=BX(14,56,612,58,'#fbf8f1','#c9a96e',1.5,12)+`<text x="32" y="94" font-size="24">${r.ic||'🔎'}</text>`+GT(66,74,'Case '+(S.i+1)+' of '+C.R.length,'#a8854a',10.5,700,'start')+GT(66,91,r.c[0],'#2f3542',12,600,'start')+GT(66,107,r.c[1]||'','#2f3542',12,600,'start');
   s+=GT(320,134,r.q,'#34466b',12.5);
   S.ord[S.i].forEach((j,k)=>{const p=r.parts[j],x=14+(k%2)*310,y=144+Math.floor(k/2)*96,sh=S.pick!==null;
-   const st=sh?(p[1]?'#c0392b':j===S.pick?'#a8854a':'#c9cfd9'):'#34466b',f=sh?(p[1]?'#fbecea':'#fff'):'#fff';
-   const inner=GT(x+16,y+22,(sh?(p[1]?'✗ ':'✓ '):'👆 ')+'Moment '+'ABCD'[k],sh?(p[1]?'#c0392b':'#2f8a57'):'#a8854a',11,800,'start')+p[0].map((l,q)=>GT(x+16,y+42+q*16,l,'#2f3542',11.3,500,'start')).join('');
+   const wr=sh&&j===S.pick&&!p[1],st=sh?(p[1]?'#2f8a57':wr?'#c0392b':'#d9dde4'):'#34466b',f=sh?(p[1]?'#e2f1e6':wr?'#fbecea':'#fff'):'#fff';
+   const inner=GT(x+16,y+22,(sh?(p[1]?'✓ Moment '+'ABCD'[k]+' · the answer':wr?'✗ Moment '+'ABCD'[k]+' · your pick':'Moment '+'ABCD'[k]):'👆 Moment '+'ABCD'[k]),sh?(p[1]?'#2f8a57':wr?'#c0392b':'#9aa3ad'):'#a8854a',11,800,'start')+p[0].map((l,q)=>GT(x+16,y+42+q*16,l,'#2f3542',11.3,500,'start')).join('');
    s+=GTAP(x,y,302,86,j,f,st,inner,!sh)});
   if(S.pick!==null){const p=r.parts[S.pick],ok=p[1],fl=r.parts.find(q=>q[1]);
-   s+=GFB(340,ok,(ok?'✅ Spotted. ':'⚖️ That moment is fine. ')+(r.concept||''),ok?fl[2]:[p[2][0]||'','The flaw: '+fl[0].join(' ').slice(0,90),...fl[2].slice(0,2)],112)+GBTN(440,458,186,S.i<C.R.length-1?'Next case ▶':'See the result ▶','next')}
-  else s+=GT(320,350,'👆 Tap the moment that goes against the reading.','#9aa3ad',11.5,600);
+   s+=GFB(340,ok,(ok?'✅ Spotted. ':'Not this one. ')+(r.concept||''),ok?fl[2]:[p[2][0]||'','The answer: '+fl[0].join(' ').slice(0,90),...fl[2].slice(0,2)],112)+GBTN(440,458,186,S.i<C.R.length-1?'Next case ▶':'See the result ▶','next')}
+  else s+=GT(320,350,'👆 Tap the moment that answers the question above.','#9aa3ad',11.5,600);
   svg.innerHTML=s}
  GWIRE(svg,draw,(o,a)=>{if(o!=null&&S.pick===null){S.pick=+o;if(C.R[S.i].parts[S.pick][1])S.score++}if(a==='next'){S.i++;S.pick=null}if(a==='again')reset()})}
 
